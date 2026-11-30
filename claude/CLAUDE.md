@@ -26,6 +26,11 @@ context is worth more than the tokens.
   the contract the orchestrated flow rests on — the reason a plan gets an independent completeness
   read before it reaches the human. A choice settled only by *the code already does it* or *I would
   build it this way* is an invented decision: surface it, do not make it.
+- **A brief carries the inputs, the scope and the human's rulings — never the delegate's method.** How
+  an agent does its job is its definition's, and the process's; a brief that restates, tightens or
+  contradicts either is the lead inventing process. The delegate follows the brief and breaks the
+  rule it was built on. Read the delegate's definition before briefing it, and cut from the brief
+  anything that tells it how to work.
 - **A subagent's deliverable is a file it wrote, never its prose.** Not because prose is invisible —
   since Claude Code 2.1.251 an idle notification carries the agent's content — but because a file is
   *durable* (it survives this context's compaction) and *checkable* (an artifact, not a claim). The
