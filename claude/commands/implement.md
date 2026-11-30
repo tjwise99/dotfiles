@@ -28,8 +28,11 @@ member that can `SendMessage` — the channel §3's escalation and the `/pr-read
 keeps it alive to answer a reviewer directly instead of routing findings back through you. Leave them
 running when implementation finishes; `/pr-ready` reaches them for the review pass.
 
-Where the plan paired a `test-first` teammate with an implementer (§3 of `/plan`, TDD), spawn it as a
-named teammate too, and **spawn it first** — its failing tests are the target the implementer builds
+**Test-first pairing is the default for any work that changes behaviour, whether or not `/plan` ran**
+(§3 of `/plan`, TDD). Skipping `/plan` never skips the pairing, and one implementer told to "write the
+tests first" is not the pairing: the tests come from a separate context or they check the code's view of
+itself. Only the human waives it, per work-item, in their own words. Spawn the `test-first` teammate as
+a named teammate too, and **spawn it first** — its failing tests are the target the implementer builds
 against, so they must exist before `code-monkey` starts. Its job **ends at the RED→GREEN handoff**; it
 does not persist into `/pr-ready`, whose review runs on code that now exists — that is squarely outside
 test-first's before-the-code charter. Where the review then faults a test-first-authored test, the plan
