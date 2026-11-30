@@ -4,7 +4,7 @@ description: >-
   Design before any ticket or code. Invoke whenever a request changes how something is shaped —
   take stock and condense, consolidate duplicates, clean up, simplify, restructure, reorganise,
   redesign, or add a subsystem or tool — and whenever a ticket asks for a structure nobody has
-  designed yet. An architect designs the target from a stock-take; independent reads check it for
+  designed yet. The main thread is the architect and designs the target from a stock-take; independent reads check it for
   holes and overbuild; the human reviews it as C4 Before/After views in a tabbed page and rules on
   each open decision; only then is the ticket written from the approved design and handed to
   /work-ticket. Not for a ticket whose design is already settled — that goes to /work-ticket.
@@ -21,42 +21,43 @@ is shaped — take stock and condense it, consolidate duplicates, restructure, s
 shape leaves every structural question to be invented mid-build, and each one invented there has to be
 reversed later.
 
-Recon, design and review are delegated; the main thread briefs, relays and keeps the human's
-decisions. It writes no design itself.
+**The main thread is the architect.** It designs the target itself and keeps the human's decisions;
+only recon and review are delegated. A spawned architect is never used: it knows only its brief, so
+every premise the lead already holds — the request, the rulings, the conversation — would be relayed
+and lost in the relay.
 
 ## 1. Take stock
 
 Fan out read-only recon (one agent per slice, the agent whose expertise fits) for the **inventory the
-architect needs**: what exists, who calls what, where things duplicate or conflict, which documents
+design needs**: what exists, who calls what, where things duplicate or conflict, which documents
 already decide something, and what each piece costs. This is input to the design, not a deliverable to
 the human — no findings dump, no question list. Each recon agent writes its findings to a file.
 
-## 2. The architect designs
+## 2. Design it
 
-Spawn the architect whose domain fits (`software-architect` by default; a more specific architect when
-one fits), on `opus`. Its brief is **the inputs and the question, never the lead's plan**:
+The main thread designs, adopting inline the persona of the architect whose domain fits
+(`software-architect` by default; a more specific architect when one fits) — read its agent file, never
+spawn it. It works from:
 
 - the request in the human's own words, the recon files, the current tree, and the documents that
   already decide anything;
-- every ruling the human has made, marked as a fixed constraint;
+- every ruling the human has made, as a fixed constraint;
 - the question: *what should this become?*
 
-The brief also carries these instructions, every time:
+And it holds itself to these, every time:
 
 - **Do not take the current shape as given.** The number of files, the layout of a directory, the set
   of entry points — justify every structural element or remove it.
 - **Every structural choice records the alternatives it rejected and why.**
 - **Escalate, never invent.** Any fork the inputs do not settle — scope, anything irreversible, a
-  capability someone uses — is listed for the human with its options and a lean. The architect does
-  not decide it.
+  capability someone uses — is listed for the human with its options and a lean, not decided.
 - **Settle facts from the source, never hand up an unknown you can check.** "Don't invent" means read
   the code — this repo's and any system it relies on — not list what you have not looked at. An
   unknown reaches the human only when no file, command or test available here can settle it.
 
-**The architect's deliverable is the design page itself** (§3 says what it must show), written as the
-HTML file the lead publishes. The architect owns that file for the life of the design and makes every
-revision in it directly; the lead publishes and never re-derives the page from another document. It
-holds:
+**The deliverable is the design page itself** (§3 says what it must show), one HTML file that is the
+design record for the life of the design: every revision is made in it directly and republished, never
+re-derived from another document. It holds:
 
 - C4 views as Mermaid C4 blocks (`C4Context`, `C4Container`, `C4Component`), each in a **Before**
   version (today) and an **After** version (the target): the L1 context, the L2 containers, and one
@@ -65,7 +66,7 @@ holds:
 - the full inventory after the change: every entry point and every file, each with its one-line job;
 - the open decisions.
 
-### The owner's design preferences — the architect designs to these
+### The owner's design preferences — the design follows these
 
 - **Simplicity and clarity for a human come first.** A person must be able to hold the whole shape in
   their head. When two designs both work, the one with fewer things in it wins.
@@ -93,7 +94,7 @@ holds:
 The page goes to the human **before any review**. The human catches premise errors on sight — a wrong
 reading of what was asked, a constraint that should not be one — and no reviewer working from the same
 premises can. Reviewing a design whose premise is wrong spends a round on the wrong thing. Each premise
-correction goes to the architect, who revises the page; the lead republishes.
+correction is made in the page, which is republished.
 
 ## 4. Independent reads
 
@@ -105,8 +106,8 @@ and the recon files in the `discovery:` slot:
   have to invent?
 - `~/.claude/reviews/plan-overbuild.md` — what does the design contain that the request does not need?
 
-They cross-examine each other's findings. The architect answers every finding in the page or adds it
-to the open decisions.
+They cross-examine each other's findings. Every finding is answered in the page or added to the open
+decisions.
 
 ## 5. The page, and walking the decisions
 
