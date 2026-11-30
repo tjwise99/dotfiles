@@ -4,9 +4,10 @@ description: >-
   Design before any ticket or code. Invoke whenever a request changes how something is shaped —
   take stock and condense, consolidate duplicates, clean up, simplify, restructure, reorganise,
   redesign, or add a subsystem or tool — and whenever a ticket asks for a structure nobody has
-  designed yet. The main thread is the architect and designs the target from a stock-take; independent reads check it for
-  holes and overbuild; the human reviews it as C4 Before/After views in a tabbed page and rules on
-  each open decision; only then is the ticket written from the approved design and handed to
+  designed yet. The main thread is the architect: it designs the target from a stock-take in
+  conversation with the human, asking each decision as it surfaces, one question at a time; the
+  agreed design is drawn as C4 Before/After views in a tabbed page; independent reads check it for
+  holes and overbuild; only then is the ticket written from the approved design and handed to
   /work-ticket. Not for a ticket whose design is already settled — that goes to /work-ticket.
 ---
 
@@ -25,6 +26,13 @@ reversed later.
 only recon and review are delegated. A spawned architect is never used: it knows only its brief, so
 every premise the lead already holds — the request, the rulings, the conversation — would be relayed
 and lost in the relay.
+
+**Design is a conversation with the human, not a document handed to them.** Every decision is asked
+in the conversation the moment it surfaces: one question, its honest pros and cons in prose, a lean,
+then stop and wait for the answer. Design continues only on the answer. A decision is never filed in
+the page, in a list of open questions, or behind a "shall I draw it?" — a page or list that holds an
+unanswered decision is the failure this rule exists to stop. Nothing is drawn, built or published
+while a decision the design depends on is unanswered; when unsure whether to ask, ask.
 
 ## 1. Take stock
 
@@ -49,13 +57,16 @@ And it holds itself to these, every time:
 - **Do not take the current shape as given.** The number of files, the layout of a directory, the set
   of entry points — justify every structural element or remove it.
 - **Every structural choice records the alternatives it rejected and why.**
-- **Escalate, never invent.** Any fork the inputs do not settle — scope, anything irreversible, a
-  capability someone uses — is listed for the human with its options and a lean, not decided.
+- **Ask, never invent.** Any fork the inputs do not settle — scope, anything irreversible, a
+  capability someone uses, a premise that turns out wrong — is asked in the conversation then and
+  there, with a lean, and the design waits for the answer. A minor fork (naming, where a helper lives,
+  a wording) the lead rules itself and says so in one line, so the human can overrule it.
 - **Settle facts from the source, never hand up an unknown you can check.** "Don't invent" means read
   the code — this repo's and any system it relies on — not list what you have not looked at. An
   unknown reaches the human only when no file, command or test available here can settle it.
 
-**The deliverable is the design page itself** (§3 says what it must show), one HTML file that is the
+**The deliverable is the design page itself** (§5 says what it must show), drawn only once the
+decisions it depends on are answered in conversation. It is one HTML file that is the
 design record for the life of the design: every revision is made in it directly and republished, never
 re-derived from another document. It holds:
 
@@ -64,7 +75,8 @@ re-derived from another document. It holds:
   L3 component view per container whose design changes;
 - the structural choices with their rejected alternatives;
 - the full inventory after the change: every entry point and every file, each with its one-line job;
-- the open decisions.
+- the human's rulings, as made in the conversation. There is no open-decisions section: a decision is
+  asked, never filed.
 
 ### The owner's design preferences — the design follows these
 
@@ -106,32 +118,30 @@ and the recon files in the `discovery:` slot:
   have to invent?
 - `~/.claude/reviews/plan-overbuild.md` — what does the design contain that the request does not need?
 
-They cross-examine each other's findings. Every finding is answered in the page or added to the open
-decisions.
+They cross-examine each other's findings. A finding the tree settles is fixed in the page; a finding
+that needs the human's call is asked in the conversation, one at a time, before the page changes.
 
-## 5. The page, and walking the decisions
+## 5. The page
 
-The design reaches the human as **an artifact page, never as prose in the conversation**:
+The agreed design reaches the human as **an artifact page**; the decisions behind it reached them as
+questions in the conversation first. The page shows:
 
 - **real C4**: L1 context, L2 containers, L3 components, drawn with Mermaid's C4 notation (Person,
   System, Container, Component, boundaries, relationships) — not flowcharts labelled as C4;
 - **a Before/After toggle that switches every view** between today and the target, with headline
   counts that flip with it (entry points, files, lines);
-- **one tab per view or concern**, and a final tab with the open decisions;
+- **one tab per view or concern**, and a final tab with the rulings;
 - the inventory tables are designed, not dumped: each row is a name, its job, and its verdict.
 
 A `ui-designer` pass sets the page's visual hierarchy before it is published. The page is the design
-record; the conversation only points at it.
+record of what was agreed; the conversation is where it was agreed.
 
-Then **walk the open decisions conversationally**, one at a time, in the human's order. For each, give
-honest pros and cons in prose, not an option menu, and a lean, and let the human call it. A minor fork
-(naming, where a helper lives, a wording) is ruled by the matching engineering agent and recorded,
-not handed up. Scope, anything irreversible, and changing a bound the tree already sets go to the
-human. Each answer goes back into the page, and the page is republished.
+If drawing the page surfaces a new fork, stop drawing and ask it in the conversation. Each answer goes
+into the page, and the page is republished.
 
 ## 6. Write the ticket from the approved design
 
-Once every open decision is answered and the human approves the design:
+Once the human approves the design:
 
 - write the ticket (or rewrite an existing one) **from the design**: the target shape, the inventory
   after, and the rulings. A choice that took a real trade study becomes an ADR in the repo that owns it;
