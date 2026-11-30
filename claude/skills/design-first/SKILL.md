@@ -70,7 +70,7 @@ decisions it depends on are answered in conversation. It is one HTML file that i
 design record for the life of the design: every revision is made in it directly and republished, never
 re-derived from another document. It holds:
 
-- C4 views as Mermaid C4 blocks (`C4Context`, `C4Container`, `C4Component`), each in a **Before**
+- C4 views drawn by hand as inline SVG (§5 says how), each in a **Before**
   version (today) and an **After** version (the target): the L1 context, the L2 containers, and one
   L3 component view per container whose design changes;
 - the structural choices with their rejected alternatives;
@@ -126,8 +126,13 @@ that needs the human's call is asked in the conversation, one at a time, before 
 The agreed design reaches the human as **an artifact page**; the decisions behind it reached them as
 questions in the conversation first. The page shows:
 
-- **real C4**: L1 context, L2 containers, L3 components, drawn with Mermaid's C4 notation (Person,
-  System, Container, Component, boundaries, relationships) — not flowcharts labelled as C4;
+- **real C4, drawn by hand**: L1 context, L2 containers, L3 components, each laid out by hand as
+  inline SVG in C4's notation (Person, System, Container, Component, boundaries, labelled
+  relationships), not flowcharts labelled as C4. **Never Mermaid** or any other auto-layout: its C4
+  renderer places boxes and labels by itself and the result is unreadable. Place every box, line
+  and label yourself so nothing overlaps and every relationship label sits on its own line; keep a
+  view to what one screen holds; colour from the page's theme tokens so it reads in light and dark.
+  Load the `artifact-diagramming` skill before drawing;
 - **a Before/After toggle that switches every view** between today and the target, with headline
   counts that flip with it (entry points, files, lines);
 - **one tab per view or concern**, and a final tab with the rulings;
