@@ -54,6 +54,14 @@ Check for:
   path.
 - **Test doubles stand on a backed contract** — a mock's behaviour is proven to match the real thing
   somewhere, or the diff introduces an unbacked assumption.
+- **A missing case joins an existing test or table.** An untested-path finding names the existing
+  test, parametrisation or table the case is added to. A finding that needs a new test function says
+  why no existing one fits; "this path is untested" alone is not a finding.
+- **Only behaviour the repo owns is tested.** The behaviour of a third-party library, service, tool or
+  the OS is never a finding to cover, and a test that asserts it is a finding to delete. The repo's
+  tests pin what it asks of that dependency, not what the dependency does with the request.
+- **A stand-in for a third-party service or tool where the real one can run is a defect,** never a
+  fix: no new fake layer, injected fake or stub where the real thing runs in the test environment.
 - **Each test sits at the level of what it tests.** A test of shared machinery (a framework, a
   library, a generator, a host, an I/O edge) is written against that machinery, over its real
   configuration or a toy, in that machinery's own test file — never through one consumer that happens
