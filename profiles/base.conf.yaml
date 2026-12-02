@@ -19,7 +19,7 @@
     #
     # ~/.zshenv carries the environment because it is the only one of these zsh
     # reads for a non-interactive shell — `ssh host <command>` and a zsh script
-    # never open ~/.zshrc, and without it they run with no asdf shims on PATH.
+    # never open ~/.zshrc, and without it they run without mise's tools on PATH.
     ~/.zshenv: zsh/zshenv
     ~/.zshrc: zsh/zshrc
     ~/.p10k.zsh: zsh/p10k.zsh
@@ -76,7 +76,7 @@
     ~/.ipython/profile_default/startup/00-debugpy.py: ipython/startup/00-debugpy.py
 
     # Toolchain
-    ~/.tool-versions: asdf/tool-versions
+    ~/.config/mise/config.toml: asdf/mise-config.toml
 
     # Sync timer
     ~/.config/systemd/user/dotfiles-sync.service: systemd/dotfiles-sync.service
@@ -85,9 +85,9 @@
     # Ages out stale Claude Code scratch under /tmp (user tmpfiles clean timer)
     ~/.config/user-tmpfiles.d/claude-tmp.conf: systemd/claude-tmp.conf
 
-# Before asdf, not after it. asdf downloads and compiles: its plugins need
-# curl, unzip and a compiler, which packages/manifest.yaml is what declares. On
-# a machine that already has them the order is invisible, which is exactly why
+# Before mise, not after it. mise downloads runtimes and cargo builds link: they
+# need curl, unzip and a compiler, which packages/manifest.yaml is what declares.
+# On a machine that already has them the order is invisible, which is exactly why
 # it has to be reasoned about rather than observed — the laptop cannot show this
 # step failing.
 #
@@ -110,47 +110,20 @@
       stderr: true
 
 - shell:
-    - command: ./asdf/install-asdf.sh
-      description: Install asdf
+    - command: ./asdf/install-mise.sh
+      description: Install mise
 
-# Language runtimes and the editor. CLI tools are tier 0, in WiseOS'
-# home/wise.nix — a flake lock pins them without compiling them here.
-- asdf:
-    - plugin: nodejs
-      url: https://github.com/asdf-vm/asdf-nodejs
-      versions:
-        - 24.18.0
-    # Owns Python on both hosts: the interpreter as well as the packaging. No
-    # distro python3 is declared in packages/manifest.yaml, and none should be —
-    # asdf/uv-python.sh puts uv's interpreter on PATH ahead of it, which is what
-    # mason finds when it builds the venv for pyright, ruff, black and debugpy.
-    - plugin: uv
-      url: https://github.com/asdf-community/asdf-uv.git
-      versions:
-        - 0.13.9
+# Language runtimes and the editor, declared in asdf/mise-config.toml. CLI tools
+# are tier 0, in WiseOS' home/wise.nix — a flake lock pins them without
+# compiling them here.
+- shell:
+    - command: mise install
+      description: Install the global toolchain
+      stdout: true
+      stderr: true
 
-    # Pinned behind current stable (v0.12.x) on purpose: nvim/lazy-lock.json is
-    # the plugin set this config was actually running against, and that set was
-    # locked on 0.11. The config needs at least 0.11 either way — it configures
-    # LSP through vim.lsp.config/vim.lsp.enable, which does not exist before it.
-    - plugin: neovim
-      url: https://github.com/richin13/asdf-neovim.git
-      versions:
-        - v0.11.3
-
-    - plugin: rust
-      url: https://github.com/code-lever/asdf-rust.git
-      versions:
-        - 1.97.1
-
-    # Registered as "golang", not "go" — ~/.tool-versions names golang while the
-    # command stays go.
-    - plugin: golang
-      url: https://github.com/asdf-community/asdf-golang.git
-      versions:
-        - 1.26.5
-
-# The asdf directive above reports success even when it installs nothing.
+# `mise install` exits 0 when it read no config at all, so a config that never
+# got linked would pass the step above with no toolchain.
 - shell:
     - command: ./asdf/verify-tools.sh
       description: Verify the toolchain actually installed
@@ -166,11 +139,6 @@
       stdout: true
       stderr: true
 
-    - command: ./asdf/uv-python.sh
-      description: Install Python with uv
-      stdout: true
-      stderr: true
-
     - command: ./asdf/gh-review-build.sh
       description: Build gh-review from pinned upstream plus our patch
       stdout: true
@@ -178,6 +146,11 @@
 
     - command: ./asdf/gh-dash-build.sh
       description: Build gh-dash from pinned upstream plus our patch
+      stdout: true
+      stderr: true
+
+    - command: ./asdf/retire-asdf.sh
+      description: Remove asdf and uv-managed Python once mise has replaced them
       stdout: true
       stderr: true
 

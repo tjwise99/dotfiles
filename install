@@ -38,11 +38,11 @@ done
 
 HOST="${DOTFILES_HOST:-$(detect_host)}"
 
-# asdf installs to ~/.local/bin with shims in ~/.asdf/shims. Dotbot's asdf
-# directive needs both before ~/.bashrc has ever been sourced. The Nix profile
-# carries tier 0, in both its forms: standalone Home Manager links
-# ~/.nix-profile, the NixOS module installs to /etc/profiles/per-user.
-export PATH="${HOME}/.nix-profile/bin:/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}/bin:${HOME}/.local/bin:${HOME}/.asdf/shims:${PATH}"
+# mise installs to ~/.local/bin, which the shell steps need before ~/.bashrc has
+# ever been sourced. The Nix profile carries tier 0, in both its forms:
+# standalone Home Manager links ~/.nix-profile, the NixOS module installs to
+# /etc/profiles/per-user.
+export PATH="${HOME}/.nix-profile/bin:/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}/bin:${HOME}/.local/bin:${PATH}"
 
 git submodule update --init --recursive
 
@@ -63,13 +63,13 @@ fi
 
 # Every profile runs even when an earlier one fails, and the failure is carried
 # to the exit status rather than to the loop. The profiles are independent link
-# sets: a package or asdf step failing in base says nothing about whether this
+# sets: a package or mise step failing in base says nothing about whether this
 # host's links should be made, and under `set -e` it silently skipped them.
 status=0
 for config in "${CONFIGS[@]}"; do
     echo "==> ${config}"
     ./dotbot/bin/dotbot -d "${BASEDIR}" \
-        --plugin-dir dotbot-plugins/dotbot-asdf -c "${config}" \
+        -c "${config}" \
         ${DOTBOT_ARGS[@]+"${DOTBOT_ARGS[@]}"} || status=1
 done
 exit "${status}"

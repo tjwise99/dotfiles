@@ -1,0 +1,17 @@
+# Global toolchain, deployed to ~/.config/mise/config.toml. The one place these
+# versions are written; a project's own mise.toml overrides them on cd.
+[tools]
+node = "24.18.0"
+go = "1.26.5"
+uv = "0.13.9"
+rust = "1.97.1"
+# Pinned at 0.11 on purpose; the README's Neovim section has the reasoning.
+neovim = "0.11.3"
+# Stays below 3.14: mason validates each Python tool's requires-python, and
+# cmake-language-server requires <3.14.
+python = "3.13.15"
+
+[settings]
+# Prebuilt upstream binaries; never compiled from source.
+node.compile = false
+python.compile = false

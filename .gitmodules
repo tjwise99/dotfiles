@@ -1,9 +1,6 @@
 [submodule "dotbot"]
 	path = dotbot
 	url = https://github.com/anishathalye/dotbot
-[submodule "dotbot-plugins/dotbot-asdf"]
-	path = dotbot-plugins/dotbot-asdf
-	url = https://github.com/sobolevn/dotbot-asdf
 [submodule "zsh/plugins/powerlevel10k"]
 	path = zsh/plugins/powerlevel10k
 	url = https://github.com/romkatv/powerlevel10k
