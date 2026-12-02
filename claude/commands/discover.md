@@ -94,6 +94,12 @@ artifacts:
 
 Dedup across agents — a decision two slices raise is one decision.
 
+**Silence is not a decision.** A design or ticket's silence about something that exists today — a check,
+a gate, a tool, a safety net — is never a decision to drop it. It goes on the open-decisions list for
+the human, never into "settled" or "already decided", even when the target's inventory looks complete
+without it: a removal inferred from an omission reaches the human looking like a ruling, and the
+reviewers downstream treat "settled" as settled, so nothing else catches it.
+
 ## 4. Escalate, then stop
 
 **If the premise slice came back failed — the problem is not reproducible, or the tree already handles
