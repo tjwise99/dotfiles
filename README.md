@@ -69,9 +69,6 @@ install on a host still needs one `mise install`.
 tools at all: `mise install` exits 0 when it read no config, which would otherwise leave a machine
 with no runtimes while reporting success.
 
-`asdf/retire-asdf.sh` deletes `~/.asdf`, the asdf binary and uv's Python links once the tools
-verify, and does nothing otherwise; its header says when it can go.
-
 `asdf/install-mise.sh` pins the mise version and the sha256 of its linux-x64 binary. To bump it, set
 `VERSION` and copy the `mise-v<VERSION>-linux-x64` line from that release's `SHASUMS256.txt`.
 

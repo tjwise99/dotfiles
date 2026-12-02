@@ -149,11 +149,6 @@
       stdout: true
       stderr: true
 
-    - command: ./asdf/retire-asdf.sh
-      description: Remove asdf and uv-managed Python once mise has replaced them
-      stdout: true
-      stderr: true
-
     - command: ./systemd/enable-timer.sh
       description: Enable the sync timer
       stdout: true
