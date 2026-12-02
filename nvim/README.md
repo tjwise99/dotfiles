@@ -25,5 +25,5 @@ actually configures Rust. Kept, so the diff against upstream stays small.
 ## Depends on
 
 Neovim 0.11+, and a `python3` that can build a venv before mason will install its Python tools. Both
-come from `asdf/tool-versions` and `asdf/uv-python.sh`; the repo README's Neovim section has the
+come from `asdf/mise-config.toml`; the repo README's Neovim section has the
 version-pin reasoning and the two first-launch commands.

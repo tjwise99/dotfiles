@@ -10,7 +10,8 @@
 # be reset by an unattended install.
 set -uo pipefail
 
-export PATH="${HOME}/.asdf/shims:${HOME}/.local/bin:${PATH}"
+export PATH="${HOME}/.local/bin:${PATH}"
+command -v mise >/dev/null 2>&1 && eval "$(mise env -C "${HOME}" -s bash)"
 
 UPSTREAM="https://github.com/Neville-Loh/gh-review"
 COMMIT="fe7bd3c864d803977bf414535051025917cb1244"
@@ -23,7 +24,7 @@ SRC="${HOME}/.cache/gh-review-src"
 STAMP="${SRC}/.built"
 
 command -v cargo >/dev/null 2>&1 || {
-    echo "cargo not on PATH — asdf rust may not be installed" >&2
+    echo "cargo not on PATH — mise rust may not be installed" >&2
     exit 1
 }
 
@@ -68,6 +69,5 @@ cargo install --path "${SRC}" --force >/dev/null 2>&1 || {
     exit 1
 }
 
-asdf reshim rust >/dev/null 2>&1
 printf '%s' "${want}" >"${STAMP}"
 echo "ok: gh-review (patched, ${COMMIT:0:7})"

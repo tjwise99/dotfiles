@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
-# Global npm packages, installed against asdf's node.
+# Global npm packages, installed against mise's node.
 #
-# asdf declares runtimes; it does not declare what you install into them. A
+# mise declares runtimes; it does not declare what you install into them. A
 # package needed by the statusline or the shell has to be named somewhere or
 # the next machine silently lacks it.
 set -uo pipefail
 
-export PATH="${HOME}/.asdf/shims:${HOME}/.local/bin:${PATH}"
+export PATH="${HOME}/.local/bin:${PATH}"
+# -C "${HOME}": the global versions, ignoring any mise.toml in the cwd.
+command -v mise >/dev/null 2>&1 && eval "$(mise env -C "${HOME}" -s bash)"
 
 PACKAGES=(
     ccstatusline
 )
 
 command -v npm >/dev/null 2>&1 || {
-    echo "npm not on PATH — asdf nodejs may not be installed" >&2
+    echo "npm not on PATH — mise node may not be installed" >&2
     exit 1
 }
 
@@ -27,5 +29,4 @@ for pkg in "${PACKAGES[@]}"; do
     fi
 done
 
-asdf reshim nodejs >/dev/null 2>&1
 exit "${status}"

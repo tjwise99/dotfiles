@@ -14,9 +14,10 @@
 # reset by an unattended install.
 set -uo pipefail
 
-# go from asdf, gh from tier 0. Both Nix profile forms: standalone Home Manager
+# go from mise, gh from tier 0. Both Nix profile forms: standalone Home Manager
 # links ~/.nix-profile, the NixOS module does not.
-export PATH="${HOME}/.nix-profile/bin:/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}/bin:${HOME}/.asdf/shims:${HOME}/.local/bin:${PATH}"
+export PATH="${HOME}/.nix-profile/bin:/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}/bin:${HOME}/.local/bin:${PATH}"
+command -v mise >/dev/null 2>&1 && eval "$(mise env -C "${HOME}" -s bash)"
 
 UPSTREAM="https://github.com/dlvhdr/gh-dash"
 COMMIT="a613ef744c99ef8d8ead33467813c6ee6086af52"
@@ -30,7 +31,7 @@ STAMP="${SRC}/.built"
 EXT="${HOME}/.local/share/gh/extensions/gh-dash"
 
 command -v go >/dev/null 2>&1 || {
-    echo "go not on PATH — asdf golang may not be installed" >&2
+    echo "go not on PATH — mise go may not be installed" >&2
     exit 1
 }
 

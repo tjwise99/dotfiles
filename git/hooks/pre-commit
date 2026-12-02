@@ -8,7 +8,7 @@
 # skips itself is worse than none, because it reads as protection.
 set -uo pipefail
 
-# gitleaks is tier 0, so the Nix profile rather than the asdf shims. Both forms:
+# gitleaks is tier 0, so the Nix profile rather than mise's tools. Both forms:
 # standalone Home Manager links ~/.nix-profile, the NixOS module does not.
 export PATH="${HOME}/.nix-profile/bin:/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}/bin:${HOME}/.local/bin:${PATH}"
 

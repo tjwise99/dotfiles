@@ -24,7 +24,7 @@ that can disagree with nothing comparing them.
 `./install --packages` additionally installs what [Packages](#packages) declares, and
 `./install --system` applies what [`system/`](#system) holds. Those are the two steps that need
 root, so both are opt-in and every other step stays runnable unattended — but on a genuinely fresh
-machine neither is optional: asdf compiles and the compiler is one of the packages, and without
+machine neither is optional: cargo builds need a compiler, which is one of the packages, and without
 `--system` the Manjaro host comes up with no network configuration at all.
 
 Bringing up a WSL box has prerequisites that live on the Windows side and a first-run order that
@@ -52,29 +52,31 @@ environment with the credentials left to fill in.
 
 ## Toolchain
 
-Runtimes are managed by [asdf](https://asdf-vm.com) and declared in `asdf/tool-versions`, linked to
-`~/.tool-versions`. `./install` installs the asdf binary into `~/.local/bin`, then installs every
-version named there — so a fresh machine gets a working toolchain, not just config pointing at one.
+Runtimes are managed by [mise](https://mise.jdx.dev) and declared once, in `asdf/mise-config.toml`,
+linked to `~/.config/mise/config.toml`. `./install` installs a pinned, checksum-verified mise binary
+into `~/.local/bin` (`asdf/install-mise.sh`), then runs `mise install` — so a fresh machine gets a
+working toolchain, not just config pointing at one. Runtimes arrive as prebuilt upstream binaries,
+never compiled. The directory is named `asdf/` for history; it holds the toolchain scripts.
 
-Add a runtime by naming its plugin in `profiles/base.conf.yaml`, adding a line to
-`asdf/tool-versions`, and re-running `./install`.
+Add a runtime by naming it in `asdf/mise-config.toml` and re-running `./install`. A repository's own
+`mise.toml` overrides these versions inside it: interactive zsh runs `mise activate`, so `cd` into
+the repository changes `node --version`, and `cd` out restores the global one. `mise activate` also
+keeps mise's shims directory on PATH as the auto-install path: the active versions resolve ahead of
+it, and a pin that was bumped but not installed installs on first use of the tool. A tool's first
+install on a host still needs one `mise install`.
 
-`asdf/verify-tools.sh` fails the install if any declared version is missing. Dotbot's asdf directive
-exits 0 even when it installs nothing, which would otherwise leave a machine with config and no
-runtimes while reporting success.
+`asdf/verify-tools.sh` fails the install if any declared tool is missing, or if mise lists no global
+tools at all: `mise install` exits 0 when it read no config, which would otherwise leave a machine
+with no runtimes while reporting success.
 
-It also asserts that every plugin `profiles/base.conf.yaml` installs has a line in
-`asdf/tool-versions`. The two are separate declarations and only the second one reaches a shim: a
-plugin named in the profile alone installs a shim that shadows the distro's binary and then answers
-`No version is set`, which is strictly worse than not adopting the tool. Checking `~/.tool-versions`
-alone cannot see it, because the missing entry is the defect.
+`asdf/retire-asdf.sh` deletes `~/.asdf`, the asdf binary and uv's Python links once the tools
+verify, and does nothing otherwise; its header says when it can go.
 
-Python is owned by uv, not by asdf and not by the distro. `asdf/uv-python.sh` runs `uv python
-install --default`, which is the part that matters: without `--default` uv installs `python3.14`
-only, and the bare `python3` that mason and every shebang look for still resolves to whatever the
-host shipped. The script then creates a venv with the interpreter it resolved rather than reporting
-the install as success — `~/.local/bin` is only ahead of `/usr/bin` if `shell/env.sh` put it there,
-and a `python3` that resolves elsewhere looks identical until mason tries to build something.
+`asdf/install-mise.sh` pins the mise version and the sha256 of its linux-x64 binary. To bump it, set
+`VERSION` and copy the `mise-v<VERSION>-linux-x64` line from that release's `SHASUMS256.txt`.
+
+Python is owned by mise, not by the distro: `python` in `asdf/mise-config.toml` is a prebuilt
+interpreter, and the bare `python3` that mason and every shebang look for resolves to it.
 
 Shadowing the distro `python3` is safe here for a reason worth writing down, because it is not
 visible from the shebangs: `packages/resolve.py`, `tools/check-manifest.py` and Dotbot's own
@@ -82,15 +84,10 @@ launcher each prepend `dotbot/lib/pyyaml/lib` to `sys.path`. They need *a* Pytho
 host's, and never PyYAML installed anywhere. A consumer added later that imports a third-party
 module without vendoring it is what would break, and nothing here would catch it.
 
-`install-asdf.sh` resolves the release tag with `sed` rather than `jq`. `jq` is not part of a base
-Manjaro install, and a bootstrap script that needs a package the host may not have is a bootstrap
-script that fails on exactly the machine it was meant to set up. The `jq` in the asdf block above is
-not a reason to switch back: it is installed *by* that block, so it does not exist yet at the point
-`install-asdf.sh` runs.
-
-asdf carries the language runtimes and the editor. CLI tools are tier 0, built by Nix from
+mise carries the language runtimes and the editor. CLI tools are tier 0, built by Nix from
 [WiseOS](https://github.com/tjwise99/WiseOS)' `home/wise.nix` — a flake lock pins a version as well
-as `tool-versions` does, without compiling it on every fresh box.
+as `mise-config.toml` does, without compiling it on every fresh box. mise's tool directories sit
+ahead of Nix on PATH (`shell/env.sh`), so a tool pinned in both answers mise.
 
 ## Packages
 
@@ -100,7 +97,7 @@ owns the tool:
 | Tier | Owner | Cross-host |
 | --- | --- | --- |
 | 0 | Nix, via [WiseOS](https://github.com/tjwise99/WiseOS)' `home/wise.nix` | One build everywhere; no package names here at all |
-| 1 | asdf, via `asdf/tool-versions` | One pinned version everywhere; no package names here at all |
+| 1 | mise, via `asdf/mise-config.toml` | One pinned version everywhere; no package names here at all |
 | 2 | `shared:` in the manifest | The same tool under two names |
 | 3 | `manjaro:` in the manifest | Needs X, so it has one column and no mapping |
 
@@ -174,7 +171,7 @@ Two things do not install themselves on first launch:
 | LSP, formatters, debuggers | `:MasonToolsInstall` | 40 tools, and the slowest step by a wide margin |
 
 Mason is what pulls in the runtime dependencies the rest of this file already provides: node and go
-and cargo from asdf, a C compiler from `base-devel`, and a `python3` that can build a venv from uv.
+and cargo from mise, a C compiler from `base-devel`, and a `python3` from mise that can build a venv.
 
 The clangd config is upstream's and is left as-is. It only attaches inside a project holding a
 `.clangd-docker` marker, so on a host with no such project it is inert rather than wrong.
@@ -215,14 +212,14 @@ different files for two different kinds of shell:
 
 | File | Read by | Holds |
 | --- | --- | --- |
-| `shell/env.sh` | `~/.zshenv` — **every** zsh — and `~/.profile` | asdf PATH, askpass, `gh` auth, `EDITOR` |
+| `shell/env.sh` | `~/.zshenv` — **every** zsh — and `~/.profile` | mise PATH, askpass, `gh` auth, `EDITOR` |
 | `shell/interactive.sh` | `~/.zshrc` — interactive only | aliases, the `ranger` wrapper, sync health |
 
 `~/.zshrc` is not read by `ssh host <command>` or by a zsh script, so environment placed there
 reaches neither: before `~/.zshenv` existed, `env -i zsh -c 'command -v rg'` found nothing, because
-the asdf shims were set up in a file those callers never open. The split is what fixes that, and it
-has to be a split rather than a move — a non-interactive shell's stdout **is** the command's output,
-so the sync-health banner printed from `~/.zshenv` prepends itself to the data every `ssh host cat
+the toolchain's PATH was set up in a file those callers never open. The split is what fixes
+that, and it has to be a split rather than a move — a non-interactive shell's stdout **is** the
+command's output, so the sync-health banner printed from `~/.zshenv` prepends itself to the data every `ssh host cat
 …` returns. Both halves stay POSIX sh, because `~/.profile` is read by lightdm's Xsession and that
 is `/bin/sh`.
 

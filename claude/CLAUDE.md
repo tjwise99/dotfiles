@@ -92,8 +92,8 @@ context is worth more than the tokens.
   put the prompt on the desktop; ssh consults it automatically, **sudo only under `sudo -A`**. The
   credential does not cache between Bash calls, so `sudo -A` must sit in the *same* call as the
   command needing it. Headless and cron have no display; it is a no-op there.
-- **Runtimes are asdf-managed** in `~/.tool-versions` — add one there and re-run `~/dotfiles/install`
-  rather than installing by hand.
+- **Runtimes are mise-managed** in `~/.config/mise/config.toml` — add one there and re-run
+  `~/dotfiles/install` rather than installing by hand.
 - **Don't prepend `cd <path> &&` to every command.** The Bash tool starts in the primary working
   directory and cwd *persists* across calls, so a bare command from the repo root already runs there —
   the reflexive `cd` is noise, and a compound `cd X && cmd` is harder to match against the permission

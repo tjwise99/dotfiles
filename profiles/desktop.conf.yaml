@@ -4,9 +4,9 @@
 #
 # Applied by every graphical host rather than by one, so the laptop's desktop
 # survives the move from Manjaro to NixOS as one declaration. A per-host copy
-# would be two lists that can silently disagree — the same shape as an asdf
-# plugin declared in a profile with no line in tool-versions, where only one of
-# the two reaches anything and nothing compares them.
+# would be two lists that can silently disagree — the same shape as a version
+# list written in two files, where only one of the two reaches anything and
+# nothing compares them.
 #
 # Each profile is a separate dotbot invocation, so it needs its own defaults —
 # the block in base.conf.yaml does not carry over into this process.

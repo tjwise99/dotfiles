@@ -118,7 +118,7 @@ GitHub work goes through `gh`, browser automation through the Playwright CLI.
   npx path — there is no system node.
 
       claude mcp add-json playwright \
-        '{"type":"stdio","command":"'"$(asdf which npx)"'","args":["-y","@playwright/mcp@latest"],"env":{}}'
+        '{"type":"stdio","command":"'"$(mise which npx)"'","args":["-y","@playwright/mcp@latest"],"env":{}}'
 
 ## Mods
 

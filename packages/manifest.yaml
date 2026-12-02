@@ -2,7 +2,7 @@
 #
 # Tiers, by who owns the tool:
 #   0  Nix, in WiseOS' home/wise.nix — one build, every host, no names here
-#   1  asdf, in asdf/tool-versions   — one pinned version, every host, no names here
+#   1  mise, in asdf/mise-config.toml — one pinned version, every host, no names here
 #   2  shared: below                 — bootstrap plumbing, needed before Nix exists
 #   3  manjaro: below                — needs X, so it exists on one host only
 #
@@ -22,7 +22,7 @@ shared:
   - name: build toolchain
     pacman: base-devel
     apt: build-essential
-    why: asdf plugins compile their runtimes
+    why: cargo builds link with it, and go test -race needs cgo
 
   # Needed to clone this repo, so it is already present before anything here
   # runs. Declared anyway: this is what the environment requires, not what is
@@ -34,7 +34,7 @@ shared:
   - name: curl
     pacman: curl
     apt: curl
-    why: asdf plugins fetch releases with it
+    why: asdf/install-mise.sh and mise fetch releases with it
 
   - name: unzip
     pacman: unzip

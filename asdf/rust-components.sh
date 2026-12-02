@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Rustup components, installed against asdf's rust.
+# Rustup components, installed against mise's rust.
 #
-# asdf declares the toolchain; it does not declare which rustup components
+# mise declares the toolchain; it does not declare which rustup components
 # ride along. grcov's source-based coverage path shells out to llvm-profdata
 # and, missing it, prints an error but still exits 0 — producing a report with
 # fabricated 100% coverage instead of failing. llvm-tools-preview ships a
@@ -9,14 +9,15 @@
 # that silently.
 set -uo pipefail
 
-export PATH="${HOME}/.asdf/shims:${HOME}/.local/bin:${PATH}"
+export PATH="${HOME}/.local/bin:${PATH}"
+command -v mise >/dev/null 2>&1 && eval "$(mise env -C "${HOME}" -s bash)"
 
 COMPONENTS=(
     llvm-tools-preview
 )
 
 command -v rustup >/dev/null 2>&1 || {
-    echo "rustup not on PATH — asdf rust may not be installed" >&2
+    echo "rustup not on PATH — mise rust may not be installed" >&2
     exit 1
 }
 
