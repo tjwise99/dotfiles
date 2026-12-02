@@ -68,9 +68,9 @@ python3 packages/resolve.py --write-baseline
 ./install --packages
 ```
 
-`--packages` is not optional here. It is opt-in because it needs root, but asdf
-compiles and downloads, so nothing after it succeeds without `build-essential`,
-`curl` and `unzip`.
+`--packages` is not optional here. It is opt-in because it needs root, but mise
+downloads and cargo builds link, so nothing after it succeeds without
+`build-essential`, `curl` and `unzip`.
 
 Expect this to take a while on a fresh box: it installs Rust and Go toolchains
 and builds `gh-dash` and `gh-review` from pinned upstreams plus local patches.
@@ -165,13 +165,13 @@ And the check that the login shell alone cannot make — that a *non-interactive
 zsh has the toolchain, which is what `~/.zshenv` exists for:
 
 ```sh
-env -i HOME="$HOME" zsh -c 'command -v node'   # expect: ~/.asdf/shims/node
+env -i HOME="$HOME" zsh -c 'command -v node'   # expect: a path under ~/.local/share/mise/installs/node
 env -i HOME="$HOME" zsh -c 'command -v rg'     # expect: ~/.nix-profile/bin/rg
 env -i HOME="$HOME" zsh -c 'printf DATA'       # expect: DATA, and nothing else
 ```
 
-The first two are the tier boundary: asdf keeps the runtimes, Nix owns the CLI
-tools, and a tool in both must answer Nix.
+The first two are the tier boundary: mise keeps the runtimes and Nix owns the CLI
+tools; the README's Toolchain section says which wins when both carry one.
 
 The third matters as much as either. `ssh host <command>` runs a
 non-interactive shell whose stdout *is* the command's output, so anything
