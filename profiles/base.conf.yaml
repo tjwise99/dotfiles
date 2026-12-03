@@ -82,6 +82,9 @@
     ~/.config/systemd/user/dotfiles-sync.service: systemd/dotfiles-sync.service
     ~/.config/systemd/user/dotfiles-sync.timer: systemd/dotfiles-sync.timer
 
+    # Ages out stale Claude Code scratch under /tmp (user tmpfiles clean timer)
+    ~/.config/user-tmpfiles.d/claude-tmp.conf: systemd/claude-tmp.conf
+
 # Before asdf, not after it. asdf downloads and compiles: its plugins need
 # curl, unzip and a compiler, which packages/manifest.yaml is what declares. On
 # a machine that already has them the order is invisible, which is exactly why
