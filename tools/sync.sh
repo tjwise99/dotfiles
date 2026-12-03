@@ -43,6 +43,15 @@ if ! python3 tools/check-manifest.py --deployed >/dev/null 2>&1; then
     gate_note="manifest gate failing — run tools/check-manifest.py --deployed"
 fi
 
+# Removing a submodule, by this script's rebase or a manual pull, leaves its
+# checkout behind, and `git add -A` would stage it as a gitlink with no
+# .gitmodules entry. Before the add, so any run clears the last one's. Only when
+# nothing tracks it: a host still on a tree that has the submodule keeps it.
+# Delete once every host has synced past the dotbot-asdf removal.
+if [ -d dotbot-plugins/dotbot-asdf ] && [ -z "$(git ls-files -- dotbot-plugins/dotbot-asdf)" ]; then
+    rm -rf dotbot-plugins/dotbot-asdf
+fi
+
 if [ -n "$(git status --porcelain)" ]; then
     git add -A
     scope="$(git diff --cached --name-only | cut -d/ -f1 | sort -u | paste -sd, -)"
