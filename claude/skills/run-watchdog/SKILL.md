@@ -24,8 +24,10 @@ zeros. None of these announce themselves. Each tick checks the *evidence*, not t
    - invariants that must hold for the whole run (a pipeline paused, a lock held by one job at a time);
    - where stage-transition notes go (a ticket comment).
 2. **Schedule it** with `CronCreate`, recurring, on an off-minute pair (for example `13,43 * * * *`).
-   Put the whole checklist in the prompt; the tick has no other memory. Tell the user that recurring
-   jobs expire after 7 days.
+   Put the whole checklist in the prompt; the tick has no other memory. The scheduler shifts each job
+   by a fixed offset, so the cron minutes are not the fire times: tell the user the next-run time the
+   `CronCreate` result reports and the interval from there, never the minutes in the expression. Tell
+   the user that recurring jobs expire after 7 days.
 3. **Arm an end-waiter per detached chain** in addition to the tick: a background `until ! kill -0
    <pid>; do sleep 60; done` on the chain's pid, so the end is seen within a minute rather than up to
    30 minutes later. Wait on the **pid**, never on `pgrep -f <name>`: the waiter's own command line
