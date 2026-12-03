@@ -167,9 +167,13 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   the sentence is what gets acted on.
 - **Prove a check can fail before trusting it.** A test written first and watched failing (TDD red)
   already is that proof — write tests first, and don't break working code afterwards to re-prove
-  them. Seeding is for a check written after the thing it guards (a gate, a hook, a grep, a test
-  added to existing code): seed the defect *and* the spelled-differently-but-valid variant, since a
-  gate that catches the defect may also reject legal input. Confirm the seed
+  them. **Seeding a defect is an absolute last resort (user instruction, 2026-12-03)** — a throwaway
+  run proves something once and leaves nothing behind. In order of preference: a structure that makes
+  the defect impossible (one source of truth, a name derived rather than spelled twice); then a
+  permanent test, written failing first, that fails on every regression; only when neither can exist
+  — a gate, hook or grep whose behaviour no test can reach — seed it, and say in the plan why neither
+  alternative fits. When seeding, seed the defect *and* the spelled-differently-but-valid variant,
+  since a gate that catches the defect may also reject legal input. Confirm the seed
   landed — one that silently fails to apply looks exactly like a working check. A guard keyed on the
   same literal as the thing it guards cannot see that thing fail. A fix is not verified until the
   finding's **own** reproduction is re-run against it. A step added to a sequence must be re-run

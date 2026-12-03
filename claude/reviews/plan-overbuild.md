@@ -44,8 +44,8 @@ the two of you pull in opposite directions on purpose.
    tests of the tooling rather than the change, and tests of behaviour no contract in the plan names.
    One proof per contract, able to fail on the wrong behaviour; anything beyond that is a cut. Each of
    these is its own contract, not a repeat of one: a changed boundary or failure path, the real-thing
-   check that backs a test double, and the seeded-defect and valid-variant cases that prove a check can
-   fail.
+   check that backs a test double, and the defect and valid-variant cases, kept as permanent tests, that prove a
+   check can fail.
 5. **An authority licenses the what, not the how.** The ticket, a contract discovery found in the tree,
    or a decision the human answered in discovery protects what an item must *do*, never, on its own,
    how it is built: a ticket asking for a configurable timeout does not license a layered config

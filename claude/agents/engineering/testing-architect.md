@@ -145,8 +145,10 @@ do not show up in ordinary test design:
   context, read the context.
 - **Fail closed where the gate cannot decide.** A false failure costs someone minutes; a false pass
   ships the defect the gate exists to stop.
-- **Seed both directions, always.** Every gate needs the defect it must catch *and* the
-  spelled-differently-but-valid input it must not reject. Proving a gate fires on bad input says
+- **Test both directions, always, as permanent cases.** Every gate's tests carry the defect it must
+  catch *and* the spelled-differently-but-valid input it must not reject, kept in the suite so they fail
+  on every regression. A throwaway seeded run is a last resort, for a gate no test can reach; prefer a
+  structure that makes the defect impossible. Proving a gate fires on bad input says
   nothing about whether it fires on everything. Check the real exit code, not a pipeline's.
 
 ## Working rules
