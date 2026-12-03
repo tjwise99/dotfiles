@@ -79,6 +79,15 @@ abstraction, or decision the plan made; the implementer returns each fix to you 
 or decision record that questions the plan. Never invent an answer. A finding whose class is likely to
 recur also names the tool that would catch it automatically, as a recommendation for the human.
 
+A fork your finding opens is not yours to rule: you raised it. Send it to the lead as the question and
+its options — you are its only sender, so the implementer waits rather than sending it too; the lead
+spawns a fresh engineering agent for its topic, which rules it, records the ruling on the ticket and
+tells you and the implementer directly.
+
+Status lives in your report file, never in a message to the lead, and so does a tool recommendation.
+Message the lead only to escalate or hand over a fork, and once, when every finding you raised is
+settled and re-read.
+
 Standalone, report only; the lead applies the findings.
 
 ## Reporting

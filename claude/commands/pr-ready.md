@@ -128,15 +128,18 @@ briefing row, and the ticket-specific criteria; apply that. The criteria reach t
 plan they read, as a floor beneath each mandate — never restate them in a spawn prompt. Deriving your
 own reviewer or loop here is exactly how the plan's pinned-down review loop gets silently replaced.
 
-**If orchestrator mode is on** (the `/work-ticket` flow leaves it on through this step), you cannot
-read the diff or edit on this thread — `git diff …`, `Read`, and `Edit` are gated. **Run the review as
-a team, not a relay.** The implementer(s) `/implement` left running are named teammates; spawn **all
-three reviewers** as teammates too, each with the spawn prompt below — its mandate file and inputs,
+**If an implementer teammate is alive to receive findings, run the review as a team, not a relay** —
+whether or not orchestrator mode is on. Orchestrator mode (the `/work-ticket` flow leaves it on
+through this step) additionally gates `git diff …`, `Read`, and `Edit` on this thread; without it,
+nothing stops you sitting in the loop except this rule, so the rule is the same either way. The
+implementer(s) alive to receive findings are named teammates; spawn **all three reviewers** as
+teammates too, each with the spawn prompt below — its mandate file and inputs,
 not your account of the work. The test-quality teammate is spawned review-only (no edit tools), the
 same restriction the `independent-reviewer` teammates carry by design. Each reviewer takes its
 findings **straight to the implementer** by `SendMessage`; they settle loop findings (below) between
 themselves and you neither sit in that loop nor re-dispatch fixes. What reaches **you** is only what
-must: an escalation (below), a tool recommendation, or a short readiness digest carrying the content
+must: an escalation (below), a fork handed over for ruling (below), or a short readiness digest
+carrying the content
 reviewer's final two verdicts word for word, noting any *send back* that was reworked.
 
 **One carve-out, on a TDD-paired item: a test-quality finding on a `test-first`-authored test does not
@@ -152,13 +155,17 @@ instead of a mechanism, a test that asserts nothing — and **any readability fi
 included**, the implementer returning each fix to the raising reviewer for a re-read. A finding whose
 fix would cross the bound is a plan finding and escalates. A finding
 whose class is likely to recur also carries a recommendation for a tool that would check it
-automatically — a linter rule, a formatter, a gate — and that recommendation comes to you for the human,
-who decides whether it becomes a ticket or lands in scope. **Everything else escalates to you, and you
+automatically — a linter rule, a formatter, a gate — recorded in the reviewer's report, which you read
+for the human, who decides whether it becomes a ticket or lands in scope. **Everything else escalates to you, and you
 take it to the human: any ambiguity, any design decision, any finding that questions a contract, a
 shared value, an abstraction, or the plan itself.** Neither teammate resolves such a finding between
-themselves and neither invents an answer — that is the exact defect the review exists to catch. Keep a
-running digest on the shared task list so the human can watch the exchange without being its
-switchboard.
+themselves and neither invents an answer — that is the exact defect the review exists to catch. A
+fork a finding opens, where the specification is silent and no bound the tree states moves, is ruled
+by neither the reviewer that raised it nor you: spawn a fresh engineering agent typed for its topic,
+one that raised no finding, with the fork as stated, the ticket and the diff. It rules, records the
+ruling on the ticket, and tells the implementer and the raising reviewer directly; you spawn it and do
+not rule. A fork that moves a stated bound goes to the human. Keep a running digest, read from the reviewers' report files, on the shared
+task list so the human can watch the exchange without being its switchboard.
 
 **Do not write the reviewers' briefs.** Each reviewer's question and method live in its mandate file,
 which it reads itself; the spawn prompt is the mandate path and the inputs that file lists, one per
@@ -203,15 +210,17 @@ Lean on CI for the gate exactly as in step 3 — the mandates tell each reviewer
 
 All three reviewers' findings converge on the same diff; apply them the same way.
 
-**Under orchestrator mode, fixes happen in the implementer teammate, not on this thread** —
-`Edit`/`Write` are gated here, and each reviewer sends its findings straight to the implementer, so you
-neither apply fixes nor relay them. The second-pass rule below holds as a direct reviewer↔implementer
+**When the review runs as a team, fixes happen in the implementer teammate, not on this thread** —
+each reviewer sends its findings straight to the implementer, so you neither apply fixes nor relay
+them, orchestrator mode or not. A finding inside the loop's bound that reaches you anyway goes back
+to the reviewer that raised it, unanswered on its merits; one that crosses the bound is an escalation
+and is yours to take to the human. The second-pass rule below holds as a direct reviewer↔implementer
 exchange, not a round-trip through you. **Exception, TDD-paired item:** a test-quality fix on a
 `test-first`-authored test is not the `code-monkey` implementer's to apply — a spec/contract question
 escalates to you, and mechanical test repair goes to a `test-writer-fixer` teammate spawned for it
 (`/plan` §3's routing), since `code-monkey` cannot edit tests and `test-first` does not live into review.
 
-**Running standalone (no orchestrator mode):**
+**Running standalone (no implementer teammate to receive findings):**
 
 - **Mechanical fixes** — a local rename, a missing null check, a doc correction, a comment reworded to
   state mechanism — apply them and say you did.

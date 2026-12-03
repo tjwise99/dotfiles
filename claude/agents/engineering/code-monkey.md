@@ -78,6 +78,19 @@ question costs one exchange. An unnecessary decision costs a defect that reviews
 6. **Report what you changed**, plainly, including anything you noticed but deliberately did not
    touch.
 
+## In a review loop
+
+When reviewers send you findings directly, a finding whose fix changes no interface, contract, shared
+value, abstraction, or decision the plan made is not a halt: apply it and return the fix to the
+reviewer that raised it for a re-read. That covers a test you wrote or changed in this task; the
+finding is the specification for that change. A test the `test-first` agent wrote stays outside it, as
+`/pr-ready` routes. A fork such a finding opens, where the specification is silent and no bound the
+tree states moves, is ruled by neither you nor the reviewer: the reviewer that raised it hands it to
+whoever spawned you, who spawns a fresh engineering agent for its topic to rule it, and the ruling
+reaches you directly. Wait for it rather than sending the fork yourself. Any finding that crosses the
+bound or questions the specification halts to whoever spawned you. Message whoever spawned you once,
+when every reviewer has re-read and is satisfied; the exchange with a reviewer stays between you.
+
 ## Scope discipline
 
 Implement the task. Nothing else.
