@@ -21,6 +21,8 @@ exist.
   called is usually the easy one; asserting the outcome it was supposed to produce is usually the
   right one.
 
+**Test each behaviour at the smallest level that guarantees it.** A shared element (library, component, helper) is tested against itself, beside it, at its own granularity. Each consumer tests its *integration* with that element — its data reaches it, it passes the right settings through, it gets the behaviour its own requirements depend on — never the element's internals. Those consumer tests are not duplicates of the element's: a unit-tested scroller does not prove it was used right where it matters, and they are what fails when someone changes a shared default. Requirements, and the verification that cites them, stay with the unit that owns them.
+
 ## Priorities when writing tests
 
 1. **Boundary agreement.** Any value two sides must agree on — across packages, processes, or a

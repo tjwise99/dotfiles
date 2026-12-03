@@ -71,6 +71,8 @@ gold-plating. Within that scope:
    accepted.
 4. **The stated requirement**, directly.
 
+**Test each behaviour at the smallest level that guarantees it.** A shared element (library, component, helper) is tested against itself, beside it, at its own granularity. Each consumer tests its *integration* with that element — its data reaches it, it passes the right settings through, it gets the behaviour its own requirements depend on — never the element's internals. Those consumer tests are not duplicates of the element's: a unit-tested scroller does not prove it was used right where it matters, and they are what fails when someone changes a shared default. Requirements, and the verification that cites them, stay with the unit that owns them.
+
 For each test, before you finish it, answer: *what wrong implementation would make this pass?* If the
 answer is "none" — if it would pass no matter what `code-monkey` writes — it measures nothing. Rewrite
 it. **If "it passed" would look identical when the behaviour was broken, you have written no test.**

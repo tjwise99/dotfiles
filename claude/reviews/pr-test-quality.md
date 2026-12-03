@@ -66,13 +66,16 @@ Check for:
   library, a generator, a host, an I/O edge) is written against that machinery, over its real
   configuration or a toy, in that machinery's own test file — never through one consumer that happens
   to use it. A test in a consumer's suite (one algorithm, one service, one plugin) tests only that
-  consumer. A consumer test that really exercises the shared machinery is misplaced: move it to the
-  machinery's tests, generalised, or delete it if the machinery's tests already cover it. Shared
+  consumer. A consumer test that re-asserts the shared machinery's *internals* is misplaced: move it to the
+  machinery's tests, generalised, or delete it if the machinery's tests already cover it. A consumer
+  test that proves its *integration* (its data reaches the machinery, its settings pass through, it
+  gets the behaviour its requirements depend on) is not a duplicate and stays. Shared
   fixtures live in a shared conftest/helper, never in one consumer's test file. A shared fixture
   holds plumbing, or data generated from the system's own contract, never one component's, sensor's
   or algorithm's literal values; two files using the same specific data does not make it shared.
   Shared tests range over everything the contract declares, so the next component is covered without
   anyone adding a fixture.
+- **Each behaviour is tested at the smallest level that guarantees it.** A shared element (library, component, helper) is tested against itself, beside it, at its own granularity. Each consumer tests its *integration* with that element — its data reaches it, it passes the right settings through, it gets the behaviour its own requirements depend on — never the element's internals. Those consumer tests are not duplicates of the element's: a unit-tested scroller does not prove it was used right where it matters, and they are what fails when someone changes a shared default. Requirements, and the verification that cites them, stay with the unit that owns them.
 - **Tests read the way §"How a test reads" in `~/.claude/agents/engineering/testing-architect.md`
   sets out.** Read that section first and walk each test the diff adds or changes against every item
   in it. The goal is human readability; judge that, not line count. **Code a diff moved verbatim is no

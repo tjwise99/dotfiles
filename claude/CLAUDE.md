@@ -202,6 +202,7 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   rule exists to stop. Corollary (user, 2026-10-02): prefer a structure that makes a regression
   impossible over a guard that parses for it — one entry point and a one-line grep, never a scanner
   that grows its own parser.
+- **Test each behaviour at the smallest level that guarantees it.** A shared element (library, component, helper) is tested against itself, beside it, at its own granularity. Each consumer tests its *integration* with that element — its data reaches it, it passes the right settings through, it gets the behaviour its own requirements depend on — never the element's internals. Those consumer tests are not duplicates of the element's: a unit-tested scroller does not prove it was used right where it matters, and they are what fails when someone changes a shared default. Requirements, and the verification that cites them, stay with the unit that owns them.
 - **Thoroughness is a method, not a resolve.** Enumerate the properties the artifact must hold; check
   each against the real artifact with real data, not a fixture; hunt the class behind the instance;
   leave each as a check that fails on regression. Not a quota — a clean diff is clean.

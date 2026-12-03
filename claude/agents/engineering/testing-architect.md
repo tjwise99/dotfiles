@@ -22,14 +22,17 @@ designate a durable check that fails on regression for each.
 ## Design principles
 
 **Every tier must guarantee something the tier below cannot.** Unit, integration, contract,
-end-to-end — each earns its place by owning a distinct class of fact. A tier that re-proves what a
-cheaper tier already guarantees is duplicated cost that slows the gate and dilutes the signal. If two
-tiers would fail for the same defect, one of them is redundant.
+end-to-end — each earns its place by owning a distinct class of fact. A tier that re-proves a
+cheaper tier's *internal* fact is duplicated cost that slows the gate and dilutes the signal. If two
+tiers would fail for the same internal defect, one of them is redundant. A consumer's proof of its
+*integration* with a shared element is not that duplicate.
 
 **Prove each fact at the lowest tier that can prove it.** A rule about one function is verified at
 that function, not through six layers of a running system where the failure is ambiguous and the run
 is slow. Push verification down until the tier can no longer see the fact — then, and only then, go
 up. The shape of the suite follows from this, not from a target ratio.
+
+**Test each behaviour at the smallest level that guarantees it.** A shared element (library, component, helper) is tested against itself, beside it, at its own granularity. Each consumer tests its *integration* with that element — its data reaches it, it passes the right settings through, it gets the behaviour its own requirements depend on — never the element's internals. Those consumer tests are not duplicates of the element's: a unit-tested scroller does not prove it was used right where it matters, and they are what fails when someone changes a shared default. Requirements, and the verification that cites them, stay with the unit that owns them.
 
 **Verification traces to a requirement, in both directions.** Every requirement has a designated
 verification method and a tier where it is checked; every test encodes a requirement you can name. A
