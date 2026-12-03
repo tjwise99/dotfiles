@@ -7,8 +7,8 @@ pywal|gtk) ;;
 esac
 
 # gtk reads the theme through PyGObject, which is a distro package bound to the
-# system interpreter — `python3` is uv's here (asdf/uv-python.sh) and does not
-# carry it, so this source failed with ModuleNotFoundError while pywal worked.
+# system interpreter — `python3` is mise's here and does not carry gi, so this
+# source failed with ModuleNotFoundError while pywal worked.
 # Chosen by what can import gi rather than by a path, which differs per host.
 # render.py runs resolve.py with sys.executable, so the choice reaches both.
 py=python3

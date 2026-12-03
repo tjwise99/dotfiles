@@ -14,6 +14,11 @@
 # because the `command -v` guards below ask PATH what they resolve to.
 command -v __wise_path_apply >/dev/null 2>&1 && __wise_path_apply
 
+# Keeps PATH following the working directory, so a project's mise.toml takes
+# effect on cd. shell/env.sh has already given non-interactive shells the global
+# tools.
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
+
 alias ls='ls --color=auto'
 alias ll='ls -alF'
 alias la='ls -A'
@@ -21,7 +26,7 @@ alias l='ls -CF'
 alias grep='grep --color=auto'
 alias dirsize='sudo du -hc . | sort -rh | head -20'
 
-# Guarded for the same reason shell/env.sh guards EDITOR: nvim arrives from asdf,
+# Guarded for the same reason shell/env.sh guards EDITOR: nvim arrives from mise,
 # so on a host that has not finished ./install it is absent, and an unguarded
 # alias would take `vim` down with it rather than falling back to the vim that is
 # there. EDITOR stays on vim deliberately — an alias reaches this shell only, so

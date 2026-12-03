@@ -190,7 +190,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "env PATH=\"$HOME/.local/bin:$HOME/.asdf/shims:$PATH\" ccstatusline"
+    "command": "env PATH=\"$HOME/.local/bin:$PATH\" mise exec -C \"$HOME\" -- ccstatusline"
   },
   "feedbackDrafts": "off",
   "modelSettings": {

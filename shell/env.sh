@@ -50,18 +50,16 @@ fi
 #   ~/bin                            hand-written scripts
 #   ~/.nix-profile/bin               Home Manager, standalone form
 #   /etc/profiles/per-user/<u>/bin   Home Manager, NixOS module form
-#   ~/.asdf/shims                    language runtimes
 #   ~/.local/bin                     pip and npm user installs
 #
-# Nix ahead of asdf: the two overlap only on CLI tools being moved into
-# home.packages, since Nix packages none of the runtimes asdf pins.
+# mise's tool directories are added after this list is applied: `mise env` below
+# for non-interactive shells, `mise activate` in shell/interactive.sh otherwise.
 #
 # Applied least-preferred first, each call moving its argument to the front.
 # shell/interactive.sh calls this again, because /etc/profile runs after
 # ~/.zshenv and the distro's Nix packaging prepends there.
 __wise_path_apply() {
   __wise_path_prefer "${HOME}/.local/bin"
-  __wise_path_prefer "${HOME}/.asdf/shims"
 
   # USER is unset under some launchers. Guarded on the directory, so a wrong
   # guess adds nothing.
@@ -75,6 +73,18 @@ __wise_path_apply() {
 }
 
 __wise_path_apply
+
+# mise's tool directories, resolved once at shell start for non-interactive
+# callers. Interactive shells get `mise activate` from shell/interactive.sh
+# instead: baking the starting directory's tools in here would outlive a cd. A
+# failing `mise env` (an untrusted mise.toml in the cwd, say) prints nothing, so
+# the global toolset is used instead.
+case $- in
+  *i*) ;;
+  *) if command -v mise >/dev/null 2>&1; then
+       eval "$(mise env -s bash 2>/dev/null || mise env -C "${HOME}" -s bash 2>/dev/null)"
+     fi ;;
+esac
 
 # ssh consults this only when no tty is attached, so interactive shells keep
 # prompting inline; sudo only under `sudo -A`. Covers the tty-less callers
