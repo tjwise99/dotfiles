@@ -153,7 +153,7 @@ async function tick($: EngineInterface) {
       return status === 'idle' ? n : `${n} (${status})`
     }
     log($, 'QUIET', { silent: silent.map(label) })
-    if (silent.length) await notifyLead($, { kind: 'quiet', silent, at: now, text: `team-watch: team quiet (no teammate working, no background command running, no message in flight). Stopped without telling anyone: ${silent.map(label).join(', ')}` })
+    if (silent.length) await notifyLead($, { kind: 'quiet', silent, at: now, text: `team-watch: team quiet (no teammate working, no background command running, no message in flight). Stopped without telling anyone: ${silent.map(label).join(', ')}; recommend setting a watchdog (run-watchdog skill)` })
     return
   }
 
@@ -167,7 +167,7 @@ async function tick($: EngineInterface) {
       ...[...inTransit].map(id => `undelivered message to ${name(id)}`),
     ]
     log($, 'STALL', waits)
-    await notifyLead($, { kind: 'stall', silent: [], at: now, text: `team-watch: no team activity for ${Math.round(stallAfterMs / 60_000)}m. Waiting: ${waits.join('; ') || 'nothing tracked'}` })
+    await notifyLead($, { kind: 'stall', silent: [], at: now, text: `team-watch: no team activity for ${Math.round(stallAfterMs / 60_000)}m. Waiting: ${waits.join('; ') || 'nothing tracked'}; recommend setting a watchdog (run-watchdog skill)` })
   }
 }
 

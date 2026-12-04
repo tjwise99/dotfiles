@@ -8,8 +8,8 @@ harness behaviour that makes a lead either deaf to its team or flooded by it.
 | A SendMessage from the lead or another teammate to a busy teammate is held until the teammate's turn ends (anthropics/claude-code issue #99111 mid-turn delivery) | Adds the message to the teammate's next tool result as context; drops the harness's later duplicate |
 | Every teammate turn end sends the lead an idle notification, which wakes it and stays in its context | Swallows idle notifications before they are queued |
 | A background command finishing while its teammate is idle never starts the teammate's turn | Nudges the teammate 30 s after the completion notice if it has not run |
-| A teammate that stops, fails or is killed without reporting is never surfaced | When nothing in the team is moving, sends the lead one line naming every teammate that stopped without telling anyone |
-| A long wait gives the lead no signal | After 10 min with no team activity, sends the lead one line naming what is outstanding |
+| A teammate that stops, fails or is killed without reporting is never surfaced | When nothing in the team is moving, sends the lead one line naming every teammate that stopped without telling anyone, and recommends setting a watchdog (run-watchdog skill) |
+| A long wait gives the lead no signal | After 10 min with no team activity, sends the lead one line naming what is outstanding and recommends setting a watchdog (run-watchdog skill) |
 
 "Moving" means a teammate mid-turn, a teammate waiting on its own background command, a completion
 notice not yet picked up, or a message sent to a teammate that has not started its turn. A teammate
