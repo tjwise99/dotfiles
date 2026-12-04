@@ -55,7 +55,7 @@ the result (`gh pr checks <n>`) rather than reproducing it locally. Checking CI 
 full local run is not, and running it in a subagent as well triples the cost for the same answer.
 
 - **Push early — here, not at the end** — so CI runs while you do the docs sweep and review. Iterate:
-  if a job is red, read its log, fix, push, re-check.
+  if a job is red, read its log, fix, push, re-check (standalone mode; in team mode the owner who lands a round's last fix runs the gate and pushes).
 - **Local runs are for fast, targeted checks only:** one changed unit test, a type-check on touched
   files, a lint of the diff — or a sanity pass before the first push exists. Never the whole gate.
 - **Watch for local checks that false-pass.** A package installed in isolation by CI but resolving
@@ -142,6 +142,13 @@ must: an escalation (below), a fork handed over for ruling (below), or a short r
 carrying the content
 reviewer's final two verdicts word for word, noting any *send back* that was reworked.
 
+**During review you are silent and ask for nothing.** `/implement`'s report-to-lead contract ends when
+this command starts: a live implementer reports a fix to the reviewer that raised it, never to you. You
+ask no teammate for status or a head sha — read state yourself from git, `gh pr checks` and the
+reviewers' report files. The owner who lands a round's last fix runs the gate and pushes; you neither
+assign nor relay pushes. Between an escalation and the final digest you post nothing to the human: no
+relayed teammate messages, no progress narration.
+
 **One carve-out, on a TDD-paired item: a test-quality finding on a `test-first`-authored test does not
 go to the `code-monkey` implementer** — it cannot edit tests, and `test-first` is gone by review time.
 If the finding questions whether the test correctly encodes or omits a spec'd contract, it escalates to
@@ -170,7 +177,7 @@ progress; and it tells the implementer and the raising reviewer directly; you sp
 not rule. A fork that moves a stated bound, is scope or irreversible, or that the engineering agent cannot settle
 from the tree, goes to the human, one question at a time with a lean. Keep a running digest, read from
 the reviewers' report files, on the shared
-task list so the human can watch the exchange without being its switchboard.
+task list as a record the human reads when they choose; it is never a message posted to them.
 
 **Do not write the reviewers' briefs.** Each reviewer's question and method live in its mandate file,
 which it reads itself; the spawn prompt is the mandate path and the inputs that file lists, one per
@@ -241,7 +248,7 @@ the human), and mechanical test repair goes to a `test-writer-fixer` teammate sp
   patching them yourself puts unreviewed changes back downstream of your only independent read. CI
   passing is not a substitute; CI never reviewed anything.
 
-Commit fixes as their own review-fix commit(s), push, and re-confirm the affected CI job.
+Commit fixes as their own review-fix commit(s), push, and re-confirm the affected CI job (standalone mode; in team mode the owner who lands a round's last fix runs the gate and pushes).
 
 A clean diff is a clean diff — say so plainly rather than inventing issues to look thorough. **A
 passing review is not authorization to merge** (step 7).

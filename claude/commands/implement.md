@@ -61,7 +61,7 @@ So it need not re-derive context:
   test↔code dispute (§3) rather than either side weakening a test.
 - The **escalation rule** (§3) and the return contract: **report what changed and the commit/PR refs
   in ≤10 lines; write anything longer to a file.** Fat reports re-pollute the context this delegation
-  protects.
+  protects. The contract ends when `/pr-ready` starts (`/pr-ready`'s Code review section rules review-time reporting). Escalations (§3: ambiguity, design, contract, plan) still go to the lead in every phase; only routine fix reports stop going to it once review starts.
 - The **review feedback loop the plan named**: it stays alive after implementing, receives the three
   reviewers' findings **directly by `SendMessage`**, resolves any mechanical or readability finding,
   restructures included, whose fix changes no interface, contract, shared value, abstraction, or
