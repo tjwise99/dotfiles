@@ -16,7 +16,7 @@ yet, stop and say so: run `/design-first` instead.
 
 Move discovery *before* planning, so unknowns surface now — while they are cheap — instead of
 mid-implementation, where they get resolved by guessing or by inventing scope no one asked for. This
-command ends by handing decisions **up to the human**. It does not plan, branch, or write code.
+command ends by handing the decisions only the human can make **up to the human**; minor engineering forks are ruled by the typed engineering agent for their topic (§4). It does not plan, branch, or write code.
 
 **Runs in orchestrator mode** — `/discover` turns it on automatically. Recon is delegated so the
 orchestrating context stays lean; the gate enforces it. Your job is to slice the work, brief the
@@ -89,8 +89,9 @@ artifacts:
 
 - **A surface map** — what this work actually touches, its blast radius, the patterns it must match.
 - **An open-decisions list** — every ambiguity, missing spec, scope boundary, or fork discovery
-  turned up, each framed as a decision *you* cannot make for the human: the options and the tradeoff,
-  not a recommendation dressed as a finding.
+  turned up, each framed as a decision *you* cannot make: the options and the tradeoff,
+  not a recommendation dressed as a finding. Mark each **minor fork** (the spec is silent and no stated
+  bound moves) or **for the human** (scope, anything irreversible, a bound the tree already sets).
 
 Dedup across agents — a decision two slices raise is one decision.
 
@@ -108,7 +109,9 @@ appears unnecessary because *X*, so the options are close it, rescope it, or (if
 still holds) show why. Do not plan, do not branch — a premise that does not hold ends the ticket here,
 and confirming that with the human is the whole return of this run.
 
-Otherwise, bring the open-decisions list **to the human** and stop. Do not plan, do not branch, do not
+Otherwise sort the open-decisions list per your global rule *Minor questions go to an engineering agent*.
+Each minor fork goes to the typed engineering agent for its topic, which rules and records the ruling on
+the ticket. Bring the rest **to the human**, one question at a time with a lean, and stop. Do not plan, do not branch, do not
 write code. State the rule every downstream step inherits, because it is the one this command exists to
 enforce:
 

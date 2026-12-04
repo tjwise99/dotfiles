@@ -25,7 +25,9 @@ unneeded work enter.
   reports the premise *failed*, do not re-verify or plan: that is a close-or-rescope call for the human.
 - Build only on the surface map and the **answered** decisions. A decision still open is a blocker —
   surface it and stop; do not plan past it.
-- If planning reveals a fork discovery missed, treat it the same way: raise it to the human, never pick.
+- If planning reveals a fork discovery missed, treat it the same way, never pick: a minor fork goes to
+  the typed engineering agent for its topic, which rules and records it on the ticket; the rest goes to
+  the human.
 - Scale depth to the work — light for the trivial, thorough for the ambiguous — but never skip the
   pass. Where the ticket already locks the approach, this is fast: confirm the plan matches, note the
   scope boundaries, done.
@@ -58,7 +60,8 @@ unneeded work enter.
   **interleaved** test↔code loop is wanted instead. A work-item with **no meaningful test surface**
   (pure docs or config) skips the pairing, but the plan **states that skip explicitly** — an unrecorded
   skip is how TDD quietly lapses. Both are named teammates so the red→green handoff and any test↔code
-  contract dispute run over `SendMessage`, escalating to the human when the spec does not decide.
+  contract dispute run over `SendMessage`, escalating to the orchestrator when the spec does not decide —
+  who has a minor fork ruled by the typed engineering agent and takes the rest to the human.
 - **Who opens the PR.** Decide explicitly — `/pr-ready` needs one to exist. Either the implementer
   opens it (brief it to) or this thread does after implementation.
 - **How review will run — settle it now, as an approved part of the plan.** The plan must scope far
@@ -75,11 +78,13 @@ unneeded work enter.
     for a re-read; a finding whose class is likely to recur also carries a recommendation for a tool
     that would check it automatically, which goes to the human to ticket or take in scope; any
     ambiguity, any design decision, anything that touches a contract, a shared value, an abstraction, or
-    the plan itself escalates to the human. A plan that does not name this leaves the implementer with
+    the plan itself escalates to the orchestrator, who rules a minor fork through the typed engineering
+    agent and takes the rest to the human. A plan that does not name this leaves the implementer with
     no defined way to get its review feedback, which is the exact failure this step exists to prevent.
     **On a TDD-paired item, name where a test-quality finding on a `test-first`-authored test goes** —
     not to `code-monkey`, which cannot edit tests. If the finding says the test wrongly encodes or omits
-    a spec'd contract, it is a requirement question and escalates to the human; if it is mechanical
+    a spec'd contract, it is a requirement question and escalates (a minor wording fork to
+    `systems-requirements-engineer`, a changed contract to the human); if it is mechanical
     post-code test repair, it belongs to `test-writer-fixer` (the after-code test agent). `test-first`
     is gone by review time, so it is never the owner.
   - **The briefing row** — which row of `/pr-ready` §6's authorship table applies, recorded as its
@@ -142,8 +147,9 @@ directions, which is why they are separate reviewers and not one brief.
   already covers it. A suspicion the blind pass missed is a finding about the review as well as the
   plan; say so to the human.
 
-**The reads are a cycle, not a gate.** Resolve each hole and cut **with the human, in conversation**, and
-fold the answers into the plan. Then the revised plan goes back to **both** reviewers — the same named
+**The reads are a cycle, not a gate.** Resolve each hole and cut with the human, in conversation, when it is
+scope, irreversible or moves a stated bound, and by the typed engineering agent when it is a minor fork,
+recording each ruling on the ticket, and fold the answers into the plan. Then the revised plan goes back to **both** reviewers — the same named
 teammates, so they hold their earlier findings — for a **full re-read of the whole revised plan**
 against the ticket, not a check of the parts you point them at. Where `/pr-ready` sends a fix back for
 a pass scoped to that fix, a plan gets the whole re-read: it is small, and every settlement is new plan

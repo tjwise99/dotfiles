@@ -21,7 +21,8 @@ brief, so there is no straight-to-implementation escape hatch.
 ## 1. Discover
 
 - Run **`/discover $ARGUMENTS`** — it pulls the ticket, fans out read-only recon, and brings the open
-  decisions up to you *before* anything is planned. Discovery done late, mid-implementation, is the
+  decisions that are yours up to you, and has minor engineering forks ruled by the typed engineering
+  agent, *before* anything is planned. Discovery done late, mid-implementation, is the
   failure this flow exists to prevent; do not shortcut it.
 - **Its first job is to verify the ticket's premise** — that the problem is real against today's tree.
   If discovery reports the premise does not hold (the tree already handles it, the defect won't

@@ -156,15 +156,17 @@ included**, the implementer returning each fix to the raising reviewer for a re-
 fix would cross the bound is a plan finding and escalates. A finding
 whose class is likely to recur also carries a recommendation for a tool that would check it
 automatically — a linter rule, a formatter, a gate — recorded in the reviewer's report, which you read
-for the human, who decides whether it becomes a ticket or lands in scope. **Everything else escalates to you, and you
-take it to the human: any ambiguity, any design decision, any finding that questions a contract, a
-shared value, an abstraction, or the plan itself.** Neither teammate resolves such a finding between
+for the human, who decides whether it becomes a ticket or lands in scope. **Everything else escalates to you: any
+ambiguity, any design decision, any finding that questions a contract, a shared value, an abstraction,
+or the plan itself.** A fork the specification is silent on is ruled as below; the rest you take to the
+human. Neither teammate resolves such a finding between
 themselves and neither invents an answer — that is the exact defect the review exists to catch. A
 fork a finding opens, where the specification is silent and no bound the tree states moves, is ruled
 by neither the reviewer that raised it nor you: spawn a fresh engineering agent typed for its topic,
 one that raised no finding, with the fork as stated, the ticket and the diff. It rules, records the
 ruling on the ticket, and tells the implementer and the raising reviewer directly; you spawn it and do
-not rule. A fork that moves a stated bound goes to the human. Keep a running digest, read from the reviewers' report files, on the shared
+not rule. A fork that moves a stated bound, or is scope or irreversible, goes to the human, one question at a
+time with a lean. Keep a running digest, read from the reviewers' report files, on the shared
 task list so the human can watch the exchange without being its switchboard.
 
 **Do not write the reviewers' briefs.** Each reviewer's question and method live in its mandate file,
