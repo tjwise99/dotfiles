@@ -1,18 +1,19 @@
 ---
 name: run-watchdog
 description: >-
-  Recurring watchdog for long unattended work: detached builds, device test chains, and teammate
-  agents. Schedules a 30-minute check that verifies progress from files and processes (never from an
-  agent's status claim), fixes mechanical stalls, nudges idle teammates, and reports one line per tick.
-  Invoke when a session will run builds, soaks, captures or multi-agent work while the user is away, or
-  when the user asks to "keep an eye on", "watch", or "babysit" a run.
+  Recurring watchdog for long-running work: detached builds, test runs, device test chains, soaks and
+  captures. Schedules a 30-minute check that verifies progress from files and processes (never from an
+  agent's status claim), fixes mechanical stalls, and reports one line per tick. Invoke at the moment
+  you start any build, test run, capture or background wait expected to take more than about 10
+  minutes, whether or not the user is present, and when the user asks to "keep an eye on", "watch",
+  or "babysit" a run. Teammate agents are covered by the team-watch plugin, not this skill.
 ---
 
 # Run watchdog
 
 The watchdog exists because unattended work stalls quietly. A chain waits forever on a marker nobody
-writes, a teammate goes idle believing someone else will act, a disk fills and turns results into
-zeros. None of these announce themselves. Each tick checks the *evidence*, not the narrative.
+writes, a build hangs with its log frozen, a disk fills and turns results into zeros. None of these
+announce themselves. Each tick checks the *evidence*, not the narrative.
 
 ## Set up (once per session)
 
@@ -43,12 +44,9 @@ Read only counts, last lines and mtimes. Never dump a log into context.
 2. **Processes.** List the running chains with `ps -eo pid,etime,args | grep -E '[o]rchestrate'`: the
    bracket keeps grep from matching its own command line. Better still, `kill -0 <pid>` each known pid.
    Trust this over any agent's account of what is running.
-3. **Agents.** `ListAgents`. A teammate idle while its stage is unfinished, or silent for more than 30
-   minutes, is a stall. Before nudging, check whether its last idle notice predates your last message:
-   messages cross in transit, and one may already be queued.
-4. **Space.** `df` every capture destination. A RAM-backed `/tmp` that fills both truncates evidence and
+3. **Space.** `df` every capture destination. A RAM-backed `/tmp` that fills both truncates evidence and
    squeezes the host.
-5. **Invariants.** Each one checked by its own command, for example `systemctl --user is-active
+4. **Invariants.** Each one checked by its own command, for example `systemctl --user is-active
    <timer>` printing `inactive` or `failed`.
 
 ## Acting on what you find
@@ -56,9 +54,6 @@ Read only counts, last lines and mtimes. Never dump a log into context.
 - **Missing marker:** confirm the job really finished, from its exit line, then `touch` the marker
   yourself and check that the downstream chain moves. Tell the owner of the script to write markers
   from an `EXIT` trap inside each orchestrator, not from an outer wrapper.
-- **Idle teammate:** send one specific instruction (what to start, with which id) and ask for a
-  one-line confirmation carrying a pid or SHA. Then verify that the artifact exists: `ls` the log or
-  `grep` the script. An acknowledgement is not an action.
 - **Disk filling:** move *finished* evidence to real disk and leave symlinks so paths still resolve.
   The bytes stay unchanged; only the location moves. Never move a directory still being written. Have
   every capture loop check free space before each batch and abort cleanly below a floor.
