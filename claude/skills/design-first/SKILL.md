@@ -23,16 +23,20 @@ shape leaves every structural question to be invented mid-build, and each one in
 reversed later.
 
 **The main thread is the architect.** It designs the target itself and keeps the human's decisions;
-only recon and review are delegated. A spawned architect is never used: it knows only its brief, so
-every premise the lead already holds — the request, the rulings, the conversation — would be relayed
-and lost in the relay.
+recon, review and minor-fork consults are delegated. The design itself is never handed to a spawned
+architect: it knows only its brief, so every premise the lead already holds — the request, the
+rulings, the conversation — would be relayed and lost in the relay. A minor fork is the exception, and
+only because the brief for it is small: the typed engineering agent is spawned with the request, the
+human's rulings and the premises that fork needs.
 
-**Design is a conversation with the human, not a document handed to them.** Every decision is asked
-in the conversation the moment it surfaces: one question, its honest pros and cons in prose, a lean,
+**Design is a conversation with the human, not a document handed to them.** Every decision that is
+the human's — scope, anything irreversible, a bound the tree already sets that would move, and
+whatever the engineering agent cannot settle from the tree — is asked in the conversation the moment
+it surfaces: one question, its honest pros and cons in prose, a lean,
 then stop and wait for the answer. Design continues only on the answer. A decision is never filed in
 the page, in a list of open questions, or behind a "shall I draw it?" — a page or list that holds an
 unanswered decision is the failure this rule exists to stop. Nothing is drawn, built or published
-while a decision the design depends on is unanswered; when unsure whether to ask, ask.
+while a decision the design depends on is unanswered; when unsure whether a fork is minor, it is not.
 
 ## 1. Take stock
 
@@ -44,8 +48,8 @@ the human — no findings dump, no question list. Each recon agent writes its fi
 ## 2. Design it
 
 The main thread designs, adopting inline the persona of the architect whose domain fits
-(`software-architect` by default; a more specific architect when one fits) — read its agent file, never
-spawn it. It works from:
+(`software-architect` by default; a more specific architect when one fits) — read its agent file; the
+design is never spawned. It works from:
 
 - the request in the human's own words, the recon files, the current tree, and the documents that
   already decide anything;
@@ -60,7 +64,9 @@ And it holds itself to these, every time:
 - **Ask, never invent.** Any fork the inputs do not settle — scope, anything irreversible, a
   capability someone uses, a premise that turns out wrong — is asked in the conversation then and
   there, with a lean, and the design waits for the answer. A minor fork (naming, where a helper lives,
-  a wording) the lead rules itself and says so in one line, so the human can overrule it.
+  a wording) goes to the typed engineering agent for its topic, and the ruling is recorded in the
+  design page's rulings tab and carried onto the ticket when §6 writes it; the lead never rules it
+  itself. Whatever that agent cannot settle from the tree comes to the human.
 - **Settle facts from the source, never hand up an unknown you can check.** "Don't invent" means read
   the code — this repo's and any system it relies on — not list what you have not looked at. An
   unknown reaches the human only when no file, command or test available here can settle it.
