@@ -76,13 +76,15 @@ dump file/diff/tree content — `git show`/`diff`/`log -p`, `rg`, file readers, 
   own trees: the durable deliverables tree (`~/.claude/deliverables/…`), so it can read back what
   agents write there and recover an unfinished synthesis after the session; its memory tree
   (`~/.claude/projects/*/memory/`), read and write; and the harness plan
-  store (`~/.claude/plans/`), read and write. Also readable, never writable: the files the Artifact
-  tool's `read` saves (`~/.claude/projects/*/*/tool-results/artifact-*.html`), which the tool
-  requires be Read in full before it counts the artifact as viewed. Memory and plans are orchestrator-native bookkeeping,
+  store (`~/.claude/plans/`), read and write. Memory and plans are orchestrator-native bookkeeping,
   not churn — their content is authored from the conversation and cannot be delegated (a subagent has
   no conversation to remember or plan), so gating the write would only push the model to launder it
   through a throwaway subagent. None of the three is published (`~/.claude` is not symlinked into the
   tree).
+  Also readable by Read only, never writable: the files the Artifact tool's `read` saves
+  (`~/.claude/projects/<project>/<session>/tool-results/artifact-<name>.html`, one path component
+  per placeholder), which the tool requires be Read in full before it counts the artifact as
+  viewed.
 - **Deliverable enforcement.** In orchestrator mode, `deliverable-assign.sh` (SubagentStart) hands
   each subagent a deliverable path — a pure function of `session_id` + `agent_id`, under the durable
   `~/.claude/deliverables` tree (not `/tmp`, and not deleted at SessionEnd, so an unfinished synthesis

@@ -232,7 +232,8 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
 - **Minor questions go to an engineering agent; the rest come to the user.** A minor fork (a clock
   frame, where a helper lives, an instrument choice, a requirement's wording) is ruled by the typed
   engineering agent for its topic — an architect, `testing-architect`, `systems-requirements-engineer`
-  for a requirements question — and the ruling recorded on the ticket. Scope, anything irreversible, changing a bound the tree already
+  for a requirements question. The ruling reaches the ticket only as part of the plan document posted to it, or on the PR — never as a
+  separate comment while the work is in progress. Scope, anything irreversible, changing a bound the tree already
   sets, and whatever the architect cannot settle from the tree go to the user, one question at a
   time with a lean. Stay on one ticket; never park a decision to start the next.
 - **No agent memory.** Knowledge worth keeping goes into a reviewed, merged document; the state of

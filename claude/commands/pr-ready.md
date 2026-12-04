@@ -164,8 +164,9 @@ human. Neither teammate resolves such a finding between
 themselves and neither invents an answer — that is the exact defect the review exists to catch. A
 fork a finding opens, where the specification is silent and no bound the tree states moves, is ruled
 by neither the reviewer that raised it nor you: spawn a fresh engineering agent typed for its topic,
-one that raised no finding, with the fork as stated, the ticket and the diff. It rules, records the
-ruling on the ticket, and tells the implementer and the raising reviewer directly; you spawn it and do
+one that raised no finding, with the fork as stated, the ticket and the diff. It rules; the ruling reaches
+the ticket only inside the posted plan, or on the PR, never as a separate comment while work is in
+progress; and it tells the implementer and the raising reviewer directly; you spawn it and do
 not rule. A fork that moves a stated bound, is scope or irreversible, or that the engineering agent cannot settle
 from the tree, goes to the human, one question at a time with a lean. Keep a running digest, read from
 the reviewers' report files, on the shared

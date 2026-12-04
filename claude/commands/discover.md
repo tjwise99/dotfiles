@@ -112,10 +112,11 @@ still holds) show why. Do not plan, do not branch — a premise that does not ho
 and confirming that with the human is the whole return of this run.
 
 Otherwise sort the open-decisions list per your global rule *Minor questions go to an engineering agent*.
-Each minor fork goes to the typed engineering agent for its topic, which rules and records the ruling on
-the ticket. Bring the rest — and any fork the agent cannot settle from the tree — **to the human**, one
-question at a time with a lean, and stop. Do not plan, do not branch, do not write code. State the
-rule every downstream step inherits, because it is the one this command exists to enforce:
+Each minor fork goes to the typed engineering agent for its topic, which rules it; the ruling reaches
+the ticket inside the posted plan, or on the PR. Bring the rest — and any fork the agent cannot settle
+from the tree — **to the human**, one question at a time with a lean, and stop. Do not plan, do not
+branch, do not write code. State the rule every downstream step inherits, because it is the one this
+command exists to enforce:
 
 **Anything not settled by an answered decision is escalated, never invented.**
 

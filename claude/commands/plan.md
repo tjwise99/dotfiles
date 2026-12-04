@@ -26,7 +26,8 @@ unneeded work enter.
 - Build only on the surface map and the **answered** decisions. A decision still open is a blocker —
   surface it and stop; do not plan past it.
 - If planning reveals a fork discovery missed, treat it the same way, never pick: a minor fork goes to
-  the typed engineering agent for its topic, which rules and records it on the ticket; the rest, and
+  the typed engineering agent for its topic, which rules it — the ruling reaches the ticket only inside
+  the posted plan, or on the PR, never as a separate comment while work is in progress; the rest, and
   any fork the agent cannot settle from the tree, goes to the human.
 - Scale depth to the work — light for the trivial, thorough for the ambiguous — but never skip the
   pass. Where the ticket already locks the approach, this is fast: confirm the plan matches, note the
@@ -151,8 +152,9 @@ directions, which is why they are separate reviewers and not one brief.
 
 **The reads are a cycle, not a gate.** Resolve each hole and cut with the human, in
 conversation, when it is scope, irreversible, moves a stated bound or is a fork the engineering agent
-cannot settle from the tree, and by the typed engineering agent when it is a minor fork, recording each
-ruling on the ticket, and fold the answers into the plan. Then the revised plan goes back to **both**
+cannot settle from the tree, and by the typed engineering agent when it is a minor fork — each ruling
+reaches the ticket only inside the posted plan, or on the PR, never as a separate comment while work
+is in progress — and fold the answers into the plan. Then the revised plan goes back to **both**
 reviewers — the same named
 teammates, so they hold their earlier findings — for a **full re-read of the whole revised plan**
 against the ticket, not a check of the parts you point them at. Where `/pr-ready` sends a fix back for

@@ -109,7 +109,8 @@ the tool that would catch it automatically, as a recommendation for the human.
 
 A fork your finding opens is not yours to rule: you raised it. Send it to the lead as the question and
 its options — you are its only sender, so the implementer waits rather than sending it too; the lead
-spawns a fresh engineering agent for its topic, which rules it, records the ruling on the ticket and
+spawns a fresh engineering agent for its topic, which rules it — the ruling reaches the ticket only
+inside the posted plan, or on the PR, never as a separate comment while work is in progress — and
 tells you and the implementer directly.
 
 Status lives in your report file, never in a message to the lead, and so does a tool recommendation.

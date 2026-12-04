@@ -9,7 +9,7 @@
 # check still runs, main thread and subagent alike. The overlay never fires in a subagent
 # (agent_id), and never on the orchestrator's own trees — the durable deliverables tree, the memory
 # tree, or the harness plan store, all of which the orchestrator authors and cannot delegate (see
-# _orch_is_exempt_path).
+# _orch_is_exempt_path) — nor, for Read only, on artifact files the Artifact tool saved.
 #
 # Marker: ~/.claude/orchestrator-mode/<session_id>, contents = epoch expiry. Corrupt markers are
 # pruned always and expired ones when the clock is readable, so a dead session cannot gate a
@@ -46,7 +46,7 @@ orchestrator_deliverable_path() { printf '%s/%s/%s.md' "$ORCH_DELIVERABLES" "$1"
 
 _orch_deny() {
     local tool="$1" reason
-    reason="Orchestrator mode is ON: ${tool} on the main thread is gated to keep the orchestrating context lean. Delegate CODEBASE work to a subagent — recon reads/greps freely, edits run in an Agent — and have it write findings under ${SCRATCH_PREFIX} then return <=10 lines. The orchestrator may read agent deliverables under ${ORCH_DELIVERABLES}, read/write ${SCRATCH_PREFIX}, read/write its own memory tree (~/.claude/projects/*/memory/), and Read artifact files the Artifact tool saved (~/.claude/projects/*/*/tool-results/artifact-*.html) inline. Do NOT spawn a subagent whose only job is a write you were just denied — that launders the gate and pulls the content back through a fresh context for nothing. If this is your OWN plan or notes, write it under ${SCRATCH_PREFIX} or ~/.claude/plans/ yourself — both are exempt — or record the plan via ExitPlanMode and gh issue comment. To work inline, the human runs /orchestrate off."
+    reason="Orchestrator mode is ON: ${tool} on the main thread is gated to keep the orchestrating context lean. Delegate CODEBASE work to a subagent — recon reads/greps freely, edits run in an Agent — and have it write findings under ${SCRATCH_PREFIX} then return <=10 lines. The orchestrator may read agent deliverables under ${ORCH_DELIVERABLES}, read/write ${SCRATCH_PREFIX}, read/write its own memory tree (~/.claude/projects/*/memory/), and Read artifact files the Artifact tool saved (~/.claude/projects/<project>/<session>/tool-results/artifact-<name>.html, one path component per placeholder) inline. Do NOT spawn a subagent whose only job is a write you were just denied — that launders the gate and pulls the content back through a fresh context for nothing. If this is your OWN plan or notes, write it under ${SCRATCH_PREFIX} or ~/.claude/plans/ yourself — both are exempt — or record the plan via ExitPlanMode and gh issue comment. To work inline, the human runs /orchestrate off."
     printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":%s}}\n' \
         "$(printf '%s' "$reason" | jq -R -s '.')"
     exit 0
@@ -64,8 +64,7 @@ _orch_is_plans() { case "$1" in "$HOME/.claude/plans/"*) return 0 ;; *) return 1
 # requires the file be Read in full before it counts the artifact as viewed, and the content is
 # the artifact the orchestrator is reading, not codebase churn. Read only, never a write target.
 _orch_is_artifact_read() {
-    case "$1" in *..*) return 1 ;; esac
-    case "$1" in "$HOME/.claude/projects/"*/*/tool-results/artifact-*.html) return 0 ;; *) return 1 ;; esac
+    [[ $1 =~ ^"$HOME"/\.claude/projects/[^/.][^/]*/[^/.][^/]*/tool-results/artifact-[^/]+\.html$ ]] && [[ $1 != *..* ]]
 }
 # Paths the orchestrator may touch inline: the scratch tree, the durable deliverables tree, its
 # memory tree, its plans.
