@@ -69,9 +69,10 @@ Check for:
   consumer. A consumer test that re-asserts the shared machinery's *internals* is misplaced: move it to the
   machinery's tests, generalised, or delete it if the machinery's tests already cover it. A consumer
   test that proves its *integration* (its data reaches the machinery, its settings pass through, it
-  gets the behaviour its requirements depend on) is not a duplicate and stays. Shared
-  fixtures live in a shared conftest/helper, never in one consumer's test file. A shared fixture
-  holds plumbing, or data generated from the system's own contract, never one component's, sensor's
+  gets the behaviour its requirements depend on) is not a duplicate and stays. Plumbing
+  used by many tests (harness, registry, generic helpers) lives in one shared conftest/helper, never
+  in one consumer's test file; a mock or fixture that stands in for one element lives beside that
+  element and its spec. A shared fixture holds plumbing, or data generated from the system's own contract, never one component's, sensor's
   or algorithm's literal values; two files using the same specific data does not make it shared.
   Shared tests range over everything the contract declares, so the next component is covered without
   anyone adding a fixture.
@@ -82,6 +83,17 @@ Check for:
   exemption:** a shortfall carried across a move is a finding, the same as if it were new.
 - **Every new test file is wired into the run and CI.** Read `gh pr checks <n>` rather than re-running
   the suite; run a targeted local check only for a specific concern the diff raises.
+- **Test-support interfaces.** Apply this to mocks, helpers and fixtures: they are named
+  idiomatically, co-located with what they test, and as simple to use as the thing they support. Is
+  this the simplest, most idiomatic interface for the people who use it? Judge every new or changed
+  interface — a component's props, a function's signature, a module's layout, a file or type name —
+  from its consumer's side: could someone use and maintain it without learning anything it did not
+  need to teach? Names follow the language's and framework's idiom and the project's vocabulary,
+  never the history of where the code came from; a shared element named after its first consumer's
+  domain is a finding. Structure follows the idiomatic layout of its ecosystem unless the project
+  hard-documents another. Something faithful to the ticket and the plan still fails this if a
+  simpler or more idiomatic shape would serve the same consumers — and that finding goes to the
+  human, because a plan that encoded the worse shape is not settled by being approved.
 
 ## Where findings go
 

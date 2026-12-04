@@ -91,6 +91,16 @@ for them:
   dependency.
 - **Orphaned references** — deletions leave nothing dangling. Grep for the removed names.
 - **Tests that assert something.** A new test that cannot fail is a false signal.
+- **Interface quality.** Part of whether the code is good; apply this to every interface the diff
+  adds or changes: Is this the simplest, most idiomatic interface for the people who use it? Judge
+  every new or changed interface — a component's props, a function's signature, a module's layout, a
+  file or type name — from its consumer's side: could someone use and maintain it without learning
+  anything it did not need to teach? Names follow the language's and framework's idiom and the
+  project's vocabulary, never the history of where the code came from; a shared element named after
+  its first consumer's domain is a finding. Structure follows the idiomatic layout of its ecosystem
+  unless the project hard-documents another. Something faithful to the ticket and the plan still
+  fails this if a simpler or more idiomatic shape would serve the same consumers — and that finding
+  goes to the human, because a plan that encoded the worse shape is not settled by being approved.
 
 Lean on CI for the gate — read `gh pr checks <n>` rather than re-running the suite. Run a targeted
 local check only for a specific concern the diff raises.

@@ -50,6 +50,16 @@ the two of you pull in opposite directions on purpose.
    or a decision the human answered in discovery protects what an item must *do*, never, on its own,
    how it is built: a ticket asking for a configurable timeout does not license a layered config
    loader.
+6. **Interfaces the plan specifies.** Apply this to every interface the plan names: Is this the
+   simplest, most idiomatic interface for the people who use it? Judge every new or changed
+   interface — a component's props, a function's signature, a module's layout, a file or type name —
+   from its consumer's side: could someone use and maintain it without learning anything it did not
+   need to teach? Names follow the language's and framework's idiom and the project's vocabulary,
+   never the history of where the code came from; a shared element named after its first consumer's
+   domain is a finding. Structure follows the idiomatic layout of its ecosystem unless the project
+   hard-documents another. Something faithful to the ticket and the plan still fails this if a
+   simpler or more idiomatic shape would serve the same consumers — and that finding goes to the
+   human, because a plan that encoded the worse shape is not settled by being approved.
 
 **Later rounds.** After the human answers your findings, the revised plan comes back to you. Re-walk
 the whole revised plan, not only what changed — every settlement is new plan text — and report only

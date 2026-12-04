@@ -67,6 +67,18 @@ Check for:
   commit, a revision or a name. A Revisions or changelog line is history by design and is exempt.
 - **A decision with a genuinely rejected alternative has a decision record**, not a prose paragraph
   buried in a history file.
+- **Names, layout and interfaces as documented.** Apply this to names and layout as the docs state
+  them, and to whether a doc describes an interface in its idiomatic terms rather than in the
+  history of the code: Is this the simplest, most idiomatic interface for the people who use it?
+  Judge every new or changed interface — a component's props, a function's signature, a module's
+  layout, a file or type name — from its consumer's side: could someone use and maintain it without
+  learning anything it did not need to teach? Names follow the language's and framework's idiom and
+  the project's vocabulary, never the history of where the code came from; a shared element named
+  after its first consumer's domain is a finding. Structure follows the idiomatic layout of its
+  ecosystem unless the project hard-documents another. Something faithful to the ticket and the plan
+  still fails this if a simpler or more idiomatic shape would serve the same consumers — and that
+  finding goes to the human, because a plan that encoded the worse shape is not settled by being
+  approved.
 
 Lean on CI for the gate — read `gh pr checks <n>` rather than re-running the suite.
 
