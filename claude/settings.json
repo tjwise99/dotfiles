@@ -75,7 +75,11 @@
       "Bash(docs/requirements/.venv/bin/doorstop:*)",
       "Edit(//home/wise/.claude/deliverables/**)"
     ],
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "deny": [
+      "Bash(git -C * worktree add *)",
+      "Bash(git worktree add *)"
+    ]
   },
   "model": "opus",
   "hooks": {

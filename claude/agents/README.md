@@ -136,7 +136,7 @@ the architect designs the verification *strategy* and, in `/pr-ready`, *reviews*
   and `testing-architect`↔`test-writer-fixer` are the same division: the architect decides the
   structure and hands the doer a settled map to fill in. Reach for the architect when the question is
   *how should this be shaped*, the doer when the shape is already decided.
-- **Parallel implementers need isolated worktrees.** Agents sharing one working tree collide.
+- **Parallel implementers need isolated worktrees** (Worktrees in `CLAUDE.md`). Agents sharing one working tree collide.
 - **Tune before adding.** A borrowed agent matching your real work is worth editing; a new one
   duplicating an existing role is worth skipping.
 

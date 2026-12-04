@@ -360,7 +360,7 @@ but not consulted costs more than no record**, because everyone believes it is c
 the specification — to a document, a ticket, a decision record — must have arrived there before the
 review starts. Two reviewers on this pass each misread the repository once, in opposite directions,
 because a concurrent documentation sweep was changing it underneath them. If other work must run in
-parallel, give it a separate worktree.
+parallel, give it a separate worktree. Worktree rules: Worktrees in `CLAUDE.md`.
 
 **Then swap and force convergence into one document**, with every finding classified: **agreed**
 (both now hold it), **contested** (both positions quoted verbatim, for the owner), **held by one

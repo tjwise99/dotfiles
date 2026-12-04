@@ -19,7 +19,7 @@ Follow the plan's shape decision:
   working tree, so the diff is reviewed in place. Most tickets are this.
 - **Parallel (only when the plan marked items independent and chose a team).** One implementer per
   independent item, each in **its own worktree** on **its own branch off the base** — parallel
-  implementers sharing a tree collide. They converge to **one PR**: as each finishes, the orchestrator
+  implementers sharing a tree collide (worktree rules: Worktrees in `CLAUDE.md`). They converge to **one PR**: as each finishes, the orchestrator
   integrates its branch onto the single PR branch and resolves any conflict. One review surface per
   ticket; the integration is the orchestrator's job, never a teammate's.
 

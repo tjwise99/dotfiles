@@ -46,7 +46,7 @@ unneeded work enter.
 ## 3. Decide shape and ownership
 
 - **Implementation shape.** Independent items, or churn-heavy work → a team of implementers, each in
-  its **own worktree** (parallel implementers collide in a shared tree). A small, cohesive, sequential
+  its **own worktree** (parallel implementers collide in a shared tree; worktree rules: Worktrees in `CLAUDE.md`). A small, cohesive, sequential
   change → one implementer. Either way it runs in a subagent — orchestrator mode blocks inline edits
   on this thread, so there is no inline option. **Name the agent by fit, not by topic-matching** — an
   architect-flavoured agent chosen by topic will re-make design decisions the plan settled on purpose.

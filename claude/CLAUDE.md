@@ -63,6 +63,12 @@ context is worth more than the tokens.
   (a hard design read, an adversarial review of a subtle diff).
 - **`@`-mentioning an agent definition file means adopt that persona inline** — never a spawn.
 
+## Worktrees
+Create a worktree only through the harness (`EnterWorktree`, or the Agent tool's `isolation:
+"worktree"`), which places it in the harness's worktrees directory — never `git worktree add` (denied) on a
+hand-picked path. Isolate only when the clone is genuinely busy: check its current branch is live
+(ticket open, PR unmerged); a dead branch means work in the clone.
+
 ## Shell environment
 - **The Bash tool's shell sources no startup file** — not `~/.zshenv`, not `~/.zshrc`. The
   environment arrived by inheritance from the shell that launched Claude Code, so a session started
