@@ -77,8 +77,9 @@ The rule every implementer carries, and the reason this flow exists:
 needed outside your item's scope — STOP and `SendMessage` the orchestrator. Do not resolve it
 yourself; do not invent an answer or scope.** A choice made because *the code already does it* or *I
 would build it this way* is exactly the invented decision this flow exists to prevent. The orchestrator
-has a minor fork ruled by the typed engineering agent for its topic (recorded on the ticket), surfaces the
-rest to the human, and relays the answer back. Unblocked items keep moving meanwhile.
+has a minor fork ruled by the typed engineering agent for its topic (recorded on the ticket), surfaces
+the rest, and any fork the agent cannot settle from the tree, to the human, and relays the answer
+back. Unblocked items keep moving meanwhile.
 
 ## 4. Run it
 

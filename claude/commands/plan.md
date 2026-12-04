@@ -26,8 +26,8 @@ unneeded work enter.
 - Build only on the surface map and the **answered** decisions. A decision still open is a blocker —
   surface it and stop; do not plan past it.
 - If planning reveals a fork discovery missed, treat it the same way, never pick: a minor fork goes to
-  the typed engineering agent for its topic, which rules and records it on the ticket; the rest goes to
-  the human.
+  the typed engineering agent for its topic, which rules and records it on the ticket; the rest, and
+  any fork the agent cannot settle from the tree, goes to the human.
 - Scale depth to the work — light for the trivial, thorough for the ambiguous — but never skip the
   pass. Where the ticket already locks the approach, this is fast: confirm the plan matches, note the
   scope boundaries, done.
@@ -61,7 +61,8 @@ unneeded work enter.
   (pure docs or config) skips the pairing, but the plan **states that skip explicitly** — an unrecorded
   skip is how TDD quietly lapses. Both are named teammates so the red→green handoff and any test↔code
   contract dispute run over `SendMessage`, escalating to the orchestrator when the spec does not decide —
-  who has a minor fork ruled by the typed engineering agent and takes the rest to the human.
+  who has a minor fork ruled by the typed engineering agent and takes the rest, and any fork the agent
+  cannot settle from the tree, to the human.
 - **Who opens the PR.** Decide explicitly — `/pr-ready` needs one to exist. Either the implementer
   opens it (brief it to) or this thread does after implementation.
 - **How review will run — settle it now, as an approved part of the plan.** The plan must scope far
@@ -79,7 +80,8 @@ unneeded work enter.
     that would check it automatically, which goes to the human to ticket or take in scope; any
     ambiguity, any design decision, anything that touches a contract, a shared value, an abstraction, or
     the plan itself escalates to the orchestrator, who rules a minor fork through the typed engineering
-    agent and takes the rest to the human. A plan that does not name this leaves the implementer with
+    agent and takes the rest, and any fork the agent cannot settle from the tree, to the human. A plan
+    that does not name this leaves the implementer with
     no defined way to get its review feedback, which is the exact failure this step exists to prevent.
     **On a TDD-paired item, name where a test-quality finding on a `test-first`-authored test goes** —
     not to `code-monkey`, which cannot edit tests. If the finding says the test wrongly encodes or omits
@@ -147,16 +149,18 @@ directions, which is why they are separate reviewers and not one brief.
   already covers it. A suspicion the blind pass missed is a finding about the review as well as the
   plan; say so to the human.
 
-**The reads are a cycle, not a gate.** Resolve each hole and cut with the human, in conversation, when it is
-scope, irreversible or moves a stated bound, and by the typed engineering agent when it is a minor fork,
-recording each ruling on the ticket, and fold the answers into the plan. Then the revised plan goes back to **both** reviewers — the same named
+**The reads are a cycle, not a gate.** Resolve each hole and cut with the human, in
+conversation, when it is scope, irreversible, moves a stated bound or is a fork the engineering agent
+cannot settle from the tree, and by the typed engineering agent when it is a minor fork, recording each
+ruling on the ticket, and fold the answers into the plan. Then the revised plan goes back to **both**
+reviewers — the same named
 teammates, so they hold their earlier findings — for a **full re-read of the whole revised plan**
 against the ticket, not a check of the parts you point them at. Where `/pr-ready` sends a fix back for
 a pass scoped to that fix, a plan gets the whole re-read: it is small, and every settlement is new plan
 text that can move the other axis — a hole settled by adding behaviour is where overbuild enters, and a
-cut can open a hole. Repeat until a round comes back empty: no hole or cut the human has not already
-answered. The one earlier stop: a round whose findings all come from the previous round's settlements,
-once the human has answered them and calls it. A settlement one reviewer keeps reopening is a
+cut can open a hole. Repeat until a round comes back empty: no hole or cut that the human or a recorded
+engineering ruling has not already answered. The one earlier stop: a round whose findings all come
+from the previous round's settlements, once the human has answered them and calls it. A settlement one reviewer keeps reopening is a
 disagreement — both positions go to the human. Anything still open is escalated, never invented. Only
 then does the plan go to approval — a clean yes on a complete, lean plan rather than a prompt to
 adjudicate what the plan skipped or overbuilt.

@@ -145,7 +145,8 @@ reviewer's final two verdicts word for word, noting any *send back* that was rew
 **One carve-out, on a TDD-paired item: a test-quality finding on a `test-first`-authored test does not
 go to the `code-monkey` implementer** — it cannot edit tests, and `test-first` is gone by review time.
 If the finding questions whether the test correctly encodes or omits a spec'd contract, it escalates to
-you like any contract finding; if it is mechanical test repair, spawn `test-writer-fixer` to apply it.
+you — a minor wording fork is ruled by `systems-requirements-engineer`, a changed contract goes to the
+human; if it is mechanical test repair, spawn `test-writer-fixer` to apply it.
 This is the routing `/plan` §3 already names for the pairing — apply it, do not re-derive it.
 
 **The peer loop is bounded to fixes that change no interface, contract, shared value, abstraction, or
@@ -165,8 +166,9 @@ fork a finding opens, where the specification is silent and no bound the tree st
 by neither the reviewer that raised it nor you: spawn a fresh engineering agent typed for its topic,
 one that raised no finding, with the fork as stated, the ticket and the diff. It rules, records the
 ruling on the ticket, and tells the implementer and the raising reviewer directly; you spawn it and do
-not rule. A fork that moves a stated bound, or is scope or irreversible, goes to the human, one question at a
-time with a lean. Keep a running digest, read from the reviewers' report files, on the shared
+not rule. A fork that moves a stated bound, is scope or irreversible, or that the engineering agent cannot settle
+from the tree, goes to the human, one question at a time with a lean. Keep a running digest, read from
+the reviewers' report files, on the shared
 task list so the human can watch the exchange without being its switchboard.
 
 **Do not write the reviewers' briefs.** Each reviewer's question and method live in its mandate file,
@@ -219,7 +221,8 @@ to the reviewer that raised it, unanswered on its merits; one that crosses the b
 and is yours to take to the human. The second-pass rule below holds as a direct reviewer↔implementer
 exchange, not a round-trip through you. **Exception, TDD-paired item:** a test-quality fix on a
 `test-first`-authored test is not the `code-monkey` implementer's to apply — a spec/contract question
-escalates to you, and mechanical test repair goes to a `test-writer-fixer` teammate spawned for it
+escalates to you (a minor wording fork to `systems-requirements-engineer`, a changed contract to
+the human), and mechanical test repair goes to a `test-writer-fixer` teammate spawned for it
 (`/plan` §3's routing), since `code-monkey` cannot edit tests and `test-first` does not live into review.
 
 **Running standalone (no implementer teammate to receive findings):**

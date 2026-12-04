@@ -16,7 +16,9 @@ yet, stop and say so: run `/design-first` instead.
 
 Move discovery *before* planning, so unknowns surface now — while they are cheap — instead of
 mid-implementation, where they get resolved by guessing or by inventing scope no one asked for. This
-command ends by handing the decisions only the human can make **up to the human**; minor engineering forks are ruled by the typed engineering agent for their topic (§4). It does not plan, branch, or write code.
+command ends by handing the decisions only the human can make **up to the human**; minor engineering
+forks are ruled by the typed engineering agent for their topic (§4). It does not plan, branch, or write
+code.
 
 **Runs in orchestrator mode** — `/discover` turns it on automatically. Recon is delegated so the
 orchestrating context stays lean; the gate enforces it. Your job is to slice the work, brief the
@@ -111,9 +113,9 @@ and confirming that with the human is the whole return of this run.
 
 Otherwise sort the open-decisions list per your global rule *Minor questions go to an engineering agent*.
 Each minor fork goes to the typed engineering agent for its topic, which rules and records the ruling on
-the ticket. Bring the rest **to the human**, one question at a time with a lean, and stop. Do not plan, do not branch, do not
-write code. State the rule every downstream step inherits, because it is the one this command exists to
-enforce:
+the ticket. Bring the rest — and any fork the agent cannot settle from the tree — **to the human**, one
+question at a time with a lean, and stop. Do not plan, do not branch, do not write code. State the
+rule every downstream step inherits, because it is the one this command exists to enforce:
 
 **Anything not settled by an answered decision is escalated, never invented.**
 
