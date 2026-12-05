@@ -75,13 +75,13 @@
       "Bash(docs/requirements/.venv/bin/doorstop:*)",
       "Edit(//home/wise/.claude/deliverables/**)"
     ],
-    "defaultMode": "auto",
     "deny": [
       "Bash(git -C * worktree add *)",
       "Bash(git worktree add *)"
-    ]
+    ],
+    "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "fable",
   "hooks": {
     "PreToolUse": [
       {
@@ -204,9 +204,11 @@
   },
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
+  "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
+  "idleCompaction": false,
   "autoScrollEnabled": false,
   "teammateMode": "in-process",
   "remoteControlAtStartup": true,
@@ -245,7 +247,5 @@
       "**Org-specific CLIs**: None configured (repo uses `gh`, `doorstop`, `just`, `likec4`, standard toolchains — no org-internal CLI observed)",
       "routine under tjwise99/WiseKiosk on github.com — commit/push via branch + PR to non-default branches is routine per this repo's own CLAUDE.md; merges to `main` remain gated by branch protection"
     ]
-  },
-  "idleCompaction": false,
-  "autoMemoryEnabled": false
+  }
 }
