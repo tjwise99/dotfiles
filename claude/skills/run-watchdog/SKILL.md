@@ -6,7 +6,7 @@ description: >-
   agent's status claim), fixes mechanical stalls, and reports one line per tick. Invoke at the moment
   you start any build, test run, capture or background wait expected to take more than about 10
   minutes, whether or not the user is present, and when the user asks to "keep an eye on", "watch",
-  or "babysit" a run. Covers every long run, whoever started it, teammates included; the team-watch plugin only reports team silence and recommends this skill.
+  or "babysit" a run. Covers every long run, whoever started it; a teammate's run is armed by the lead, never by the teammate; the team-watch plugin only reports team silence and recommends this skill.
 ---
 
 # Run watchdog
@@ -16,6 +16,8 @@ writes, a build hangs with its log frozen, a disk fills and turns results into z
 announce themselves. Each tick checks the *evidence*, not the narrative.
 
 ## Set up (once per session)
+
+The watchdog lives in the session that outlives the run: the lead's, never a teammate's. A teammate that starts a long run reports its pid and log to the lead, which arms the watchdog; a tick must never wake an agent just to read a log.
 
 1. **Write down what to watch** before scheduling. The tick prompt must name it concretely:
    - log/marker directories and the naming convention (`<job>.log` and `<job>.log.done`);
