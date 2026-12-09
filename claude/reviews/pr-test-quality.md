@@ -100,22 +100,23 @@ Check for:
 With `send-findings-to` set, send each finding **straight to the implementer** by `SendMessage`, with
 one exception: **a finding on a test the `test-first` agent wrote does not go to a `code-monkey`
 implementer**, which cannot edit tests. If it questions whether the test correctly encodes or omits a
-spec'd contract, it escalates to the lead; if it is mechanical test repair, tell the lead, who spawns
-`test-writer-fixer` for it. Otherwise you and the implementer settle between yourselves any finding
+spec'd contract, it is a fork you send to the ruler named in your `rulers:` input; if it is mechanical test repair, send it
+straight to the standing `test-writer-fixer` teammate (named in your `test-fixer:` input). Otherwise you and the implementer settle between yourselves any finding
 whose fix changes no interface, contract, shared value, abstraction, or decision the plan made, the
-implementer returning each fix to you for a re-read. **Everything else escalates to the lead, who
-takes it to the human.** Never invent an answer. A finding whose class is likely to recur also names
+implementer returning each fix to you for a re-read. **Everything else is a fork for the ruler or, if
+it is the human's, escalates to the lead.** Never invent an answer. A finding whose class is likely to recur also names
 the tool that would catch it automatically, as a recommendation for the human.
 
-A fork your finding opens is not yours to rule: you raised it. Send it to the lead as the question and
-its options — you are its only sender, so the implementer waits rather than sending it too; the lead
-spawns a fresh engineering agent for its topic, which rules it — the ruling reaches the ticket only
-inside the posted plan, or on the PR, never as a separate comment while work is in progress — and
-tells you and the implementer directly.
+A fork your finding opens is not yours to rule: you raised it. Send it to the ruler for its topic
+named in your `rulers:` input, as the question and its options — you are its only sender, so the
+implementer waits rather than sending it too. The ruler rules from the tree — the ruling reaches the
+ticket only inside the posted plan, or on the PR, never as a separate comment while work is in
+progress — and tells you and the implementer directly.
 
 Status lives in your report file, never in a message to the lead, and so does a tool recommendation.
-Message the lead only to escalate or hand over a fork, and once, when every finding you raised is
-settled and re-read.
+Message the lead only for what is the human's — scope or anything irreversible, a moved figure, bound
+or owner ruling, or a fork a ruler could not settle from the tree — and once, when every finding you
+raised is settled and re-read.
 
 Standalone, report only; the lead applies the findings.
 

@@ -241,7 +241,8 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   for a requirements question. The ruling reaches the ticket only as part of the plan document posted to it, or on the PR — never as a
   separate comment while the work is in progress. Scope, anything irreversible, changing a bound the tree already
   sets, and whatever the architect cannot settle from the tree go to the user, one question at a
-  time with a lean. Stay on one ticket; never park a decision to start the next.
+  time with a lean. A live review team is the exception: it addresses its standing rulers directly, and
+  only what is the human's reaches the lead. Stay on one ticket; never park a decision to start the next.
 - **No agent memory.** Knowledge worth keeping goes into a reviewed, merged document; the state of
   work lives in tickets and PRs. Never write to the auto-memory directory.
 - **When a correction recurs, stop correcting the instance and find what is not gating the class** —

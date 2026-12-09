@@ -134,12 +134,21 @@ through this step) additionally gates `git diff …`, `Read`, and `Edit` on this
 nothing stops you sitting in the loop except this rule, so the rule is the same either way. The
 implementer(s) alive to receive findings are named teammates; spawn **all three reviewers** as
 teammates too, each with the spawn prompt below — its mandate file and inputs,
-not your account of the work. The test-quality teammate is spawned review-only (no edit tools), the
+not your account of the work. In the same step, spawn the **standing rulers** — named teammates, all
+at once with the three reviewers, each a named engineering agent typed for a topic the diff touches (a
+requirements/spec diff gets `systems-requirements-engineer`; a test-heavy diff `testing-architect`; a
+code diff the matching architect) that raised no finding. The plan names them; they are the `rulers:`
+input below. The requirements/spec ruler takes any fork no other ruler covers; if it finds the fork is
+not a topic it can rule, it escalates to you and you add a ruler, telling the implementer(s) and the reviewers its name — that message and the
+opening one below are your only messages in the loop. Each ruler's spawn prompt is
+`reviews/pr-ruler.md` and its inputs, as for the reviewers. When the plan TDD-paired an item, also spawn
+a standing `test-writer-fixer` teammate here (not a ruler): it applies mechanical repair to tests sent by the test-quality reviewer, returns each fix to that reviewer, and escalates a contract question to the requirements ruler. Then send each live
+implementer teammate **one message** naming the rulers, their topics, and the `test-writer-fixer`
+where spawned. That is your opening message in the loop. The test-quality teammate is spawned review-only (no edit tools), the
 same restriction the `independent-reviewer` teammates carry by design. Each reviewer takes its
 findings **straight to the implementer** by `SendMessage`; they settle loop findings (below) between
-themselves and you neither sit in that loop nor re-dispatch fixes. What reaches **you** is only what
-must: an escalation (below), a fork handed over for ruling (below), or a short readiness digest
-carrying the content
+themselves and you neither sit in that loop nor re-dispatch fixes. What reaches **you** is only what is
+the human's (below) or a short readiness digest carrying the content
 reviewer's final two verdicts word for word, noting any *send back* that was reworked.
 
 **During review you are silent and ask for nothing.** `/implement`'s report-to-lead contract ends when
@@ -151,9 +160,10 @@ relayed teammate messages, no progress narration.
 
 **One carve-out, on a TDD-paired item: a test-quality finding on a `test-first`-authored test does not
 go to the `code-monkey` implementer** — it cannot edit tests, and `test-first` is gone by review time.
-If the finding questions whether the test correctly encodes or omits a spec'd contract, it escalates to
-you — a minor wording fork is ruled by `systems-requirements-engineer`, a changed contract goes to the
-human; if it is mechanical test repair, spawn `test-writer-fixer` to apply it.
+If the finding questions whether the test correctly encodes or omits a spec'd contract, it is a fork
+the reviewer sends straight to the requirements ruler (`systems-requirements-engineer`), and a changed
+contract goes from there to you and the human; if it is mechanical test repair, the test-quality
+reviewer sends it straight to the standing `test-writer-fixer` teammate.
 This is the routing `/plan` §3 already names for the pairing — apply it, do not re-derive it.
 
 **The peer loop is bounded to fixes that change no interface, contract, shared value, abstraction, or
@@ -161,21 +171,21 @@ decision the plan made.** Within that bound the reviewer and implementer resolve
 mechanical finding — a local rename, a missing null check, a doc fix, a comment that states a reason
 instead of a mechanism, a test that asserts nothing — and **any readability finding, restructures
 included**, the implementer returning each fix to the raising reviewer for a re-read. A finding whose
-fix would cross the bound is a plan finding and escalates. A finding
+fix would cross the bound is a plan finding: a fork goes to the ruler for its topic, what is the human's goes to you. A finding
 whose class is likely to recur also carries a recommendation for a tool that would check it
 automatically — a linter rule, a formatter, a gate — recorded in the reviewer's report, which you read
-for the human, who decides whether it becomes a ticket or lands in scope. **Everything else escalates to you: any
+for the human, who decides whether it becomes a ticket or lands in scope. **Everything else is a fork or the human's: any
 ambiguity, any design decision, any finding that questions a contract, a shared value, an abstraction,
-or the plan itself.** A fork the specification is silent on is ruled as below; the rest you take to the
-human. Neither teammate resolves such a finding between
-themselves and neither invents an answer — that is the exact defect the review exists to catch. A
-fork a finding opens, where the specification is silent and no bound the tree states moves, is ruled
-by neither the reviewer that raised it nor you: spawn a fresh engineering agent typed for its topic,
-one that raised no finding, with the fork as stated, the ticket and the diff. It rules; the ruling reaches
-the ticket only inside the posted plan, or on the PR, never as a separate comment while work is in
-progress; and it tells the implementer and the raising reviewer directly; you spawn it and do
-not rule. A fork that moves a stated bound, is scope or irreversible, or that the engineering agent cannot settle
-from the tree, goes to the human, one question at a time with a lean. Keep a running digest, read from
+or the plan itself.** Neither teammate resolves such a finding between
+themselves and neither invents an answer — that is the exact defect the review exists to catch.
+**A fork** is a finding where the specification is silent and no bound the tree states moves; a finding
+that questions a contract, wording or mapping the tree can settle counts as one. A reviewer or the
+implementer sends a fork **straight to the standing ruler for its topic**; the ruler rules from the tree
+and tells the implementer and the raising reviewer directly. The ruling reaches the ticket only inside
+the posted plan, or on the PR, never as a separate comment while work is in progress. **What reaches you
+is only the human's:** scope or anything irreversible; a moved figure, bound or owner ruling; a fork a
+ruler cannot settle from the tree; and the final readiness digest. Those go to the human, one question at
+a time with a lean. **You never spawn a per-fork ruler during review and never relay.** Keep a running digest, read from
 the reviewers' report files, on the shared
 task list as a record the human reads when they choose; it is never a message posted to them.
 
@@ -190,8 +200,13 @@ ticket: <issue number or task text, or omit>
 plan: <path, when the approved plan is not on the ticket>
 authorship: human | agent-from-lead-plan | lead
 send-findings-to: <implementer teammate name, when the review runs as a team>
+rulers: <names of the standing ruler teammates, when the review runs as a team>
+test-fixer: <the standing test-writer-fixer teammate, where spawned>
 report: <path, unless the harness assigns a deliverable>
 ```
+
+A ruler's spawn prompt is the same shape, with `mandate: /home/<you>/.claude/reviews/pr-ruler.md`,
+`diff:`, `ticket:`, `plan:`, `topic: <its topic>`, `implementer: <names>`, `reviewers: <names>`, `report:`.
 
 Write the mandate path with `~` expanded — the reviewer's Read tool takes only absolute paths.
 
@@ -225,12 +240,12 @@ All three reviewers' findings converge on the same diff; apply them the same way
 **When the review runs as a team, fixes happen in the implementer teammate, not on this thread** —
 each reviewer sends its findings straight to the implementer, so you neither apply fixes nor relay
 them, orchestrator mode or not. A finding inside the loop's bound that reaches you anyway goes back
-to the reviewer that raised it, unanswered on its merits; one that crosses the bound is an escalation
-and is yours to take to the human. The second-pass rule below holds as a direct reviewer↔implementer
+to the reviewer that raised it, unanswered on its merits; one that crosses the bound is a fork and goes to the standing ruler for its topic; what is the human's
+(scope, irreversible, a moved figure, bound or owner ruling, or unsettled by the ruler) goes to you. The second-pass rule below holds as a direct reviewer↔implementer
 exchange, not a round-trip through you. **Exception, TDD-paired item:** a test-quality fix on a
 `test-first`-authored test is not the `code-monkey` implementer's to apply — a spec/contract question
-escalates to you (a minor wording fork to `systems-requirements-engineer`, a changed contract to
-the human), and mechanical test repair goes to a `test-writer-fixer` teammate spawned for it
+is a fork the reviewer sends to the requirements ruler (`systems-requirements-engineer`; a changed
+contract goes from there to the human), and mechanical test repair goes straight from the test-quality reviewer to the standing `test-writer-fixer` teammate
 (`/plan` §3's routing), since `code-monkey` cannot edit tests and `test-first` does not live into review.
 
 **Running standalone (no implementer teammate to receive findings):**

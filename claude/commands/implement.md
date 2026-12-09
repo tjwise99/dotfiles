@@ -66,8 +66,12 @@ So it need not re-derive context:
   reviewers' findings **directly by `SendMessage`**, resolves any mechanical or readability finding,
   restructures included, whose fix changes no interface, contract, shared value, abstraction, or
   decision the plan made, with the reviewer that raised it, returning each fix to that reviewer for a
-  re-read, and escalates any ambiguity, any design decision, anything touching a contract, shared value,
-  abstraction, or the plan (§3) rather than patching it. Consumed in the `/pr-ready` review pass.
+  re-read, and, for any ambiguity, design decision, or anything touching a contract, shared value,
+  abstraction, or the plan, does not patch it: during review it sends the fork straight to the standing
+  ruler for its topic (named in the lead's one message at review start), which rules from the tree and tells it and the
+  raising reviewer directly, and sends to the lead only what is the human's — scope or anything
+  irreversible, a moved figure, bound or owner ruling, or a fork a ruler cannot settle from the tree.
+  Consumed in the `/pr-ready` review pass.
 
 ## 3. Escalate, never invent
 
