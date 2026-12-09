@@ -10,6 +10,13 @@ harness behaviour that makes a lead either deaf to its team or flooded by it.
 | A background command finishing while its teammate is idle never starts the teammate's turn | Nudges the teammate 30 s after the completion notice if it has not run |
 | A teammate that stops, fails or is killed without reporting is never surfaced | When nothing in the team is moving, sends the lead one line naming every teammate that stopped without telling anyone, and recommends setting a watchdog (run-watchdog skill) |
 | A long wait gives the lead no signal | After 10 min with no team activity, sends the lead one line naming what is outstanding and recommends setting a watchdog (run-watchdog skill) |
+| A teammate's context and age grow with no limit the lead can see | Suggests recycling a teammate (replace it with a fresh one, then close the old) once its context reaches 250k or its life reaches 120 min; once per teammate life |
+| An idle teammate stays open until someone closes it, and a stray message makes it reread its whole context | Suggests closing a teammate idle and not moving for 30 min; once per idle spell, and instead of recycling it |
+
+Suggestions are sent only while the lead's own turn is not running, and every candidate of one tick
+goes in one line. Context is the prompt size of the teammate's latest model call; its life starts at
+its first turn under its agent id, so a respawn starts a new one. team-watch suggests; the lead decides
+and closes.
 
 "Moving" means a teammate mid-turn, a teammate waiting on its own background command, a completion
 notice not yet picked up, or a message sent to a teammate that has not started its turn. A teammate
@@ -33,8 +40,10 @@ message excerpts, so it must never move under `~/dotfiles`.
 ## Testing
 
 `TEAM_WATCH_WAKE_MS` and `TEAM_WATCH_STALL_MS` override the 30 s nudge and the 10 min stall
-threshold, so a live test of every path takes minutes. Load a copy for one session only with
-`claude --plugin-dir <folder>`.
+threshold, so a live test of every path takes minutes. `TEAM_WATCH_RECYCLE_K`, `TEAM_WATCH_RECYCLE_MS`
+and `TEAM_WATCH_CLOSE_MS` lower the 250k, 120 min and 30 min thresholds. Each of those three defaults
+is also its ceiling: a larger value is clamped and logged, so no setting can mute a suggestion. Load a
+copy for one session only with `claude --plugin-dir <folder>`.
 
 ## Known gaps
 
@@ -45,7 +54,8 @@ threshold, so a live test of every path takes minutes. Load a copy for one sessi
   `shutdown_response` call at `tool.call`. That path is not yet seen live: it was exercised only by
   the test kit's synthetic call. An approval whose delivery fails still counts as spoken.
 - State is in memory: if the hooks module reloads mid-session, held messages and tracked background
-  commands are forgotten.
+  commands are forgotten, and each teammate's age restarts from its next turn.
+- A teammate's context is known only after its first model call under team-watch.
 - If the harness ever delivers a held message mid-turn on its own, the teammate sees it twice.
 - Timing windows of one `$.agent.list()` call can misread a just-spawned teammate.
 - `turn.start` drops a held message when the turn's text contains it as a substring. A short

@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
-type Status = 'idle' | 'running' | 'pending'
+type Status = 'idle' | 'running' | 'pending' | 'completed'
 type Row = { id: string; name: string; status: Status }
 
 const agent = ({ id, name, status }: Row) => ({
@@ -152,4 +152,191 @@ test('a lead duplicate stamped team-lead is consumed', async ($, on) => {
   await next($, 'l-impl')
   const origin = { kind: 'coordinator' as const, teammate: 'team-lead', isVerified: true }
   expect((await $.session.receive({ origin, text: 'wrap up', agentId: 'l-impl' })).consumed).toBeDefined()
+})
+
+type T = Parameters<Parameters<typeof test>[1]>[0]
+type On = Parameters<Parameters<typeof test>[1]>[1]
+const MIN = 60_000
+
+function team(on: On, rows: Row[], env: Record<string, string> = {}, bg = false) {
+  on('agent.list', () => ({ value: rows.map(agent) }) as never)
+  const clock = mock.clock(on)
+  on('env.get', (_, e) => ({ value: env[(e as { name: string }).name] }) as never)
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.send', () => ({ isDelivered: true }))
+  on('tool.call', () => ({ result: bg ? { backgroundTaskId: 'bg1' } : {} }))
+  on('turn.start', () => ({ turnId: 't' }))
+  on('turn.complete', (_, e) => ({ text: e.answer }))
+  on('session.receive', (_, e) => ({ text: e.text }))
+  const notices: string[] = []
+  on('prompt.submit', (_, e) => { notices.push(e.text); return { text: e.text } })
+  const prompts = new Map<string, number>()
+  on('turn.step', async function* (_, e) {
+    const prompt = prompts.get(e.agentId ?? '') ?? 0
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn' as const,
+      usage: { input_tokens: 1_000, cache_read_input_tokens: prompt - 1_500, cache_creation_input_tokens: 500, output_tokens: 9_999, model: 'm' } }
+  })
+  const step = async ($: T, agentId: string, prompt: number) => {
+    prompts.set(agentId, prompt)
+    const s = $.turn.step({ turnId: 't', index: 0, model: 'm', messageCount: 1, agentId })
+    for await (const _ of s);
+    await s.result
+  }
+  return { clock, step, suggestions: () => notices.filter(n => n.includes('Suggest')) }
+}
+
+const start = ($: T) => $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+const complete = ($: T, agentId?: string) =>
+  $.turn.complete({ answer: 'done', durationMs: 1, isAborted: false, turnId: 't', agentId, reason: 'answer' })
+const turn = async ($: T, agentId?: string) => {
+  await $.turn.start({ text: 'go', turnId: 't', agentId })
+  await complete($, agentId)
+}
+test('a teammate whose context reaches 250k is suggested for recycling, once', async ($, on) => {
+  const { clock, step, suggestions } = team(on, [{ id: 'r1-impl', name: 'impl', status: 'running' }])
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'r1-impl' })
+  await step($, 'r1-impl', 250_000)
+  await clock.advance(10_000)
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one.'])
+  await clock.advance(10_000)
+  expect(suggestions().length).toBe(1)
+})
+
+test('a teammate at 249k context is not suggested for recycling', async ($, on) => {
+  const { clock, step, suggestions } = team(on, [{ id: 'r2-impl', name: 'impl', status: 'running' }])
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'r2-impl' })
+  await step($, 'r2-impl', 249_999)
+  await clock.advance(10_000)
+  expect(suggestions()).toEqual([])
+})
+
+test('a teammate 120 min into its life is suggested for recycling; at 119 min it is not', async ($, on) => {
+  const { clock, suggestions } = team(on, [{ id: 'r3-impl', name: 'impl', status: 'running' }])
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'r3-impl' })
+  await clock.advance(119 * MIN)
+  expect(suggestions()).toEqual([])
+  await clock.advance(1 * MIN)
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one.'])
+})
+
+test('a teammate idle 30 min is suggested for closing, once per idle spell', async ($, on) => {
+  const { clock, suggestions } = team(on, [{ id: 'c1-rev', name: 'rev', status: 'idle' }])
+  await start($)
+  await turn($, 'c1-rev')
+  await clock.advance(29 * MIN)
+  expect(suggestions()).toEqual([])
+  await clock.advance(1 * MIN)
+  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 30 min).'])
+  await clock.advance(30 * MIN)
+  expect(suggestions().length).toBe(1)
+  await turn($, 'c1-rev')
+  await clock.advance(30 * MIN)
+  expect(suggestions().length).toBe(2)
+})
+
+test('an idle teammate waiting on its own background command is not suggested for closing', async ($, on) => {
+  const { clock, step, suggestions } = team(on, [{ id: 'c2-impl', name: 'impl', status: 'idle' }], {}, true)
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'c2-impl' })
+  await $.tool.call({ tool: 'Bash', command: 'make', agentId: 'c2-impl' })
+  await complete($, 'c2-impl')
+  await clock.advance(31 * MIN)
+  expect(suggestions()).toEqual([])
+})
+
+test('suggestions wait while the lead is mid-turn and are sent once it ends', async ($, on) => {
+  const { clock, suggestions } = team(on, [{ id: 'c3-rev', name: 'rev', status: 'idle' }])
+  await start($)
+  await turn($, 'c3-rev')
+  await $.turn.start({ text: 'lead works', turnId: 't' })
+  await clock.advance(31 * MIN)
+  expect(suggestions()).toEqual([])
+  await complete($)
+  await clock.advance(10_000)
+  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 31 min).'])
+})
+
+test('one tick names every candidate in one notice', async ($, on) => {
+  const { clock, step, suggestions } = team(on, [
+    { id: 'c4-a', name: 'a', status: 'idle' },
+    { id: 'c4-b', name: 'b', status: 'idle' },
+  ])
+  await start($)
+  await turn($, 'c4-a')
+  await turn($, 'c4-b')
+  await clock.advance(30 * MIN - 5_000)
+  await step($, 'c4-b', 300_000)
+  await clock.advance(5_000)
+  expect(suggestions()).toEqual(['team-watch: Suggest closing a (idle 30 min), b (idle 30 min).'])
+})
+
+test('an override lowers the recycle thresholds', async ($, on) => {
+  const { clock, step, suggestions } = team(on, [
+    { id: 'o1-ctx', name: 'ctx', status: 'running' },
+    { id: 'o1-age', name: 'age', status: 'running' },
+  ], { TEAM_WATCH_RECYCLE_K: '100', TEAM_WATCH_RECYCLE_MS: String(90_000) })
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'o1-age' })
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'o1-ctx' })
+  await step($, 'o1-ctx', 100_000)
+  await clock.advance(5_000)
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 100k, at or over 100k): replace each with a fresh teammate, then close the old one.'])
+  await clock.advance(85_000)
+  expect(suggestions().slice(1)).toEqual(['team-watch: Suggest recycling age (1 min old, at or over 1.5 min): replace each with a fresh teammate, then close the old one.'])
+})
+
+test('an override lowers the close threshold', async ($, on) => {
+  const { clock, suggestions } = team(on, [{ id: 'o3-rev', name: 'rev', status: 'idle' }], { TEAM_WATCH_CLOSE_MS: String(2 * MIN) })
+  await start($)
+  await turn($, 'o3-rev')
+  await clock.advance(2 * MIN)
+  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 2 min).'])
+})
+
+test('an override cannot raise a threshold past its ceiling', async ($, on) => {
+  const { clock, step, suggestions } = team(on, [
+    { id: 'o2-ctx', name: 'ctx', status: 'running' },
+    { id: 'o2-age', name: 'age', status: 'running' },
+    { id: 'o2-idle', name: 'idle', status: 'idle' },
+  ], { TEAM_WATCH_CLOSE_MS: String(999 * MIN), TEAM_WATCH_RECYCLE_K: '999', TEAM_WATCH_RECYCLE_MS: String(999 * MIN) })
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'o2-age' })
+  await clock.advance(90 * MIN)
+  await turn($, 'o2-idle')
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'o2-ctx' })
+  await step($, 'o2-ctx', 250_000)
+  await clock.advance(5_000)
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one.'])
+  await clock.advance(30 * MIN - 5_000)
+  expect(suggestions().slice(1)).toEqual([
+    'team-watch: Suggest recycling age (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one. Suggest closing idle (idle 30 min).',
+  ])
+})
+
+test('a respawn under the same name starts a new life', async ($, on) => {
+  const { clock, suggestions } = team(on, [
+    { id: 'n1-old', name: 'impl', status: 'completed' as Status },
+    { id: 'n1-new', name: 'impl', status: 'running' },
+  ])
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'n1-old' })
+  await clock.advance(119 * MIN)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'n1-new' })
+  await clock.advance(119 * MIN)
+  expect(suggestions()).toEqual([])
+})
+
+test('a teammate whose background command just finished is not suggested for closing', async ($, on) => {
+  const { clock, suggestions } = team(on, [{ id: 'c6-impl', name: 'impl', status: 'idle' }], {}, true)
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't', agentId: 'c6-impl' })
+  await $.tool.call({ tool: 'Bash', command: 'make', agentId: 'c6-impl' })
+  await complete($, 'c6-impl')
+  await clock.advance(40 * MIN)
+  await $.session.receive({ origin: { kind: 'task-notification' } as never, text: '<task-id>bg1</task-id><output-file>/out</output-file>', agentId: 'c6-impl' })
+  await clock.advance(10 * MIN)
+  expect(suggestions()).toEqual([])
 })

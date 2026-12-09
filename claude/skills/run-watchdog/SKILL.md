@@ -6,7 +6,7 @@ description: >-
   agent's status claim), fixes mechanical stalls, and reports one line per tick. Invoke at the moment
   you start any build, test run, capture or background wait expected to take more than about 10
   minutes, whether or not the user is present, and when the user asks to "keep an eye on", "watch",
-  or "babysit" a run. Covers every long run, whoever started it; a teammate's run is armed by the lead, never by the teammate; the team-watch plugin only reports team silence and recommends this skill.
+  or "babysit" a run. Covers every long run, whoever started it; a teammate's run is armed by the lead, never by the teammate; the team-watch plugin reports team silence and recommends this skill, but arms nothing.
 ---
 
 # Run watchdog
