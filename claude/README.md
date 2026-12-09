@@ -130,7 +130,8 @@ A mod is a Claude Code plugin with a hooks module, kept in `mods/<name>/` and en
 folder in `CLAUDE_CODE_PLUGIN_DIRS` in `settings.json` (several folders are separated by `:`).
 Removing the entry disables it; a running session picks up the change only after a restart.
 
-`mods/team-watch/` repairs agent-team message delivery and idle-notification spam; its own
+`mods/team-watch/` repairs agent-team message delivery and idle-notification spam, and suggests
+recycling teammates grown too large or old and closing idle ones; its own
 `README.md` says what it changes, where it logs and how to test it.
 
 ## Review mandates

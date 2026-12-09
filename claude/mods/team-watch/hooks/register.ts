@@ -14,6 +14,19 @@ type Timer = ReturnType<EngineInterface['clock']['every']>
 let wakeAfterMs = 30_000
 let stallAfterMs = 10 * 60_000
 
+// Each default is also a ceiling: an override may lower it, never raise it, so no setting mutes a suggestion.
+const RECYCLE_K = 250
+const RECYCLE_AGE_MS = 120 * 60_000
+const CLOSE_IDLE_MS = 30 * 60_000
+let recycleK = RECYCLE_K
+let recycleAgeMs = RECYCLE_AGE_MS
+let closeAfterMs = CLOSE_IDLE_MS
+const contextOf = new Map<string, number>()
+const bornAt = new Map<string, number>()
+const idleSince = new Map<string, number>()
+const recycleSuggested = new Set<string>()
+const closeSuggested = new Set<string>()
+
 type Held = { from: string; text: string }
 const heldForMidTurn = new Map<string, Held[]>()
 const injected = new Map<string, Held[]>()
@@ -95,12 +108,19 @@ function taskDone($: EngineInterface, text: string) {
   }
 }
 
+const isLive = (a: AgentInfo) => a.status !== 'completed' && a.status !== 'failed' && a.status !== 'killed'
+
 function prune(team: AgentInfo[]) {
-  const live = new Set(team.filter(a => a.status !== 'completed' && a.status !== 'failed' && a.status !== 'killed').map(a => a.id))
-  for (const id of [...parked.keys(), ...inTransit]) {
+  const live = new Set(team.filter(isLive).map(a => a.id))
+  for (const id of [...parked.keys(), ...inTransit, ...bornAt.keys(), ...contextOf.keys()]) {
     if (live.has(id)) continue
     parked.delete(id)
     inTransit.delete(id)
+    bornAt.delete(id)
+    contextOf.delete(id)
+    idleSince.delete(id)
+    recycleSuggested.delete(id)
+    closeSuggested.delete(id)
   }
   for (const [task, bg] of bgRunning) if (!live.has(bg.agentId)) bgRunning.delete(task)
 }
@@ -153,8 +173,7 @@ async function tick($: EngineInterface) {
       return status === 'idle' ? n : `${n} (${status})`
     }
     log($, 'QUIET', { silent: silent.map(label) })
-    if (silent.length) await notifyLead($, { kind: 'quiet', silent, at: now, text: `team-watch: team quiet (no teammate working, no background command running, no message in flight). Stopped without telling anyone: ${silent.map(label).join(', ')}; recommend setting a watchdog (run-watchdog skill)` })
-    return
+    if (silent.length) return notifyLead($, { kind: 'quiet', silent, at: now, text: `team-watch: team quiet (no teammate working, no background command running, no message in flight). Stopped without telling anyone: ${silent.map(label).join(', ')}; recommend setting a watchdog (run-watchdog skill)` })
   }
 
   if (!quiet && !stallSent && now - lastActivity > stallAfterMs) {
@@ -167,18 +186,64 @@ async function tick($: EngineInterface) {
       ...[...inTransit].map(id => `undelivered message to ${name(id)}`),
     ]
     log($, 'STALL', waits)
-    await notifyLead($, { kind: 'stall', silent: [], at: now, text: `team-watch: no team activity for ${Math.round(stallAfterMs / 60_000)}m. Waiting: ${waits.join('; ') || 'nothing tracked'}; recommend setting a watchdog (run-watchdog skill)` })
+    return notifyLead($, { kind: 'stall', silent: [], at: now, text: `team-watch: no team activity for ${Math.round(stallAfterMs / 60_000)}m. Waiting: ${waits.join('; ') || 'nothing tracked'}; recommend setting a watchdog (run-watchdog skill)` })
   }
+
+  await suggest($, team)
+}
+
+// Recycle a teammate too full or too old; close one idle too long. The lead decides; nothing is closed here.
+async function suggest($: EngineInterface, team: AgentInfo[]) {
+  if (mainRunning) return
+  const now = await $.clock.now()
+  const minutes = (ms: number) => Math.floor(ms / 60_000)
+  const bgOwners = new Set([...bgRunning.values()].map(b => b.agentId))
+  const recycle: [string, string][] = []
+  const close: [string, string][] = []
+  for (const a of team.filter(isLive)) {
+    const name = a.name ?? a.id
+    const ctx = contextOf.get(a.id) ?? 0
+    const born = bornAt.get(a.id)
+    const why = [
+      ...(ctx >= recycleK * 1000 ? [`context ${Math.floor(ctx / 1000)}k, at or over ${recycleK}k`] : []),
+      ...(born !== undefined && now - born >= recycleAgeMs ? [`${minutes(now - born)} min old, at or over ${minutes(recycleAgeMs)} min`] : []),
+    ]
+    if (why.length && !recycleSuggested.has(a.id)) recycle.push([a.id, `${name} (${why.join('; ')})`])
+    const since = idleSince.get(a.id)
+    if (a.status === 'idle' && since !== undefined && now - since >= closeAfterMs && !bgOwners.has(a.id) && !closeSuggested.has(a.id)) {
+      close.push([a.id, `${name} (idle ${minutes(now - since)} min)`])
+    }
+  }
+  if (!recycle.length && !close.length) return
+  const text = [
+    ...(recycle.length ? [`Suggest recycling ${recycle.map(r => r[1]).join(', ')}: spawn a fresh teammate for its task, then close the old one.`] : []),
+    ...(close.length ? [`Suggest closing ${close.map(c => c[1]).join(', ')}.`] : []),
+  ].join(' ')
+  log($, 'SUGGEST', text)
+  const r = await $.prompt.submit({ text: `team-watch: ${text}` })
+  if (r.drop !== undefined) return log($, 'SUGGEST-DROPPED', r.drop)
+  for (const [id] of recycle) recycleSuggested.add(id)
+  for (const [id] of close) closeSuggested.add(id)
+}
+
+function lowerOnly($: EngineInterface, name: string, raw: string | undefined, ceiling: number) {
+  const value = Number(raw)
+  if (!(value > 0)) return ceiling
+  if (value > ceiling) log($, 'CLAMP', name, value, ceiling)
+  return Math.min(value, ceiling)
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     wakeAfterMs = Number(await $.env.get('TEAM_WATCH_WAKE_MS')) || wakeAfterMs
     stallAfterMs = Number(await $.env.get('TEAM_WATCH_STALL_MS')) || stallAfterMs
+    recycleK = lowerOnly($, 'TEAM_WATCH_RECYCLE_K', await $.env.get('TEAM_WATCH_RECYCLE_K'), RECYCLE_K)
+    recycleAgeMs = lowerOnly($, 'TEAM_WATCH_RECYCLE_MS', await $.env.get('TEAM_WATCH_RECYCLE_MS'), RECYCLE_AGE_MS)
+    closeAfterMs = lowerOnly($, 'TEAM_WATCH_CLOSE_MS', await $.env.get('TEAM_WATCH_CLOSE_MS'), CLOSE_IDLE_MS)
     logPath ??= `${(await $.env.get('HOME')) ?? '/tmp'}/.claude/team-watch/${new Date().toISOString().replace(/[:.]/g, '-')}.log`
     ticker?.cancel()
     ticker = $.clock.every(TICK_MS, () => void tick($).catch(err => log($, 'TICK-ERR', String(err))))
-    log($, 'START', { wakeAfterMs, stallAfterMs })
+    log($, 'START', { wakeAfterMs, stallAfterMs, recycleK, recycleAgeMs, closeAfterMs })
     return next(e)
   })
 
@@ -194,6 +259,9 @@ export const register: Register = on => {
       parked.delete(agentId)
       injected.delete(agentId)
       spokeThisTurn.delete(agentId)
+      if (!bornAt.has(agentId)) bornAt.set(agentId, await $.clock.now())
+      idleSince.delete(agentId)
+      closeSuggested.delete(agentId)
       const held = (heldForMidTurn.get(agentId) ?? []).filter(h => !e.text.includes(h.text))
       if (held.length) heldForMidTurn.set(agentId, held)
       else heldForMidTurn.delete(agentId)
@@ -216,9 +284,19 @@ export const register: Register = on => {
         inTurn.delete(id)
         if (!spokeThisTurn.delete(id)) silentStoppers.set(id, { name: me.name ?? id, at: Date.now() })
         lastActivity = Date.now()
+        idleSince.set(id, await $.clock.now())
       }
     }
     return next(e)
+  })
+
+  on('turn.step', async function* ($, e, next) {
+    const r = yield* next(e)
+    const u = r.usage
+    if (u && (await isTeammate($, e.agentId))) {
+      contextOf.set(e.agentId as string, u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens)
+    }
+    return r
   })
 
   on('prompt.compose', async ($, e, next) => {
