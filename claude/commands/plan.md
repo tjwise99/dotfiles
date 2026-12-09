@@ -80,18 +80,15 @@ unneeded work enter.
     for a re-read; a finding whose class is likely to recur also carries a recommendation for a tool
     that would check it automatically, which goes to the human to ticket or take in scope; any
     ambiguity, any design decision, anything that touches a contract, a shared value, an abstraction, or
-    the plan itself is a fork: during review it goes straight to the standing ruler for its topic, not
-    the orchestrator, and only what is the human's (scope or anything irreversible, a moved figure,
-    bound or owner ruling, a fork a ruler cannot settle from the tree) reaches the orchestrator. **The
-    plan names the standing ruler(s) and their topics** — each a named engineering agent typed for a
-    topic the diff touches, beside the three reviewers. A plan that does not name this leaves the implementer with
+    the plan itself escalates to the orchestrator, who rules a minor fork through the typed engineering
+    agent and takes the rest, and any fork the agent cannot settle from the tree, to the human. A plan
+    that does not name this leaves the implementer with
     no defined way to get its review feedback, which is the exact failure this step exists to prevent.
     **On a TDD-paired item, name where a test-quality finding on a `test-first`-authored test goes** —
     not to `code-monkey`, which cannot edit tests. If the finding says the test wrongly encodes or omits
-    a spec'd contract, it is a requirement question and a fork for the requirements ruler (`systems-requirements-engineer`;
-    a changed contract goes from there to the human); if it is mechanical
-    post-code test repair, it belongs to `test-writer-fixer` (the after-code test agent), a standing
-    teammate `/pr-ready` spawns beside the reviewers, to which the test-quality reviewer sends it directly. `test-first`
+    a spec'd contract, it is a requirement question and escalates (a minor wording fork to
+    `systems-requirements-engineer`, a changed contract to the human); if it is mechanical
+    post-code test repair, it belongs to `test-writer-fixer` (the after-code test agent). `test-first`
     is gone by review time, so it is never the owner.
   - **The briefing row** — which row of `/pr-ready` §6's authorship table applies, recorded as its
     `authorship:` value, **cited, not restated here**; each review mandate defines what that value tells

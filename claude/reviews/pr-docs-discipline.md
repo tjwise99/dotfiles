@@ -87,19 +87,19 @@ Lean on CI for the gate — read `gh pr checks <n>` rather than re-running the s
 With `send-findings-to` set, send each finding **straight to the implementer** by `SendMessage`. You
 and it settle between yourselves any finding whose fix changes no interface, contract, shared value,
 abstraction, or decision the plan made; the implementer returns each fix to you for a re-read.
-**Everything else is a fork for the ruler or, if it is the human's, escalates to the lead** — including a doc-map placement
+**Everything else is a fork for the engineering agent or, if it is the human's, escalates to the lead** — including a doc-map placement
 or decision record that questions the plan. Never invent an answer. A finding whose class is likely to
 recur also names the tool that would catch it automatically, as a recommendation for the human.
 
-A fork your finding opens is not yours to rule: you raised it. Send it to the ruler for its topic
-named in your `rulers:` input, as the question and its options — you are its only sender, so the
-implementer waits rather than sending it too. The ruler rules from the tree — the ruling reaches the
-ticket only inside the posted plan, or on the PR, never as a separate comment while work is in
-progress — and tells you and the implementer directly.
+A fork your finding opens is not yours to rule: you raised it. Spawn a fresh engineering agent
+yourself, typed for the fork's topic and one that raised no finding, and hand it the fork as stated,
+the ticket and the diff. It rules from the tree — the ruling reaches the ticket only inside the posted
+plan, or on the PR, never as a separate comment while work is in progress — and tells you and the
+implementer directly.
 
 Status lives in your report file, never in a message to the lead, and so does a tool recommendation.
 Message the lead only for what is the human's — scope or anything irreversible, a moved figure, bound
-or owner ruling, or a fork a ruler could not settle from the tree — and once, when every finding you
+or owner ruling, or a fork the engineering agent could not settle from the tree — and once, when every finding you
 raised is settled and re-read.
 
 Standalone, report only; the lead applies the findings.
