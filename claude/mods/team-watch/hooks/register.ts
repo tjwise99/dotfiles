@@ -21,11 +21,9 @@ const CLOSE_IDLE_MS = 30 * 60_000
 let recycleK = RECYCLE_K
 let recycleAgeMs = RECYCLE_AGE_MS
 let closeAfterMs = CLOSE_IDLE_MS
-const contextOf = new Map<string, number>()
-const bornAt = new Map<string, number>()
-const idleSince = new Map<string, number>()
-const recycleSuggested = new Set<string>()
-const closeSuggested = new Set<string>()
+// One record per teammate life, from its first turn under its agent id: a respawn is a new id.
+type Mate = { bornAt: number; context: number; idleSince?: number; recycleSent: boolean; closeSent: boolean }
+const mates = new Map<string, Mate>()
 
 type Held = { from: string; text: string }
 const heldForMidTurn = new Map<string, Held[]>()
@@ -39,7 +37,7 @@ const TEAMMATE_RULE = 'Your final reply text at the end of a turn is not deliver
 const spokeThisTurn = new Set<string>()
 const silentStoppers = new Map<string, { name: string; at: number }>()
 let ticker: Timer | undefined
-let lastActivity = Date.now()
+let lastActivity = 0
 let quietSent = true
 let stallSent = false
 let mainRunning = false
@@ -72,8 +70,8 @@ function senderName(team: AgentInfo[], agentId: string | undefined) {
   return agentId === undefined ? LEAD_NAME : (team.find(a => a.id === agentId)?.name ?? agentId)
 }
 
-function markBusy() {
-  lastActivity = Date.now()
+function markBusy(now: number) {
+  lastActivity = now
   quietSent = false
   stallSent = false
 }
@@ -96,32 +94,31 @@ async function notifyLead($: EngineInterface, n: Notice) {
   }
 }
 
-function taskDone($: EngineInterface, text: string) {
+function taskDone($: EngineInterface, text: string, now: number) {
   for (const [, task = ''] of text.matchAll(/<task-id>(\w+)<\/task-id>/g)) {
     const bg = bgRunning.get(task)
     if (bg === undefined) continue
     bgRunning.delete(task)
-    lastActivity = Date.now()
+    lastActivity = now
     const outputFile = /<output-file>([^<]+)<\/output-file>/.exec(text)?.[1] ?? 'its output file'
-    parked.set(bg.agentId, { since: Date.now(), task, outputFile })
+    parked.set(bg.agentId, { since: now, task, outputFile })
     log($, 'BG-DONE', bg.agentId, task)
   }
 }
 
 const isLive = (a: AgentInfo) => a.status !== 'completed' && a.status !== 'failed' && a.status !== 'killed'
 
+// Waiting on its own background command, a completion notice not yet picked up, or a message in flight.
+const moving = (id: string) => parked.has(id) || inTransit.has(id) || [...bgRunning.values()].some(b => b.agentId === id)
+
 function prune(team: AgentInfo[]) {
   const live = new Set(team.filter(isLive).map(a => a.id))
-  for (const id of [...parked.keys(), ...inTransit, ...bornAt.keys(), ...contextOf.keys()]) {
+  for (const id of [...parked.keys(), ...inTransit]) {
     if (live.has(id)) continue
     parked.delete(id)
     inTransit.delete(id)
-    bornAt.delete(id)
-    contextOf.delete(id)
-    idleSince.delete(id)
-    recycleSuggested.delete(id)
-    closeSuggested.delete(id)
   }
+  for (const id of mates.keys()) if (!live.has(id)) mates.delete(id)
   for (const [task, bg] of bgRunning) if (!live.has(bg.agentId)) bgRunning.delete(task)
 }
 
@@ -139,7 +136,7 @@ function noteDeaths($: EngineInterface, team: AgentInfo[], now: number) {
 
 let ticks = 0
 async function tick($: EngineInterface) {
-  const now = Date.now()
+  const now = await $.clock.now()
   const team = await teammates($)
   if (team === undefined) return
   noteDeaths($, team, now)
@@ -162,7 +159,7 @@ async function tick($: EngineInterface) {
   if (woke || (team.length === 0 && silentStoppers.size === 0)) return
 
   const busy = team.filter(a => BUSY.has(a.status))
-  const quiet = busy.length === 0 && parked.size === 0 && inTransit.size === 0
+  const quiet = busy.length === 0 && !team.some(a => moving(a.id))
 
   if (quiet && !quietSent) {
     quietSent = true
@@ -189,41 +186,40 @@ async function tick($: EngineInterface) {
     return notifyLead($, { kind: 'stall', silent: [], at: now, text: `team-watch: no team activity for ${Math.round(stallAfterMs / 60_000)}m. Waiting: ${waits.join('; ') || 'nothing tracked'}; recommend setting a watchdog (run-watchdog skill)` })
   }
 
-  await suggest($, team)
+  await suggest($, team, now)
 }
 
-// Recycle a teammate too full or too old; close one idle too long. The lead decides; nothing is closed here.
-async function suggest($: EngineInterface, team: AgentInfo[]) {
+// Close a teammate idle too long; recycle one too full or too old. The lead decides; nothing is closed here.
+async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
   if (mainRunning) return
-  const now = await $.clock.now()
   const minutes = (ms: number) => Math.floor(ms / 60_000)
-  const bgOwners = new Set([...bgRunning.values()].map(b => b.agentId))
-  const recycle: [string, string][] = []
-  const close: [string, string][] = []
+  const close: [Mate, string][] = []
+  const recycle: [Mate, string][] = []
   for (const a of team.filter(isLive)) {
+    const mate = mates.get(a.id)
+    if (mate === undefined) continue
     const name = a.name ?? a.id
-    const ctx = contextOf.get(a.id) ?? 0
-    const born = bornAt.get(a.id)
-    const why = [
-      ...(ctx >= recycleK * 1000 ? [`context ${Math.floor(ctx / 1000)}k, at or over ${recycleK}k`] : []),
-      ...(born !== undefined && now - born >= recycleAgeMs ? [`${minutes(now - born)} min old, at or over ${minutes(recycleAgeMs)} min`] : []),
-    ]
-    if (why.length && !recycleSuggested.has(a.id)) recycle.push([a.id, `${name} (${why.join('; ')})`])
-    const since = idleSince.get(a.id)
-    if (a.status === 'idle' && since !== undefined && now - since >= closeAfterMs && !bgOwners.has(a.id) && !closeSuggested.has(a.id)) {
-      close.push([a.id, `${name} (idle ${minutes(now - since)} min)`])
+    const idle = a.status === 'idle' && mate.idleSince !== undefined && !moving(a.id) ? now - mate.idleSince : 0
+    if (idle >= closeAfterMs) {
+      if (!mate.closeSent) close.push([mate, `${name} (idle ${minutes(idle)} min)`])
+      continue
     }
+    const why = [
+      ...(mate.context >= recycleK * 1000 ? [`context ${Math.floor(mate.context / 1000)}k, at or over ${recycleK}k`] : []),
+      ...(now - mate.bornAt >= recycleAgeMs ? [`${minutes(now - mate.bornAt)} min old, at or over ${recycleAgeMs / 60_000} min`] : []),
+    ]
+    if (why.length && !mate.recycleSent) recycle.push([mate, `${name} (${why.join('; ')})`])
   }
   if (!recycle.length && !close.length) return
   const text = [
-    ...(recycle.length ? [`Suggest recycling ${recycle.map(r => r[1]).join(', ')}: spawn a fresh teammate for its task, then close the old one.`] : []),
+    ...(recycle.length ? [`Suggest recycling ${recycle.map(r => r[1]).join(', ')}: replace each with a fresh teammate, then close the old one.`] : []),
     ...(close.length ? [`Suggest closing ${close.map(c => c[1]).join(', ')}.`] : []),
   ].join(' ')
   log($, 'SUGGEST', text)
   const r = await $.prompt.submit({ text: `team-watch: ${text}` })
   if (r.drop !== undefined) return log($, 'SUGGEST-DROPPED', r.drop)
-  for (const [id] of recycle) recycleSuggested.add(id)
-  for (const [id] of close) closeSuggested.add(id)
+  for (const [mate] of recycle) mate.recycleSent = true
+  for (const [mate] of close) mate.closeSent = true
 }
 
 function lowerOnly($: EngineInterface, name: string, raw: string | undefined, ceiling: number) {
@@ -241,6 +237,7 @@ export const register: Register = on => {
     recycleAgeMs = lowerOnly($, 'TEAM_WATCH_RECYCLE_MS', await $.env.get('TEAM_WATCH_RECYCLE_MS'), RECYCLE_AGE_MS)
     closeAfterMs = lowerOnly($, 'TEAM_WATCH_CLOSE_MS', await $.env.get('TEAM_WATCH_CLOSE_MS'), CLOSE_IDLE_MS)
     logPath ??= `${(await $.env.get('HOME')) ?? '/tmp'}/.claude/team-watch/${new Date().toISOString().replace(/[:.]/g, '-')}.log`
+    lastActivity = await $.clock.now()
     ticker?.cancel()
     ticker = $.clock.every(TICK_MS, () => void tick($).catch(err => log($, 'TICK-ERR', String(err))))
     log($, 'START', { wakeAfterMs, stallAfterMs, recycleK, recycleAgeMs, closeAfterMs })
@@ -259,13 +256,13 @@ export const register: Register = on => {
       parked.delete(agentId)
       injected.delete(agentId)
       spokeThisTurn.delete(agentId)
-      if (!bornAt.has(agentId)) bornAt.set(agentId, await $.clock.now())
-      idleSince.delete(agentId)
-      closeSuggested.delete(agentId)
+      const now = await $.clock.now()
+      const mate = mates.get(agentId) ?? { bornAt: now, context: 0, recycleSent: false, closeSent: false }
+      mates.set(agentId, { ...mate, idleSince: undefined, closeSent: false })
       const held = (heldForMidTurn.get(agentId) ?? []).filter(h => !e.text.includes(h.text))
       if (held.length) heldForMidTurn.set(agentId, held)
       else heldForMidTurn.delete(agentId)
-      markBusy()
+      markBusy(now)
     }
     return next(e)
   })
@@ -281,10 +278,12 @@ export const register: Register = on => {
     } else {
       const me = (await teammates($))?.find(a => a.id === id)
       if (me) {
+        const now = await $.clock.now()
         inTurn.delete(id)
-        if (!spokeThisTurn.delete(id)) silentStoppers.set(id, { name: me.name ?? id, at: Date.now() })
-        lastActivity = Date.now()
-        idleSince.set(id, await $.clock.now())
+        if (!spokeThisTurn.delete(id)) silentStoppers.set(id, { name: me.name ?? id, at: now })
+        lastActivity = now
+        const mate = mates.get(id)
+        if (mate) mate.idleSince = now
       }
     }
     return next(e)
@@ -292,10 +291,9 @@ export const register: Register = on => {
 
   on('turn.step', async function* ($, e, next) {
     const r = yield* next(e)
+    const mate = e.agentId === undefined ? undefined : mates.get(e.agentId)
     const u = r.usage
-    if (u && (await isTeammate($, e.agentId))) {
-      contextOf.set(e.agentId as string, u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens)
-    }
+    if (mate && u) mate.context = u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens
     return r
   })
 
@@ -322,7 +320,7 @@ export const register: Register = on => {
       silentStoppers.delete(e.agentId)
     }
     if (target === undefined) return sent
-    markBusy()
+    markBusy(await $.clock.now())
     if (e.agentId !== target.id && (target.status === 'running' || target.status === 'pending')) {
       heldForMidTurn.set(target.id, [...(heldForMidTurn.get(target.id) ?? []), { from, text: e.text }])
       log($, 'HELD-FOR-MIDTURN', target.id)
@@ -334,7 +332,8 @@ export const register: Register = on => {
     const r = await next(e)
     if (r.deny !== undefined || !(await isTeammate($, e.agentId))) return r
     const agentId = e.agentId as string
-    lastActivity = Date.now()
+    const now = await $.clock.now()
+    lastActivity = now
     if (e.tool === 'SendMessage' && typeof e.message === 'object' && e.message.type === 'shutdown_response' && e.message.approve) {
       spokeThisTurn.add(agentId)
       silentStoppers.delete(agentId)
@@ -343,7 +342,7 @@ export const register: Register = on => {
     parked.delete(agentId)
     const res: { backgroundTaskId?: unknown } = r.result ?? {}
     if (e.tool === 'Bash' && typeof res.backgroundTaskId === 'string') {
-      bgRunning.set(res.backgroundTaskId, { agentId, command: e.command, startedAt: Date.now() })
+      bgRunning.set(res.backgroundTaskId, { agentId, command: e.command, startedAt: now })
       log($, 'BG-START', agentId, res.backgroundTaskId)
     }
     const held = heldForMidTurn.get(agentId)
@@ -376,13 +375,13 @@ export const register: Register = on => {
       return { consumed: 'team-watch: already delivered mid-turn' }
     }
 
-    taskDone($, e.text)
+    taskDone($, e.text, await $.clock.now())
     return next(e)
   })
 
   on('session.append', { door: 'queue' }, async ($, e, next) => {
     const text = e.message.content.map(b => ('text' in b && typeof b.text === 'string' ? b.text : '')).join('\n')
-    if (text.includes('<task-id>')) taskDone($, text)
+    if (text.includes('<task-id>')) taskDone($, text, await $.clock.now())
     return next(e)
   })
 }

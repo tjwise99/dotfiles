@@ -10,8 +10,8 @@ harness behaviour that makes a lead either deaf to its team or flooded by it.
 | A background command finishing while its teammate is idle never starts the teammate's turn | Nudges the teammate 30 s after the completion notice if it has not run |
 | A teammate that stops, fails or is killed without reporting is never surfaced | When nothing in the team is moving, sends the lead one line naming every teammate that stopped without telling anyone, and recommends setting a watchdog (run-watchdog skill) |
 | A long wait gives the lead no signal | After 10 min with no team activity, sends the lead one line naming what is outstanding and recommends setting a watchdog (run-watchdog skill) |
-| A teammate's context and age grow with no limit the lead can see | Suggests recycling a teammate (a fresh one for its task, then close the old) once its context reaches 250k or its life reaches 120 min; once per teammate life |
-| An idle teammate stays open until someone closes it, and a stray message makes it reread its whole context | Suggests closing a teammate idle for 30 min that has no background command running; once per idle spell |
+| A teammate's context and age grow with no limit the lead can see | Suggests recycling a teammate (replace it with a fresh one, then close the old) once its context reaches 250k or its life reaches 120 min; once per teammate life |
+| An idle teammate stays open until someone closes it, and a stray message makes it reread its whole context | Suggests closing a teammate idle and not moving for 30 min; once per idle spell, and instead of recycling it |
 
 Suggestions are sent only while the lead's own turn is not running, and every candidate of one tick
 goes in one line. Context is the prompt size of the teammate's latest model call; its life starts at
@@ -42,8 +42,8 @@ message excerpts, so it must never move under `~/dotfiles`.
 `TEAM_WATCH_WAKE_MS` and `TEAM_WATCH_STALL_MS` override the 30 s nudge and the 10 min stall
 threshold, so a live test of every path takes minutes. `TEAM_WATCH_RECYCLE_K`, `TEAM_WATCH_RECYCLE_MS`
 and `TEAM_WATCH_CLOSE_MS` lower the 250k, 120 min and 30 min thresholds. Each of those three defaults
-is also its ceiling: a larger value is clamped and logged, so no setting can mute a suggestion. Load a copy for one session only with
-`claude --plugin-dir <folder>`.
+is also its ceiling: a larger value is clamped and logged, so no setting can mute a suggestion. Load a
+copy for one session only with `claude --plugin-dir <folder>`.
 
 ## Known gaps
 
