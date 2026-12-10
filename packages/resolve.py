@@ -140,7 +140,7 @@ def baseline(host):
 
     Untriaged, not endorsed. It exists so the undeclared direction reports the
     handful of things installed since, instead of the several hundred that came
-    with the ISO — a check whose output nobody reads is not a check.
+    with the image — a check whose output nobody reads is not a check.
     """
     path = ROOT / f"packages/baseline-{host}.txt"
     if not path.exists():

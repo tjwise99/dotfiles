@@ -189,7 +189,7 @@ prepending after `~/.zshenv` has set the order.
 
 - No `~/.config/zsh/x.zsh`, so no `fixWindows` or `clip` alias. That file is
   deployed by the desktop profile alone and `zsh/zshrc` tests for it.
-- No theme, i3, polybar or Xresources links. Tier 3 is X-only by design.
+- No theme, i3, polybar or Xresources links. Those are desktop-profile links, and this host has no X server.
 - History starts empty. `~/.zhistory` is per-machine and never synced.
 - `gh` is unauthenticated until `gh auth login` is run here; `shell/env.sh`
   lifts the token out of the keyring and skips the block silently when there is

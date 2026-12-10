@@ -144,7 +144,7 @@ Two things do not install themselves on first launch:
 | LSP, formatters, debuggers | `:MasonToolsInstall` | 40 tools, and the slowest step by a wide margin |
 
 Mason is what pulls in the runtime dependencies the rest of this file already provides: node and go
-and cargo from mise, a C compiler from `base-devel`, and a `python3` from mise that can build a venv.
+and cargo from mise, a C compiler from `build-essential`, and a `python3` from mise that can build a venv.
 
 The clangd config is upstream's and is left as-is. It only attaches inside a project holding a
 `.clangd-docker` marker, so on a host with no such project it is inert rather than wrong.

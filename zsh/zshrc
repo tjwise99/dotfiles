@@ -1,7 +1,8 @@
 # ~/.zshrc — interactive zsh. Deployed on every host.
 #
 # Plugins and prompt come from this repo, not /usr/share. Ubuntu names them
-# differently and puts them elsewhere than NixOS, so sourcing by distro path would make this file behave according to which box it landed on.
+# differently and puts them elsewhere than NixOS, so sourcing by distro path
+# would make this file behave according to which box it landed on.
 # Pinned submodules under zsh/plugins/ give both hosts the same versions.
 #
 # Paths below are written out rather than built from a variable: tools/
