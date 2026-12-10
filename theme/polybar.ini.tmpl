@@ -126,7 +126,7 @@ type = custom/script
 ; Icon is the power profile; the text is the fastest core's current clock.
 exec = ~/.config/polybar/power-profile.sh show '%{F@glyph@}%{T2}󰾆 %{T-}%{F-}' '%{F@glyph@}%{T2}󰾅 %{T-}%{F-}' '%{F@glyph@}%{T2}󰓅 %{T-}%{F-}'
 interval = 2
-format = %{A1:~/.config/polybar/power-profile.sh cycle:}<label>%{A}
+format = %{A1:~/.config/polybar/power-profile.sh menu:}<label>%{A}
 label = %output%
 
 [module/network-eth]
