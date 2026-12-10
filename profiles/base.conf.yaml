@@ -15,7 +15,7 @@
 
     # zsh is the only login shell, and zsh/zshrc sources its plugins from this
     # repo rather than /usr/share, so it is host-independent. What is
-    # laptop-specific went to zsh/zshrc.x, which only manjaro.conf.yaml deploys.
+    # laptop-specific went to zsh/zshrc.x, which only desktop.conf.yaml deploys.
     #
     # ~/.zshenv carries the environment because it is the only one of these zsh
     # reads for a non-interactive shell — `ssh host <command>` and a zsh script

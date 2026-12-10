@@ -4,23 +4,20 @@
 #   0  Nix, in WiseOS' home/wise.nix — one build, every host, no names here
 #   1  mise, in asdf/mise-config.toml — one pinned version, every host, no names here
 #   2  shared: below                 — bootstrap plumbing, needed before Nix exists
-#   3  manjaro: below                — needs X, so it exists on one host only
 #
-# Tier 2 is the only place a tool carries two names, and so the only place the
-# two hosts can disagree. Keeping it short is the design: a tool that moves up
-# out of it stops needing a mapping, and tier 3 has one column.
+# Keeping tier 2 short is the design: a tool that moves up out of it stops
+# needing a package name here at all.
 #
 # ORDERING: a tool leaves this file only once every host that needs it can get
 # it from tier 0. Removing a row reaches the other host within 20 minutes, and a
 # host not yet running Home Manager has nothing to supply the replacement.
 #
-# An entry with no name for a supported host is written `unavailable` with the
-# reason. packages/resolve.py errors on a missing column rather than returning a
-# shorter list, so the marker is the only way to say "not here" on purpose.
+# An entry with no name for a supported host (today only `apt`) is written
+# `unavailable` with the reason. packages/resolve.py errors on a missing column
+# rather than returning a shorter list, so the marker is the only way to say "not here" on purpose.
 
 shared:
   - name: build toolchain
-    pacman: base-devel
     apt: build-essential
     why: cargo builds link with it, and go test -race needs cgo
 
@@ -28,25 +25,20 @@ shared:
   # runs. Declared anyway: this is what the environment requires, not what is
   # left to do.
   - name: git
-    pacman: git
     apt: git
 
   - name: curl
-    pacman: curl
     apt: curl
     why: asdf/install-mise.sh and mise fetch releases with it
 
   - name: unzip
-    pacman: unzip
     apt: unzip
 
   - name: zsh
-    pacman: zsh
     apt: zsh
     why: the login shell on both hosts
 
   - name: vim
-    pacman: vim
     apt: vim
     why: shell/env.sh resolves EDITOR to it
 
@@ -54,64 +46,18 @@ shared:
   # for it and remove it. Costs `nix-store --init` and enabling flakes by hand;
   # BOOTSTRAP-WSL.md carries both.
   - name: nix
-    pacman: nix
     apt: nix-bin
     why: tier 0's package manager
 
-  # Two packages on Ubuntu, one on Manjaro, and this file maps one name per host.
   - name: nix daemon units
-    pacman: unavailable
     apt: nix-setup-systemd
-    why: multi-user mode; Manjaro's nix package carries these
-
-# Cannot run on the other host. The test is not whether it looks like a desktop
-# thing — a TUI that runs over ssh crosses fine, and belongs in tier 0.
-#
-# X is the usual reason, but not the only one: impala is a TUI and would pass an
-# X-shaped test, and is here because WSL has no radio for it to manage. Written
-# as the general test rather than patched per entry, so the next tool that
-# cannot cross for a third reason lands here without an argument.
-manjaro:
-  - {name: xorg-server}
-  - {name: i3-wm}
-  - {name: polybar}
-  - {name: rofi}
-  - {name: dunst}
-  - {name: picom}
-  - {name: alacritty}
-  - {name: lightdm}
-  - {name: feh}
-  - {name: ttf-jetbrains-mono-nerd, why: ranger/devicons.py and the polybar glyphs}
-  - {name: xclip, why: clipboard; the WSL equivalent is clip.exe, not a package}
-  - {name: opencloud-desktop, why: file sync client; a Qt tray app, so it needs a session}
-  - {name: impala, why: TUI wifi manager; needs a radio, which the WSL host has none of}
-  # Declared in its own right, not left as impala's dependency, because it is no
-  # longer only impala's: iwd is the whole wifi stack on this host, so removing
-  # impala would orphan it. NetworkManager, wpa_supplicant and the applet were
-  # removed rather than disabled — impala needs nothing else holding the device.
-  #
-  # Naming the package is not declaring the stack: the state that makes it work
-  # is units and files under /etc, which system/apply.sh carries — so a rebuild
-  # needs ./install --system as well as --packages. The one piece deliberately
-  # left out is the credential under /var/lib/iwd, which is a PSK and this repo
-  # is public.
-  # Present so far only as a dependency of gufw, hplip and the lightdm greeter,
-  # so nothing reported that the gtk theme source rests on it.
-  - {name: python-gobject, why: theme.sh gtk reads the active GTK theme through gi}
-  - {name: iwd, why: owns wlan0; the only wifi stack on this host}
-  - {name: yay, why: builds the manjaro-aur tier below; pacman cannot install from the AUR}
-
-# Built from the AUR, which pacman does not do. Separate because the command
-# differs, not because the tier does.
-manjaro-aur:
-  - {name: betterlockscreen}
-  - {name: i3lock-color}
+    why: multi-user mode
 
 # Packages installed before this manifest existed are recorded per host, in
-# packages/baseline-manjaro.txt and packages/baseline-wsl.txt, untriaged. Those
-# two names are written out because resolve.py builds the path from the host,
-# so the literal string appears nowhere else for tools/check-manifest.py to
-# vouch for the file with. Without that file the undeclared
-# direction would report every package the ISO shipped, and a check whose output
-# nobody reads is not a check. resolve.py --verify fails if it is missing rather
-# than running half of what it claims to run.
+# packages/baseline-wsl.txt, untriaged. The name is written out because
+# resolve.py builds the path from the host, so the literal string appears
+# nowhere else for tools/check-manifest.py to vouch for the file with. Without
+# that file the undeclared direction would report every package the image
+# shipped, and a check whose output nobody reads is not a check. resolve.py
+# --verify fails if it is missing rather than running half of what it claims to
+# run.

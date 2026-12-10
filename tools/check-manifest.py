@@ -63,8 +63,6 @@ def host():
             if key != "ID":
                 continue
             distro = value.strip().strip("\"'")
-            if distro in {"manjaro", "arch"}:
-                return "manjaro"
             if distro == "nixos":
                 return "nixos"
     except OSError:
@@ -72,7 +70,7 @@ def host():
     return "unknown"
 
 
-GRAPHICAL = {"manjaro", "nixos"}
+GRAPHICAL = {"nixos"}
 
 
 def host_profiles():
