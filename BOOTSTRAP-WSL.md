@@ -108,8 +108,7 @@ the tools it owns have config deployed on this box and no binary behind it —
 their config directories regardless.
 
 Written from the laptop against Debian's packaging, not a running Ubuntu box.
-Step 2's pre-flight is what confirms these names; the group below has no Arch
-equivalent, so the laptop proves nothing about it.
+Step 2's pre-flight is what confirms these names.
 
 `./install --packages` already installed `nix-bin` and `nix-setup-systemd`. Two
 things the package does not do on its own:
@@ -120,8 +119,7 @@ printf 'experimental-features = nix-command flakes\n' | sudo tee -a /etc/nix/nix
 sudo systemctl enable --now nix-daemon.socket
 ```
 
-Then the group gating the daemon socket, which Arch does not have — its socket
-is mode `0666`:
+Then the group gating the daemon socket:
 
 ```sh
 getent group nix-users && sudo usermod -aG nix-users "$USER"
@@ -190,7 +188,7 @@ prepending after `~/.zshenv` has set the order.
 ## 8. Expected to differ from the laptop, correctly
 
 - No `~/.config/zsh/x.zsh`, so no `fixWindows` or `clip` alias. That file is
-  deployed by the manjaro profile alone and `zsh/zshrc` tests for it.
+  deployed by the desktop profile alone and `zsh/zshrc` tests for it.
 - No theme, i3, polybar or Xresources links. Tier 3 is X-only by design.
 - History starts empty. `~/.zhistory` is per-machine and never synced.
 - `gh` is unauthenticated until `gh auth login` is run here; `shell/env.sh`

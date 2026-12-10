@@ -1,9 +1,8 @@
 # dotfiles
 
-Config, Claude Code setup, and notes for a WSL box and a Manjaro laptop. Deployed with
+Config, Claude Code setup, and notes for a WSL box and NixOS laptops. Deployed with
 [Dotbot](https://github.com/anishathalye/dotbot): everything tracked here is symlinked into place,
-so the deployed file *is* the repo file and the two can never drift. The one exception is
-[`system/`](#system), which is copied into `/etc` and so has to check for drift instead.
+so the deployed file *is* the repo file and the two can never drift.
 
 ## Bootstrap
 
@@ -13,19 +12,18 @@ cd ~/dotfiles && ./install
 ```
 
 `./install` detects the host (`microsoft` in `/proc/version` → wsl; `ID` in `/etc/os-release` →
-manjaro or nixos) and applies `profiles/base.conf.yaml`, then `profiles/desktop.conf.yaml` if the
-host has an X server, then that host's own profile. Override with `DOTFILES_HOST=manjaro ./install`.
+nixos) and applies `profiles/base.conf.yaml`, then `profiles/desktop.conf.yaml` if the
+host has an X server, then that host's own profile. Override with `DOTFILES_HOST=nixos ./install`.
 Pass `--dry-run` to see every link it would make without touching anything.
 
 The desktop links are keyed on having a display rather than on the distro, so the laptop keeps one
-declaration of its desktop across a move from Manjaro to NixOS. A copy per host would be two lists
-that can disagree with nothing comparing them.
+declaration of its desktop across hosts. A copy per host would be two lists that can disagree with
+nothing comparing them.
 
-`./install --packages` additionally installs what [Packages](#packages) declares, and
-`./install --system` applies what [`system/`](#system) holds. Those are the two steps that need
-root, so both are opt-in and every other step stays runnable unattended — but on a genuinely fresh
-machine neither is optional: cargo builds need a compiler, which is one of the packages, and without
-`--system` the Manjaro host comes up with no network configuration at all.
+`./install --packages` additionally installs what [Packages](#packages) declares. That is the step
+that needs root, so it is opt-in and every other step stays runnable unattended — but on a
+genuinely fresh WSL box it is not optional: cargo builds need a compiler, which is one of the
+packages.
 
 Bringing up a WSL box has prerequisites that live on the Windows side and a first-run order that
 matters: [`BOOTSTRAP-WSL.md`](BOOTSTRAP-WSL.md).
@@ -36,7 +34,6 @@ matters: [`BOOTSTRAP-WSL.md`](BOOTSTRAP-WSL.md).
 | --- | --- |
 | `profiles/` | The manifest — what gets linked where, per host |
 | `packages/` | What each host installs from its own package manager |
-| `system/` | Root-owned config under `/etc`, copied rather than linked |
 | `shell/`, `zsh/`, `git/`, `gh/` | Shell and tool config |
 | `nvim/` | NvChad-based Neovim config, vendored from upstream |
 | `zsh/plugins/` | Submodules. Prompt and zsh plugins, pinned so both hosts match |
@@ -96,10 +93,9 @@ owns the tool:
 | 0 | Nix, via [WiseOS](https://github.com/tjwise99/WiseOS)' `home/wise.nix` | One build everywhere; no package names here at all |
 | 1 | mise, via `asdf/mise-config.toml` | One pinned version everywhere; no package names here at all |
 | 2 | `shared:` in the manifest | The same tool under two names |
-| 3 | `manjaro:` in the manifest | Needs X, so it has one column and no mapping |
 
-Tier 2 is the only place the two hosts can disagree, which is why the design pushes work up out of
-it rather than across into a bigger table. Tier 0 is what a tool declared per-distro cannot do:
+Tier 2 is the only place a package name is written per host, which is why the design pushes work
+up out of it rather than across into a bigger table. Tier 0 is what a tool declared per-distro cannot do:
 follow a machine with no distro package manager to declare it to. `shared:` is down to the
 bootstrap set as a result.
 
@@ -107,39 +103,19 @@ bootstrap set as a result.
 row reaches the other host within 20 minutes of a commit, and a host not yet running Home Manager
 has nothing to supply the replacement.
 
-`packages/sync-packages.sh` expands the list and hands it whole to `pacman` or `apt-get`. It
+`packages/sync-packages.sh` expands the list and hands it whole to `apt-get`. It
 resolves nothing, orders nothing and removes nothing.
 
 `packages/resolve.py --verify` checks both directions. Declared-but-absent asks whether a package is
-present at all, not whether it was installed by name: `curl`, `git`, `zsh` and `xclip` are all on
-the laptop and none appear in `pacman -Qqe`, because each arrived as a dependency. The undeclared
+present at all, not whether it was installed by name: a package that arrived as another's
+dependency is present but absent from `apt-mark showmanual`. The undeclared
 direction is measured over explicit installs only, against `packages/baseline-<host>.txt` — the
 untriaged set that predates the manifest, recorded so the check reports what was installed since
-rather than everything the ISO shipped. It fails when that file is absent rather than silently
+rather than everything the image shipped. It fails when that file is absent rather than silently
 running half of what it claims to.
 
 An entry with no name for a supported host must say `unavailable` and why. A missing column is an
 error: a resolver that drops what it does not recognise reports success over whatever survived.
-
-## system/
-
-The Manjaro host's network stack, and the only tracked config that is copied rather than symlinked.
-Applied by `profiles/manjaro.conf.yaml` alone: a NixOS host declares the same two daemons in its own
-system configuration, so it neither runs this step nor needs these files.
-`system/apply.sh` writes `system/iwd/main.conf` and `system/network/20-wired.network` into `/etc`,
-then enables `iwd`, `systemd-networkd` and `systemd-resolved`. Copies rather than links because
-`/home` is its own partition — a service starting before it is mounted would read a dangling path —
-and because a root daemon's config should not sit somewhere its own unprivileged user can rewrite.
-
-The two daemons split the interfaces rather than sharing them. `iwd` owns `wlan0` including its IP,
-which is what the polybar wifi glyph opens `impala` against; `systemd-networkd` matches `Name=en*`
-and so takes the wired port without ever reaching the radio, `docker0` or a veth pair. Both hand
-DNS to `systemd-resolved`, which is why `/etc/resolv.conf` is the resolved stub.
-
-Copying gives up the guarantee the rest of the repo has, so `system/apply.sh` reports drift when run
-without `--system` instead of reporting nothing — missing files, files that differ, units that are
-not enabled and running. What it deliberately does not carry is the credential under `/var/lib/iwd`:
-that is a PSK and this repo is public. A rebuilt host joins its network once, by hand.
 
 ## Neovim
 
@@ -173,23 +149,22 @@ and cargo from mise, a C compiler from `base-devel`, and a `python3` from mise t
 The clangd config is upstream's and is left as-is. It only attaches inside a project holding a
 `.clangd-docker` marker, so on a host with no such project it is inert rather than wrong.
 
-Glyphs need a Nerd Font. Manjaro installs `ttf-jetbrains-mono-nerd` from the manifest; under WSL the
+Glyphs need a Nerd Font. NixOS installs the font; under WSL the
 font belongs to the Windows terminal emulator, so it is not a package this repo can declare.
 
 ## Shells
 
 zsh is the login shell on both hosts, and `zsh/zshrc` is deployed on both. It sources its prompt and
-plugins from `zsh/plugins/`, which are pinned submodules, rather than from `/usr/share` — Manjaro
-packages them, Ubuntu names them differently and puts them elsewhere, and sourcing by distro path
-would make the file behave according to which machine it landed on. `zsh/p10k.zsh` is Manjaro's own
-generated prompt config, tracked here so the prompt survived that move unchanged.
+plugins from `zsh/plugins/`, which are pinned submodules, rather than from `/usr/share` — Ubuntu
+names them differently and puts them elsewhere than NixOS, and sourcing by distro path would make
+the file behave according to which machine it landed on.
 
 Those paths are written out in full rather than built from a variable, because
 `tools/check-manifest.py` vouches for a tracked file by finding its path as a literal string in a
 deployed one, and an interpolated prefix is never contiguous with the rest of the path.
 
-`zsh/zshrc` also carries the shell behaviour that came with `manjaro-zsh-config` — the bindings for
-keys zsh leaves unbound (Home, End, Delete, page keys, word-wise motion), `WORDCHARS`, the
+`zsh/zshrc` also carries the shell behaviour a distro's stock zsh config would otherwise supply —
+the bindings for keys zsh leaves unbound (Home, End, Delete, page keys, word-wise motion), `WORDCHARS`, the
 completion styles and the history options. None of it is plugin config, and all of it was invisible
 while a distro package supplied it: only the laptop had any of it, and dropping the package would
 silently take it away. `HISTFILE` stays at `~/.zhistory` because the history is already there, and
@@ -223,7 +198,7 @@ is `/bin/sh`.
 Every block in `env.sh` is guarded on the capability it needs rather than on the host name, which is
 what lets both files be byte-identical on the two machines.
 
-`zsh/zshrc.x` is the part that needs X. Only `profiles/manjaro.conf.yaml` deploys it, and `zsh/zshrc`
+`zsh/zshrc.x` is the part that needs X. `profiles/desktop.conf.yaml` deploys it to every graphical host, and `zsh/zshrc`
 sources it if it is there, so the WSL box runs the same zshrc and simply never finds it.
 
 Bash is not configured by this repo. zsh is the login shell everywhere, `~/.zshenv` covers the

@@ -1,8 +1,7 @@
 # ~/.zshrc — interactive zsh. Deployed on every host.
 #
-# Plugins and prompt come from this repo, not /usr/share. Manjaro packages them
-# and Ubuntu names them differently and puts them elsewhere, so sourcing by
-# distro path would make this file behave according to which box it landed on.
+# Plugins and prompt come from this repo, not /usr/share. Ubuntu names them
+# differently and puts them elsewhere than NixOS, so sourcing by distro path would make this file behave according to which box it landed on.
 # Pinned submodules under zsh/plugins/ give both hosts the same versions.
 #
 # Paths below are written out rather than built from a variable: tools/
@@ -24,7 +23,7 @@ bindkey -v
 # explicitly below rather than resolved by timing.
 KEYTIMEOUT=1
 
-# Completion. Manjaro's stock config set this up; nothing on Ubuntu does.
+# Completion. Nothing on Ubuntu sets this up.
 mkdir -p "${HOME}/.cache/zsh"
 autoload -U compinit colors zcalc
 fpath+=("${HOME}/dotfiles/zsh/plugins/zsh-completions/src")
@@ -38,8 +37,7 @@ zstyle ':completion:*' accept-exact '*(N)'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
 
-# ~/.p10k.zsh is Manjaro's own generated config, tracked as zsh/p10k.zsh so the
-# prompt survives the move off /usr/share looking exactly as it did.
+# ~/.p10k.zsh is the generated prompt config, tracked as zsh/p10k.zsh.
 source "${HOME}/dotfiles/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme"
 [[ -r "${HOME}/.p10k.zsh" ]] && source "${HOME}/.p10k.zsh"
 
@@ -146,7 +144,7 @@ setopt appendhistory inc_append_history histignorealldups histignorespace
 # this file.
 [ -r "${HOME}/dotfiles/shell/interactive.sh" ] && source "${HOME}/dotfiles/shell/interactive.sh"
 
-# X-only settings. profiles/manjaro.conf.yaml deploys this; on WSL it is absent
+# X-only settings. profiles/desktop.conf.yaml deploys this; on WSL it is absent
 # and the test is what makes this file identical on both hosts.
 [[ -r "${HOME}/.config/zsh/x.zsh" ]] && source "${HOME}/.config/zsh/x.zsh"
 

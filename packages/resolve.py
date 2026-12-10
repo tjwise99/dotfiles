@@ -2,7 +2,6 @@
 """Expand packages/manifest.yaml into a package list for one host.
 
 --native   names for this host's own package manager, space separated
---aur      names pacman cannot build, for the AUR helper (Manjaro only)
 --verify   both directions: every name the manifest gives this host is
            installed, and every explicitly-installed package is either named
            here or recorded in the host's baseline
@@ -35,16 +34,10 @@ MANIFEST = ROOT / "packages/manifest.yaml"
 # two directions have to ask it.
 #
 # `present` is every installed package; `explicit` is only what was asked for by
-# name. They are not interchangeable: curl, git, zsh and xclip are all installed
-# on the laptop and none of them appear in `pacman -Qqe`, because each arrived
-# as some other package's dependency. Verifying presence against the explicit
-# set reports four packages missing from a machine that has them.
+# name. They are not interchangeable: a package installed as another's
+# dependency is present but not in `apt-mark showmanual`, so verifying presence
+# against the explicit set reports it missing from a machine that has it.
 HOSTS = {
-    "manjaro": {
-        "column": "pacman",
-        "present": ["pacman", "-Qq"],
-        "explicit": ["pacman", "-Qqe"],
-    },
     "wsl": {
         "column": "apt",
         "present": ["dpkg-query", "-W", "-f=${binary:Package} ${db:Status-Status}\n"],
@@ -61,8 +54,6 @@ def detect_host():
         if key != "ID":
             continue
         distro = value.strip().strip("\"'")
-        if distro in {"manjaro", "arch"}:
-            return "manjaro"
         # Deliberately has no HOSTS entry: this host declares its packages in
         # the NixOS system config, so there is no manifest column to resolve and
         # names_for() would demand one on every entry. sync-packages.sh exits
@@ -92,18 +83,10 @@ def names_for(host):
         else:
             names.append(value)
 
-    # A host-specific section carries one column, so its `name` is the package.
-    for entry in data.get(host) or []:
-        names.append(entry["name"])
-
     if missing:
         raise SystemExit("manifest incomplete for host '%s':\n  %s"
                          % (host, "\n  ".join(missing)))
     return names
-
-
-def aur_names():
-    return [e["name"] for e in manifest().get("manjaro-aur") or []]
 
 
 def _run(command):
@@ -131,13 +114,6 @@ def explicit(host):
     return {name.strip() for name in _run(HOSTS[host]["explicit"]).split() if name.strip()}
 
 
-def group_members(name):
-    """Members of a pacman group, or None if the name is not a group."""
-    proc = subprocess.run(["pacman", "-Sgq", name], capture_output=True, text=True)
-    members = {m.strip() for m in proc.stdout.split() if m.strip()}
-    return members or None
-
-
 def write_baseline(host):
     """Record this machine's untriaged explicit installs, once, for a new host.
 
@@ -148,7 +124,7 @@ def write_baseline(host):
     path = ROOT / f"packages/baseline-{host}.txt"
     if path.exists():
         raise SystemExit(f"{path.name} already exists — delete it deliberately to redo it")
-    declared = set(names_for(host)) | set(aur_names() if host == "manjaro" else [])
+    declared = set(names_for(host))
     untriaged = sorted(explicit(host) - declared)
     path.write_text(
         "# Explicitly-installed packages that predate packages/manifest.yaml on\n"
@@ -175,21 +151,13 @@ def baseline(host):
 
 def verify(host):
     problems = []
-    declared = set(names_for(host)) | set(aur_names() if host == "manjaro" else [])
+    declared = set(names_for(host))
     have = present(host)
 
     for name in sorted(declared):
         if name in have:
             continue
-        # A group is never installed under its own name. Asserting that some
-        # member is present would pass on one member out of twenty-odd, so the
-        # whole membership is compared.
-        members = group_members(name) if host == "manjaro" else None
-        if members is None:
-            problems.append(f"declared but not installed: {name}")
-        elif members - have:
-            problems.append("declared group %s incomplete — missing: %s"
-                            % (name, ", ".join(sorted(members - have))))
+        problems.append(f"declared but not installed: {name}")
 
     base = baseline(host)
     if base is None:
@@ -223,9 +191,6 @@ def main():
         return write_baseline(host)
     if "--verify" in argv:
         return verify(host)
-    if "--aur" in argv:
-        print(" ".join(aur_names() if host == "manjaro" else []))
-        return 0
     if "--native" in argv:
         print(" ".join(names_for(host)))
         return 0
