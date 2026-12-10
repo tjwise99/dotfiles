@@ -79,6 +79,11 @@ bindsym $mod+Tab exec --no-startup-id rofi -show window
 # keybinding cheatsheet, parsed from this file
 bindsym $mod+Shift+question exec --no-startup-id ~/.config/i3/shortcuts.sh
 
+# screenshots: Print drags a region, Shift+Print takes the whole screen. The
+# region one fires on release, so maim can grab the pointer i3 still holds.
+bindsym --release Print exec --no-startup-id ~/.config/i3/screenshot.sh region
+bindsym Shift+Print exec --no-startup-id ~/.config/i3/screenshot.sh full
+
 # change focus
 bindsym $mod+$left focus left
 bindsym $mod+$down focus down
