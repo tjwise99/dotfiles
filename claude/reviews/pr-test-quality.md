@@ -44,6 +44,11 @@ Check for:
 
 - **Tests assert behaviour, not execution.** A test that runs a code path but carries no assertion
   capable of failing on a wrong result is coverage padding, not verification — name it as such.
+- **A test cites the contract, never copies it.** A test or verification item that copies a figure,
+  rule or worked example its requirement or the code owns, rather than reading it from the source or
+  citing it, holds the fact twice: when the source moves, the test passes against the stale copy or
+  fails for a reason no requirement changed. Name each copied fact and its owner. A literal the test
+  declares on purpose, to catch the source drifting, is the exception, and says so.
 - **Coverage-padding patterns** — an assertion on a trivial invariant (a function returned *something*,
   a mock was called), a snapshot test with no reviewed expectation, or a test shaped to move a number
   rather than pin a fact.

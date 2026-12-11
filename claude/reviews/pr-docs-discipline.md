@@ -54,6 +54,11 @@ Check for:
 - **A citation cites rather than restates.** Strip the identifier from the sentence — if any assertion
   still stands without it, the comment restated the source rather than pointing at it, and the repo
   now holds the same fact twice.
+- **One home per fact, checked as a list, not a sense.** List each fact the diff states — a rule, a
+  figure, a worked example, a residual, a ruling — with every file that states it, in the diff and in
+  the existing tree; the list goes in your report. Every fact with more than one entry is a finding
+  unless all but one only cite it. Restatement between siblings inside the diff — two requirement
+  items, an item and a README, an item and its test — counts the same as restatement across docs.
 - **The documentation sweep landed** — every doc the change affects updated, each fact in the one home
   the repo's doc map assigns it, no restatement across docs. Operator-facing docs live outside `docs/`
   too: task-runner recipes, `--help` text, workflow step names.

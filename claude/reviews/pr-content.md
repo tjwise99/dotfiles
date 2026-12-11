@@ -85,6 +85,11 @@ for them:
   convention (a style guide, `CONTRIBUTING.md`, a linter config).
 - **Shared-contract consistency** — any value that must agree across a boundary is defined once or
   tested for agreement, never kept in sync by a comment.
+- **One home per fact.** List each fact the diff states — a rule, a figure, a worked example, a
+  residual — with every place it appears, in the diff and in the tree it lands in. A fact stated in
+  two places is a finding even when each copy cites the other: name the home the repo's doc map
+  assigns it, and what the other places cite instead. Two copies that agree today are the defect;
+  the drift comes later, and nothing fails when it does.
 - **Abstraction with no second consumer** — new extension points, registries, or indirection built for
   a case that does not exist yet.
 - **A new dependency does work the standard library cannot reasonably do.** Ask it once per added
