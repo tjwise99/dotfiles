@@ -36,6 +36,15 @@ them** — "tests cover X" in a self-report is a claim to check.
 are in the plan's review params; confirm each that falls in your lens, then do the whole walk below.
 
 Whether the diff's tests meaningfully verify behaviour rather than merely execute lines for coverage.
+**First, design the suite you would have written, and compare.** Before judging any single test, measure the suite: test lines against the lines of code they test, test functions, fixture size. Cluster the diff's tests by shape — the arrange they share, the stimulus, what they measure — and for each cluster sketch its condensed form: one table, one fixture method, one shared stage. Report each sketch with the size it would reach beside the size the diff has. Each of these is a finding:
+
+- two or more test functions that differ only in data;
+- an arrange block or request literal repeated in three or more tests that no fixture method carries;
+- a hand-written fixture larger than the cases that read it need, or an oracle that restates a fixture's contents;
+- a helper, stage or fixture with a sibling elsewhere in the tree.
+
+Tier placement and per-test meaning are not suite design: a suite of individually sound, correctly tiered tests can still fail this. The whole-suite verdict leads the report. It states the condensed shape, and it cannot read as well designed while any such cluster stands. The per-test walk then runs over the condensed design's clusters, a row per test. A suite faithful to the plan's test design is graded the same; a design that produced a worse suite is a finding against the plan.
+
 **Walk every test the diff adds or changes, and every changed behaviour that should have one — no
 sampling.** For each test, name the contract it proves and the wrong behaviour that would make it
 fail; a test for which you cannot name both is a finding.
@@ -127,6 +136,5 @@ Standalone, report only; the lead applies the findings.
 ## Reporting
 
 For each finding: file and line, what is wrong, and the concrete failure it causes. Label each
-**blocking**, **should fix**, or **preference**. The report holds the per-test walk (contract proved,
-behaviour that fails it), the findings, and the answer to any author suspicion list, last. A clean
+**blocking**, **should fix**, or **preference**. The report opens with the whole-suite verdict and the condensed design sketch, with its measured before-and-after size; then the findings; then the per-test walk (contract proved, behaviour that fails it); then the answer to any author suspicion list, last. A clean
 diff is clean: say so, and say what you walked.

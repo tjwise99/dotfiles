@@ -31,7 +31,9 @@ running when implementation finishes; `/pr-ready` reaches them for the review pa
 **Test-first pairing is the default for any work that changes behaviour, whether or not `/plan` ran**
 (§3 of `/plan`, TDD). Skipping `/plan` never skips the pairing, and one implementer told to "write the
 tests first" is not the pairing: the tests come from a separate context or they check the code's view of
-itself. Only the human waives it, per work-item, in their own words. Spawn the `test-first` teammate as
+itself. Only the human waives it, per work-item, in their own words. Where `/plan` did not run or
+supplied no test design, have the `testing-architect` produce one for the work-item (`/plan` §3) before
+the `test-first` teammate starts; it stands in for the plan's in §2. Spawn the `test-first` teammate as
 a named teammate too, and **spawn it first** — its failing tests are the target the implementer builds
 against, so they must exist before `code-monkey` starts. Its job **ends at the RED→GREEN handoff**; it
 does not persist into `/pr-ready`, whose review runs on code that now exists — that is squarely outside
@@ -52,8 +54,10 @@ So it need not re-derive context:
   comments minimal: a comment appears only where the code cannot be read on its own without it, where
   it states a mechanism, or where it is the language's or tool's own documentation standard (a
   docstring, godoc, JSDoc).
-- **For a TDD-paired item:** brief the `test-first` teammate with the item's contracts to encode and
-  the instruction to **halt on any assertion the plan does not determine rather than invent it**; brief
+- **For a TDD-paired item:** brief the `test-first` teammate with the item's contracts to encode, the
+  plan's **test design** it writes them to, and the instruction to **halt on any assertion the plan
+  does not determine, or any helper, fixture or structure the design does not name, rather than
+  invent it**; brief
   the `code-monkey` implementer that those failing tests are its acceptance criteria — make them green,
   **do not modify them**, **do not author its own tests for the item's specified behaviour** (that is
   `test-first`'s; if it believes a test is missing it messages `test-first` or escalates rather than

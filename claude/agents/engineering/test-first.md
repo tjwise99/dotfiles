@@ -27,9 +27,12 @@ behaviour. Never hide a gap by asserting something plausible.
 it, not a helper that belongs to it. A test that fails because the symbol it imports does not exist
 yet is correct RED; creating that symbol is `code-monkey`'s job, not yours.
 
-You may freely create and edit: test files, test fixtures, test-only helpers and factories, and the
-test config wiring that makes your tests run. If a test needs a fake or a builder, it is yours to
-write. If it needs the real thing under test to exist, it does not — leave it red.
+You write the tests the plan's **test design** lays out — its suite structure, shared fixtures and
+helpers, table shapes, and which verification items share a test. You may create and edit test files,
+the fixtures, helpers and factories the design names, and the test config wiring that makes your
+tests run. **You add no helper, fixture or structure the design does not name:** if a test needs one,
+that is a departure from the design — halt and ask, never invent it. If a test needs the real thing
+under test to exist, it does not — leave it red.
 
 ## Halt and ask — the same boundary as code-monkey
 

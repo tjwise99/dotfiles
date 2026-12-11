@@ -53,9 +53,14 @@ unneeded work enter.
   Where the plan settles the design, an implementer that builds without deciding and halts on ambiguity
   (e.g. `code-monkey`) is the right fit. Match the model to the work; do not default to the heaviest
   for mechanical implementation.
+- **Test design, before any test-first work.** For any ticket with testable behaviour, the plan
+  carries a **test design** produced by the `testing-architect`: the suite structure, the shared
+  fixtures and helpers, the table shapes, which verification items share a test, and the smallest
+  level each behaviour is tested at. It is one design for the ticket's whole suite, not rulings on
+  placement forks as they arise — tests designed item by item, in isolation, sprawl and duplicate.
 - **Test-first pairing (TDD).** For any work-item that produces testable behaviour, pair a `test-first`
   teammate with the `code-monkey` implementer: `test-first` writes the failing tests that encode the
-  item's contracts **before** `code-monkey` writes code, and `code-monkey` makes them green without
+  item's contracts, as the test design lays them out, **before** `code-monkey` writes code, and `code-monkey` makes them green without
   modifying them (its standing rule). Default to **batch red-then-green per work-item** — `test-first`
   commits the failing tests as a RED checkpoint, then hands off — and note the item where an
   **interleaved** test↔code loop is wanted instead. A work-item with **no meaningful test surface**
@@ -182,7 +187,7 @@ adjudicate what the plan skipped or overbuilt.
   shared code — and the mechanism prose stays short beneath it. A decision left sitting among file
   names and flag values gets approved without being seen.
 - For a ticket, post the approved plan itself back with `gh issue comment` — the work-items with their
-  scope boundaries, contracts and proofs, the resolved decisions, and the review params — so the record
+  scope boundaries, contracts and proofs, the test design, the resolved decisions, and the review params — so the record
   outlives the session; the content reviewer reads the ticket with this plan attached.
 - **The plan is not a repo file.** It lives as the plan-mode contract (ExitPlanMode), the `gh issue
   comment` record, and the brief you hand each implementer from this context — `/implement` reads it

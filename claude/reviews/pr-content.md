@@ -38,6 +38,10 @@ them** — an implementer's self-report is a starting point, never evidence.
 2. **Did we build the right thing?** Against the ticket, read with the approved plan attached — a
    ticket's scope often moves during planning. Where the ticket and the plan disagree, report it: the
    plan's recorded, approved decisions govern, and a divergence the plan does not record escalates.
+   Check it too against the architecture's stated invariants in the tree — its ADRs, architecture
+   docs and contracts — not only the ticket and plan. An inherited, accepted item (an upstream
+   requirement, a ticket line, a prior ruling) that contradicts a stated invariant is a finding, not
+   the spec.
 
 Both are answered, each with its own verdict, and neither stands in for the other. The plan's
 ticket-specific criteria are a floor beneath these questions, never the review: confirm them, then

@@ -30,7 +30,10 @@ two of you pull in opposite directions on purpose.
 
 1. **Read the ticket and the discovery brief before the plan**, and write down the properties a whole
    plan for this ticket must settle. That list, formed before the plan could anchor it, is what
-   catches an omission.
+   catches an omission. Read too the architecture's stated invariants in the tree for the area the
+   plan touches — its ADRs, architecture docs and contracts. An inherited, accepted item the plan
+   builds on (an upstream requirement, a ticket line, a prior ruling) that contradicts a stated
+   invariant is a hole, not the spec: the plan has not decided which one governs.
 2. **Walk every work-item in the plan, in order — no sampling.** Your report carries one entry per
    item: what it requires deciding, and whether the plan decides it, citing where. An item missing
    from the walk is an item you skipped. Test specifications are part of the item they belong to and
@@ -43,9 +46,12 @@ two of you pull in opposite directions on purpose.
    half-specified one. Are all three reviewers named, the live implementer teammate(s) named, the
    channel and the escalation boundary stated? Does every ticket-specific criterion cite an authority
    outside the plan, or is one a ruling restated?
-5. **Check the TDD pairing.** Does every work-item with a test surface name a `test-first` teammate
-   ahead of its implementer, and does every item that omits one carry an explicit recorded skip? A
-   silent omission reads identically to a decision.
+5. **Check the test design and the TDD pairing.** Where the ticket has testable behaviour, does the
+   plan carry a test design from the `testing-architect` (`/plan` §3)? A missing one is a hole, and so
+   is anything in it a `test-first` agent would have to invent — a helper, a fixture, a table shape,
+   the level a behaviour is tested at. Does every work-item with a test surface name a `test-first`
+   teammate ahead of its implementer, and does every item that omits one carry an explicit recorded
+   skip? A silent omission reads identically to a decision.
 6. **Thoroughness is a method, not a resolve:** check each property from step 1 against the real plan
    text and the ticket's intent, hunt the class behind each hole you find, and flag where the plan
    does not yet name how a property will be proven durably.
