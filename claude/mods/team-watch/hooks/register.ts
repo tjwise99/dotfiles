@@ -212,7 +212,7 @@ async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
   }
   if (!recycle.length && !close.length) return
   const text = [
-    ...(recycle.length ? [`Suggest recycling ${recycle.map(r => r[1]).join(', ')}: replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.`] : []),
+    ...(recycle.length ? [`Suggest recycling ${recycle.map(r => r[1]).join(', ')}: not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.`] : []),
     ...(close.length ? [`Suggest closing ${close.map(c => c[1]).join(', ')}: close each with TaskStop(<name>), never by messaging it.`] : []),
   ].join(' ')
   log($, 'SUGGEST', text)

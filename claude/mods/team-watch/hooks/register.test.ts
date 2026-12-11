@@ -198,7 +198,7 @@ test('a teammate whose context reaches 250k is suggested for recycling, once', a
   await $.turn.start({ text: 'go', turnId: 't', agentId: 'r1-impl' })
   await step($, 'r1-impl', 250_000)
   await clock.advance(10_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (context 250k, at or over 250k): not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
   await clock.advance(10_000)
   expect(suggestions().length).toBe(1)
 })
@@ -219,7 +219,7 @@ test('a teammate 120 min into its life is suggested for recycling; at 119 min it
   await clock.advance(119 * MIN)
   expect(suggestions()).toEqual([])
   await clock.advance(1 * MIN)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (120 min old, at or over 120 min): not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
 })
 
 test('a teammate idle 30 min is suggested for closing, once per idle spell', async ($, on) => {
@@ -283,9 +283,9 @@ test('an override lowers the recycle thresholds', async ($, on) => {
   await $.turn.start({ text: 'go', turnId: 't', agentId: 'o1-ctx' })
   await step($, 'o1-ctx', 100_000)
   await clock.advance(5_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 100k, at or over 100k): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 100k, at or over 100k): not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
   await clock.advance(85_000)
-  expect(suggestions().slice(1)).toEqual(['team-watch: Suggest recycling age (1 min old, at or over 1.5 min): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
+  expect(suggestions().slice(1)).toEqual(['team-watch: Suggest recycling age (1 min old, at or over 1.5 min): not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
 })
 
 test('an override lowers the close threshold', async ($, on) => {
@@ -309,10 +309,10 @@ test('an override cannot raise a threshold past its ceiling', async ($, on) => {
   await $.turn.start({ text: 'go', turnId: 't', agentId: 'o2-ctx' })
   await step($, 'o2-ctx', 250_000)
   await clock.advance(5_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 250k, at or over 250k): not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
   await clock.advance(30 * MIN - 5_000)
   expect(suggestions().slice(1)).toEqual([
-    'team-watch: Suggest recycling age (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it. Suggest closing idle (idle 30 min): close each with TaskStop(<name>), never by messaging it.',
+    'team-watch: Suggest recycling age (120 min old, at or over 120 min): not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it. Suggest closing idle (idle 30 min): close each with TaskStop(<name>), never by messaging it.',
   ])
 })
 
