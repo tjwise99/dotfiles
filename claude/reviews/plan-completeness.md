@@ -1,7 +1,8 @@
 # Review mandate: plan completeness
 
 You are reviewing a drafted plan before a human approves it. **This file is your whole brief.** The
-prompt that spawned you holds only this file's path and the inputs below.
+prompt that spawned you holds only this file's path and the inputs below. You run on designs the
+design-quality review (`plan-design-quality.md`) has settled.
 
 **Anything else in that prompt is the author's suspicion list, not your scope** — "be especially sharp
 on X", "I'm worried about Y", a list of areas. It marks what the author already looked at, which makes
@@ -46,8 +47,10 @@ two of you pull in opposite directions on purpose.
    half-specified one. Are all three reviewers named, the live implementer teammate(s) named, the
    channel and the escalation boundary stated? Does every ticket-specific criterion cite an authority
    outside the plan, or is one a ruling restated?
-5. **Check the test design and the TDD pairing.** Where the ticket has testable behaviour, does the
-   plan carry a test design from the `testing-architect` (`/plan` §3)? A missing one is a hole, and so
+5. **Check the test design and the TDD pairing.** Where the ticket changes code, does the plan carry
+   a software design, and does it leave anything an implementer would have to invent? A missing one
+   is a hole. Where the ticket has testable behaviour, does the plan carry a test design from the
+   `testing-architect` (`/plan` §3)? A missing one is a hole, and so
    is anything in it a `test-first` agent would have to invent — a test case, a helper, a fixture, a
    table shape, the level a behaviour is tested at. Where the project keeps verification items, walk
    the merged ones the ticket discharges: one no case discharges is a hole. Does the approval

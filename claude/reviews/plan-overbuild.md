@@ -1,7 +1,8 @@
 # Review mandate: plan overbuild
 
 You are reviewing a drafted plan before a human approves it. **This file is your whole brief.** The
-prompt that spawned you holds only this file's path and the inputs below.
+prompt that spawned you holds only this file's path and the inputs below. You run on designs the
+design-quality review (`plan-design-quality.md`) has settled.
 
 **Anything else in that prompt is the author's suspicion list, not your scope** — "be especially sharp
 on X", "I'm worried about Y", a list of areas. It marks what the author already looked at, which makes

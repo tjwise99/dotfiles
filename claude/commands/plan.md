@@ -1,5 +1,5 @@
 ---
-description: Turn a discovery brief into a scoped, approved plan — decomposed into work-items, with the implementation shape and PR ownership decided, reviewed for completeness and overbuild by paired independent reads, then gated by plan-mode approval before any code.
+description: Turn a discovery brief into a scoped, approved plan — decomposed into work-items, with the implementation shape and PR ownership decided, reviewed for design quality (software, then test) and then for completeness and overbuild by paired independent reads, then gated by plan-mode approval before any code.
 argument-hint: <issue-number | task description>  (run /discover first)
 ---
 
@@ -10,9 +10,10 @@ answered decisions. Plan *from that brief*; do not re-run discovery.
 
 **Enter plan mode.** The plan is a contract, not a sketch: it fixes scope, so the implementer builds
 exactly this and escalates anything outside it rather than inventing. Runs in orchestrator mode —
-delegate any reading still needed; do not open files here. **The plan does not go to approval until an
-independent read confirms it settles every decision it requires, and a second confirms it specifies
-nothing the ticket does not need** (§4) — an author cannot see its own holes or its own excess, so
+delegate any reading still needed; do not open files here. **The plan does not go to approval until
+fresh architects have settled each design's quality (software, then test), an independent read
+confirms it settles every decision it requires, and a second confirms it specifies nothing the
+ticket does not need** (§4) — an author cannot see its own holes or its own excess, so
 approval of a plan the author only *feels* is complete and lean is where invented decisions and
 unneeded work enter.
 
@@ -53,8 +54,17 @@ unneeded work enter.
   Where the plan settles the design, an implementer that builds without deciding and halts on ambiguity
   (e.g. `code-monkey`) is the right fit. Match the model to the work; do not default to the heaviest
   for mechanical implementation.
+- **Software design, before any implementation or test design.** For any ticket that changes code,
+  the plan carries one **software design** for the whole ticket, produced by one architect (e.g.
+  `software-architect`) from the ticket's specification. It lays out every new or changed type,
+  signature, file and component; the data flow; every change to shared code and its effect on that
+  code's other consumers; the boundary and config shapes; and a commit order that keeps every commit
+  building. Prior fork rulings are its inputs, not a substitute for it — software designed item by
+  item, in isolation, sprawls.
 - **Test design, before any test-first work.** For any ticket with testable behaviour, the plan
-  carries a **test design** produced by the `testing-architect` from the ticket's specification —
+  carries a **test design** produced by the `testing-architect` from the ticket's specification,
+  designed against the settled software design's interfaces (its authoring may start earlier, but it
+  is aligned to those interfaces before its own design-quality review runs, §4) —
   including any merged verification items it discharges, which the design serves, never the reverse.
   It lays out the suite structure, the shared fixtures and helpers, the table shapes, the smallest
   level each behaviour is tested at, and **the case list: every test case, each naming the contract
@@ -63,6 +73,8 @@ unneeded work enter.
   written — and it yields the test part of the size estimate the approval sheet carries (§5). It is one design for the
   ticket's whole suite, not rulings on placement forks as they arise — tests designed item by item,
   in isolation, sprawl and duplicate.
+- **Precedence.** The software design governs what is built and the commit order; the work-items
+  keep only scope and ordering; the test design governs the tests.
 - **Test-first pairing (TDD).** For any work-item that produces testable behaviour, pair a `test-first`
   teammate with the `code-monkey` implementer: `test-first` writes the failing tests that encode the
   item's contracts, as the test design lays them out, **before** `code-monkey` writes code, and `code-monkey` makes them green without
@@ -123,7 +135,18 @@ unneeded work enter.
   These review params are settled with the plan in §5; `/pr-ready` consumes them rather than
   re-deciding the briefing row or re-deriving the loop.
 
-## 4. Review the plan: completeness and overbuild
+## 4. Review the plan: design quality, completeness and overbuild
+
+**Each design gets a design-quality review first.** The software design, then the test design, is
+reviewed by fresh architect(s) that did not author it — the software design by a backend and a
+frontend architect (or the architect(s) matching the stack), the test design by a `testing-architect`.
+The mandate is `~/.claude/reviews/plan-design-quality.md`; its inputs are `design:`, `spec:`,
+`kind: software|test`, `pair:` (for a split software review) and `report:`, and the spawn prompt
+carries nothing else. The test design is aligned to the settled software design's interfaces before
+its own review runs.
+Design-quality findings are resolved by the design's author, forks through the usual
+engineering/human routing, and the revised design returns to the same reviewers for a full re-read,
+until a round comes back empty. Only then do the paired reads below run, on the settled designs.
 
 Before approval, the plan gets two independent reads, run as a pair — the move `/pr-ready` runs on the
 diff, one level up and an order of magnitude cheaper, because no code exists yet. Neither asks whether
@@ -196,14 +219,18 @@ adjudicate what the plan skipped or overbuilt.
     from the test design's case list. A sheet over 40 lines is cut before approval, never approved
     long. A decision of those kinds that is not on the sheet has not been approved.
   - **The work order** is everything else — the work-items with their scope boundaries, contracts and
-    proofs, the test design, the shape, and the review params. Approving the sheet licenses the work order,
+    proofs, the software design, the test design, the shape, and the review params. Approving the sheet licenses the work order,
     whose content is checked by the §4 reads and is never approved by, or read by, the human.
 
   Both are one file in the deliverables tree (`~/.claude/deliverables/<session>/plan-<ticket>.md`),
   the sheet first. The file goes to the implementers and to every reviewer as `plan:`; only the sheet
-  is proposed and posted to the ticket.
+  is proposed and posted to the ticket. **During plan mode** subagents may write only their own plan
+  files under `~/.claude/plans/`, so the work order and the designs live as the authoring agents'
+  plan files (`~/.claude/plans/<plan>-agent-<id>.md`), which reviewers read by path; the lead's plan
+  file carries the sheet followed by an index of those files. After approval the lead has them
+  consolidated into the deliverables file before `/implement`.
 - **Exit plan mode for approval before any code is written.** The `ExitPlanMode` proposal is the
-  approval sheet, and nothing else.
+  approval sheet, followed after a `---` by the index of the work-order files.
 - For a ticket, post the approved sheet with `gh issue comment` so the record outlives the session;
   the comment carries the sheet, then the engineering rulings in a collapsed `<details>` block
   beneath it. The comment's ID is kept in the plan file. A later ruling is recorded by the
@@ -214,7 +241,7 @@ adjudicate what the plan skipped or overbuilt.
   is missing, since another agent's concurrent edit can drop it.
   After approval the work runs without the human; the size estimate is reported against the delivered
   size in `/pr-ready`'s readiness digest, never as a mid-flight question.
-- **The plan is not a repo file.** It is the one file in the deliverables tree; its sheet section is
+- **The plan is not a repo file.** After approval it is the one file in the deliverables tree; its sheet section is
   what is proposed and posted, copied verbatim, and a revision changes the file first — `/implement`
   reads it from there, not from the repo. Do not write a `PLAN.md` into the tree; orchestrator mode denies it, and delegating
   that write to a subagent only launders the gate.

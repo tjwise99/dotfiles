@@ -42,7 +42,8 @@ teammate(s) that stay alive to receive their findings, the feedback channel betw
 row, and the ticket-specific criteria — so
 how an implementer gets its review feedback is decided here, not improvised at `/pr-ready`. It gates on
 plan-mode approval before any code. **The plan is not proposed for approval while any decision — from
-discovery, or a hole or cut from the plan's paired completeness and overbuild reads — is still
+discovery, or a finding from the plan's design-quality reviews (software, then test) or a hole or
+cut from its paired completeness and overbuild reads — is still
 open.** Do not plan inline; `/plan` owns it, carrying the base branch confirmed in step 1. `/plan`
 puts only its approval sheet to you — the decisions, the scope, and the size estimate, under the
 cap `/plan` §5 sets — and posts it to the ticket; the work order goes to the implementers and reviewers.

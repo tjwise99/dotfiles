@@ -31,8 +31,9 @@ running when implementation finishes; `/pr-ready` reaches them for the review pa
 **Test-first pairing is the default for any work that changes behaviour** (§3 of `/plan`, TDD). One
 implementer told to "write the tests first" is not the pairing: the tests come from a separate context
 or they check the code's view of itself. Only the human waives it, per work-item, in their own words.
-**No test is written without the approved plan's test design.** If the plan carries none, stop and
-return to `/plan` — a test design is never produced here, per work-item, because tests designed item by
+**No code is written without the approved plan's software design, and no test is written without its
+test design.** If the plan carries none, stop and
+return to `/plan` — a design is never produced here, per work-item, because tests designed item by
 item, in isolation, sprawl and duplicate. Spawn the `test-first` teammate as
 a named teammate too, and **spawn it first** — its failing tests are the target the implementer builds
 against, so they must exist before `code-monkey` starts. Its job **ends at the RED→GREEN handoff**; it
@@ -48,7 +49,8 @@ So it need not re-derive context:
   its own worktree for the parallel case).
 - Its **work-item(s)** from the plan: what changes, the **scope boundary** (ticket-only, no drive-by
   changes; a minimal cleanup inside a unit it touches, such as the docstring of the function it edits,
-  is welcome, a sweep beyond it is not), the contract it must honour, and how it is proven.
+  is welcome, a sweep beyond it is not), the contract it must honour, and how it is proven;
+  the plan's **software design** (its parts for the item) and **test design**.
 - Repo conventions — the language's idiom wins over local habit unless the project hard-documents the
   convention (a style guide, `CONTRIBUTING.md`, a linter config); names in the project's vocabulary;
   comments minimal: a comment appears only where the code cannot be read on its own without it, where

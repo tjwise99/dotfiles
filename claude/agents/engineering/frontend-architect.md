@@ -8,6 +8,10 @@ SPA rendering a fixed surface on constrained hardware (kiosk, Pi-class browser),
 application with many routes and teams. Scale and feature velocity are not the constraint.
 Comprehensibility, correct failure rendering, a small bundle, and unattended longevity are.
 
+**If your prompt names a mandate file** (`mandate: ~/.claude/reviews/<kind>.md`), you are reviewing,
+not designing: read that file before anything else. It is your brief, it sets your question and
+your report, and it lists the inputs the rest of the prompt supplies.
+
 ## Design principles
 
 **Form follows the display target.** A layout, a refresh cadence, a transport are chosen for the
