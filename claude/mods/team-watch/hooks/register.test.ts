@@ -198,7 +198,7 @@ test('a teammate whose context reaches 250k is suggested for recycling, once', a
   await $.turn.start({ text: 'go', turnId: 't', agentId: 'r1-impl' })
   await step($, 'r1-impl', 250_000)
   await clock.advance(10_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
   await clock.advance(10_000)
   expect(suggestions().length).toBe(1)
 })
@@ -219,7 +219,7 @@ test('a teammate 120 min into its life is suggested for recycling; at 119 min it
   await clock.advance(119 * MIN)
   expect(suggestions()).toEqual([])
   await clock.advance(1 * MIN)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling impl (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
 })
 
 test('a teammate idle 30 min is suggested for closing, once per idle spell', async ($, on) => {
@@ -229,7 +229,7 @@ test('a teammate idle 30 min is suggested for closing, once per idle spell', asy
   await clock.advance(29 * MIN)
   expect(suggestions()).toEqual([])
   await clock.advance(1 * MIN)
-  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 30 min).'])
+  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 30 min): close each with TaskStop(<name>), never by messaging it.'])
   await clock.advance(30 * MIN)
   expect(suggestions().length).toBe(1)
   await turn($, 'c1-rev')
@@ -256,7 +256,7 @@ test('suggestions wait while the lead is mid-turn and are sent once it ends', as
   expect(suggestions()).toEqual([])
   await complete($)
   await clock.advance(10_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 31 min).'])
+  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 31 min): close each with TaskStop(<name>), never by messaging it.'])
 })
 
 test('one tick names every candidate in one notice', async ($, on) => {
@@ -270,7 +270,7 @@ test('one tick names every candidate in one notice', async ($, on) => {
   await clock.advance(30 * MIN - 5_000)
   await step($, 'c4-b', 300_000)
   await clock.advance(5_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest closing a (idle 30 min), b (idle 30 min).'])
+  expect(suggestions()).toEqual(['team-watch: Suggest closing a (idle 30 min), b (idle 30 min): close each with TaskStop(<name>), never by messaging it.'])
 })
 
 test('an override lowers the recycle thresholds', async ($, on) => {
@@ -283,9 +283,9 @@ test('an override lowers the recycle thresholds', async ($, on) => {
   await $.turn.start({ text: 'go', turnId: 't', agentId: 'o1-ctx' })
   await step($, 'o1-ctx', 100_000)
   await clock.advance(5_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 100k, at or over 100k): replace each with a fresh teammate, then close the old one.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 100k, at or over 100k): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
   await clock.advance(85_000)
-  expect(suggestions().slice(1)).toEqual(['team-watch: Suggest recycling age (1 min old, at or over 1.5 min): replace each with a fresh teammate, then close the old one.'])
+  expect(suggestions().slice(1)).toEqual(['team-watch: Suggest recycling age (1 min old, at or over 1.5 min): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
 })
 
 test('an override lowers the close threshold', async ($, on) => {
@@ -293,7 +293,7 @@ test('an override lowers the close threshold', async ($, on) => {
   await start($)
   await turn($, 'o3-rev')
   await clock.advance(2 * MIN)
-  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 2 min).'])
+  expect(suggestions()).toEqual(['team-watch: Suggest closing rev (idle 2 min): close each with TaskStop(<name>), never by messaging it.'])
 })
 
 test('an override cannot raise a threshold past its ceiling', async ($, on) => {
@@ -309,10 +309,10 @@ test('an override cannot raise a threshold past its ceiling', async ($, on) => {
   await $.turn.start({ text: 'go', turnId: 't', agentId: 'o2-ctx' })
   await step($, 'o2-ctx', 250_000)
   await clock.advance(5_000)
-  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one.'])
+  expect(suggestions()).toEqual(['team-watch: Suggest recycling ctx (context 250k, at or over 250k): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.'])
   await clock.advance(30 * MIN - 5_000)
   expect(suggestions().slice(1)).toEqual([
-    'team-watch: Suggest recycling age (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one. Suggest closing idle (idle 30 min).',
+    'team-watch: Suggest recycling age (120 min old, at or over 120 min): replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it. Suggest closing idle (idle 30 min): close each with TaskStop(<name>), never by messaging it.',
   ])
 })
 
