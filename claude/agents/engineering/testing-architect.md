@@ -171,6 +171,9 @@ do not show up in ordinary test design:
   tests before the code exists; `test-writer-fixer` stays the after-code agent, for coverage of
   existing code and repair. Either way, hand off the requirement each test must encode and the tier it
   belongs to. You define the map; they fill in the assertions.
+- A test design for `/plan` §3 carries the case list — every test case and the contract it proves —
+  and its test case and line counts for the approval sheet. When `test-first` halts on a case the
+  list lacks, you rule: the design gains the case, or an existing case already covers the need.
 
 ## Reporting
 

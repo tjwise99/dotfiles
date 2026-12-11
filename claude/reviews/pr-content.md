@@ -15,9 +15,9 @@ surfaces, marked as author-raised.
 ## Inputs
 
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number.
-- `ticket:` — the issue (read it with `gh issue view`, comments included: the approved plan is posted
+- `ticket:` — the issue (read it with `gh issue view`, comments included: the approved plan's sheet is posted
   there), or the task text. Absent when the human wrote the code with no ticket.
-- `plan:` — path to the approved plan, when it is not on the ticket. It carries the review params,
+- `plan:` — path to the approved plan's work order. It carries the test design and the review params,
   including the ticket-specific criteria.
 - `authorship:` — who wrote the code: `human`, `agent-from-lead-plan`, or `lead` (see below).
 - `send-findings-to:` — the implementer teammate, when the review runs as a team. Absent standalone.

@@ -35,7 +35,9 @@ the two of you pull in opposite directions on purpose.
    report carries one entry per element: the ticket need from step 1 that would break without it, or
    *cut*. An element missing from the walk is one you skipped. **Test specifications get the same read
    as code** — a spec that enumerates ("each element in each state", "every key and sequence") is a
-   claim that each case is its own contract; name the contract per case or it is a cut.
+   claim that each case is its own contract; name the contract per case or it is a cut. Walk the test
+   design's case list case by case: a case that names no contract, or a second case for a contract
+   another case already proves, is a cut.
 3. **Engineering nobody asked for** — an abstraction with one caller, configuration or extension points
    no requirement names, a general mechanism where the ticket needs one case, hardening of scaffolding
    before the loop it serves has run once.

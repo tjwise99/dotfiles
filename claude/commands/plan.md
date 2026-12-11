@@ -26,8 +26,7 @@ unneeded work enter.
 - Build only on the surface map and the **answered** decisions. A decision still open is a blocker —
   surface it and stop; do not plan past it.
 - If planning reveals a fork discovery missed, treat it the same way, never pick: a minor fork goes to
-  the typed engineering agent for its topic, which rules it — the ruling reaches the ticket only inside
-  the posted plan, or on the PR, never as a separate comment while work is in progress; the rest, and
+  the typed engineering agent for its topic, which rules it — the ruling is recorded only in the plan's work order, or on the PR, never as a separate comment while work is in progress; the rest, and
   any fork the agent cannot settle from the tree, goes to the human.
 - Scale depth to the work — light for the trivial, thorough for the ambiguous — but never skip the
   pass. Where the ticket already locks the approach, this is fast: confirm the plan matches, note the
@@ -54,10 +53,15 @@ unneeded work enter.
   (e.g. `code-monkey`) is the right fit. Match the model to the work; do not default to the heaviest
   for mechanical implementation.
 - **Test design, before any test-first work.** For any ticket with testable behaviour, the plan
-  carries a **test design** produced by the `testing-architect`: the suite structure, the shared
-  fixtures and helpers, the table shapes, which verification items share a test, and the smallest
-  level each behaviour is tested at. It is one design for the ticket's whole suite, not rulings on
-  placement forks as they arise — tests designed item by item, in isolation, sprawl and duplicate.
+  carries a **test design** produced by the `testing-architect` from the ticket's specification —
+  including any merged verification items it discharges, which the design serves, never the reverse.
+  It lays out the suite structure, the shared fixtures and helpers, the table shapes, the smallest
+  level each behaviour is tested at, and **the case list: every test case, each naming the contract
+  it proves** — a verification item where the project keeps them and one applies; a test needs no
+  item to earn its place. The case list is the whole suite — a test not on it is not
+  written — and it yields the size estimate the approval sheet carries (§5). It is one design for the
+  ticket's whole suite, not rulings on placement forks as they arise — tests designed item by item,
+  in isolation, sprawl and duplicate.
 - **Test-first pairing (TDD).** For any work-item that produces testable behaviour, pair a `test-first`
   teammate with the `code-monkey` implementer: `test-first` writes the failing tests that encode the
   item's contracts, as the test design lays them out, **before** `code-monkey` writes code, and `code-monkey` makes them green without
@@ -91,8 +95,9 @@ unneeded work enter.
     no defined way to get its review feedback, which is the exact failure this step exists to prevent.
     **On a TDD-paired item, name where a test-quality finding on a `test-first`-authored test goes** —
     not to `code-monkey`, which cannot edit tests. If the finding says the test wrongly encodes or omits
-    a spec'd contract, it is a requirement question and escalates (a minor wording fork to
-    `systems-requirements-engineer`, a changed contract to the human); if it is mechanical
+    a spec'd contract, it is a fork ruled from the specification and the test is fixed to it — a merged
+    requirement or verification item is never rewritten to match a test, and a case for changing one
+    goes in the readiness digest (a changed contract to the human); if it is mechanical
     post-code test repair, it belongs to `test-writer-fixer` (the after-code test agent). `test-first`
     is gone by review time, so it is never the owner.
   - **The briefing row** — which row of `/pr-ready` §6's authorship table applies, recorded as its
@@ -158,7 +163,7 @@ directions, which is why they are separate reviewers and not one brief.
 **The reads are a cycle, not a gate.** Resolve each hole and cut with the human, in
 conversation, when it is scope, irreversible, moves a stated bound or is a fork the engineering agent
 cannot settle from the tree, and by the typed engineering agent when it is a minor fork — each ruling
-reaches the ticket only inside the posted plan, or on the PR, never as a separate comment while work
+is recorded only in the plan's work order, or on the PR, never as a separate comment while work
 is in progress — and fold the answers into the plan. Then the revised plan goes back to **both**
 reviewers — the same named
 teammates, so they hold their earlier findings — for a **full re-read of the whole revised plan**
@@ -180,20 +185,30 @@ adjudicate what the plan skipped or overbuilt.
   hook, so this cannot be gated mechanically; it holds as an instruction, and an unanswered decision
   blocks the proposal, no exceptions. Presenting a plan with an "open question" or "TBD" still in it is
   the failure this step exists to prevent.
-- **Exit plan mode for approval before any code is written.** Approval of the plan is not approval of
-  a decision buried inside it, so the approval message *leads* with a "Decisions you are approving"
-  list — one line each for anything that adds a document (an ADR especially), a dependency, a gate or
-  CI job, a requirement or tree change, a numeric threshold, a repo setting, or a scope extension into
-  shared code — and the mechanism prose stays short beneath it. A decision left sitting among file
-  names and flag values gets approved without being seen.
-- For a ticket, post the approved plan itself back with `gh issue comment` — the work-items with their
-  scope boundaries, contracts and proofs, the test design, the resolved decisions, and the review params — so the record
-  outlives the session; the content reviewer reads the ticket with this plan attached.
-- **The plan is not a repo file.** It lives as the plan-mode contract (ExitPlanMode), the `gh issue
-  comment` record, and the brief you hand each implementer from this context — `/implement` reads it
-  from that brief, not from disk. Do not write a `PLAN.md` into the tree; orchestrator mode denies it,
-  and delegating that write to a subagent only launders the gate. If you need a scratchpad, the scratch
-  tree (`/tmp/claude-1000/…`) is writable inline.
+- **The plan is two documents for two readers.** A plan the human cannot read in one sitting gets
+  approved unread, and every decision inside it with it.
+  - **The approval sheet** is the only part put to the human, and it is **at most 40 lines**. It
+    holds: the decisions being approved, one line each with its lean — anything that adds a document
+    (an ADR especially), a dependency, a gate or CI job, a requirement or tree change, a numeric
+    threshold, a repo setting, or a scope extension into shared code; the scope, in and out; and the
+    **size estimate** — hand-written code lines from the work-items, and test cases and test lines
+    from the test design's case list. A sheet over 40 lines is cut before approval, never approved
+    long. A decision of those kinds that is not on the sheet has not been approved.
+  - **The work order** is everything else — the work-items with their scope boundaries, contracts and
+    proofs, the test design, the shape, and the review params. The human approves it through the sheet
+    that summarises it and never reads it.
+  Both are one file in the deliverables tree (`~/.claude/deliverables/<session>/plan-<ticket>.md`),
+  the sheet first. The file goes to the implementers and to every reviewer as `plan:`; only the sheet
+  is proposed and posted to the ticket.
+- **Exit plan mode for approval before any code is written.** The `ExitPlanMode` proposal is the
+  approval sheet, and nothing else.
+- For a ticket, post the approved sheet with `gh issue comment` so the record outlives the session.
+  After approval the work runs without the human; the size estimate is reported against the delivered
+  size in `/pr-ready`'s readiness digest, never as a mid-flight question.
+- **The plan is not a repo file.** It lives as the approval sheet (the plan-mode contract and the
+  ticket comment) and the work order in the deliverables tree — `/implement` reads it from there, not
+  from the repo. Do not write a `PLAN.md` into the tree; orchestrator mode denies it, and delegating
+  that write to a subagent only launders the gate.
 
-The deliverable is an approved, decomposed plan — with its review params settled (§3) — the brief the
-implementation and review steps both consume.
+The deliverable is an approved sheet and its work order — with the review params settled (§3) — the
+brief the implementation and review steps both consume.

@@ -218,7 +218,7 @@
     "soft_deny": [
       "$defaults",
       "Bash(gh pr merge:*) in tjwise99/WiseKiosk — protected/ruleset-guarded `main`, keep as a soft block requiring explicit per-PR confirmation",
-      "Bash(doorstop:*) bare invocation in tjwise99/WiseKiosk — running bare `doorstop` stamps unreviewed items per this repo's own tree-pass skill docs, so treat as a soft block distinct from `just check-reqs`"
+      "Bare `doorstop` with no subcommand in WisewareOrg/WiseKiosk — its validation pass stamps unreviewed items nobody read, so treat as a soft block distinct from `just check-reqs`. `doorstop review <UID>` and `doorstop clear <UID>` are the deliberate restamp, done by the agent after reading the item against its parent, and are NOT blocked"
     ],
     "environment": [
       "### Org-wide",

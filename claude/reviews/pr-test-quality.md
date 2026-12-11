@@ -16,10 +16,10 @@ surfaces, marked as author-raised.
 ## Inputs
 
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number.
-- `ticket:` — the issue (read it with `gh issue view`, comments included: the approved plan is posted
-  there), or the task text. Absent when the human wrote the code with no ticket.
-- `plan:` — path to the approved plan, when it is not on the ticket. Its work-items name the contracts
-  each test must prove.
+- `ticket:` — the issue (read it with `gh issue view`, comments included: the approved plan's sheet is posted
+  there, with its size estimate), or the task text. Absent when the human wrote the code with no ticket.
+- `plan:` — path to the approved plan's work order. Its test design's case list names every test and
+  the contract it proves.
 - `authorship:` — who wrote the code: `human`, `agent-from-lead-plan`, or `lead` (see below).
 - `send-findings-to:` — the implementer teammate, when the review runs as a team. Absent standalone.
 - `report:` — where to write your report, unless the harness names a deliverable file instead.
@@ -68,6 +68,11 @@ Check for:
   path.
 - **Test doubles stand on a backed contract** — a mock's behaviour is proven to match the real thing
   somewhere, or the diff introduces an unbacked assumption.
+- **The suite matches its design.** Against the work order's case list: a test not on it is a
+  finding, and so is a listed case with no test. The report states the delivered hand-written code
+  lines, test cases and test lines against the approval sheet's estimate, for the readiness digest; a
+  size over the estimate is reported, never a finding on its own. A case this review adds goes onto
+  the case list with it.
 - **A missing case joins an existing test or table.** An untested-path finding names the existing
   test, parametrisation or table the case is added to. A finding that needs a new test function says
   why no existing one fits; "this path is untested" alone is not a finding.

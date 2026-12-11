@@ -28,12 +28,12 @@ member that can `SendMessage` — the channel §3's escalation and the `/pr-read
 keeps it alive to answer a reviewer directly instead of routing findings back through you. Leave them
 running when implementation finishes; `/pr-ready` reaches them for the review pass.
 
-**Test-first pairing is the default for any work that changes behaviour, whether or not `/plan` ran**
-(§3 of `/plan`, TDD). Skipping `/plan` never skips the pairing, and one implementer told to "write the
-tests first" is not the pairing: the tests come from a separate context or they check the code's view of
-itself. Only the human waives it, per work-item, in their own words. Where `/plan` did not run or
-supplied no test design, have the `testing-architect` produce one for the work-item (`/plan` §3) before
-the `test-first` teammate starts; it stands in for the plan's in §2. Spawn the `test-first` teammate as
+**Test-first pairing is the default for any work that changes behaviour** (§3 of `/plan`, TDD). One
+implementer told to "write the tests first" is not the pairing: the tests come from a separate context
+or they check the code's view of itself. Only the human waives it, per work-item, in their own words.
+**No test is written without the approved plan's test design.** If the plan carries none, stop and
+return to `/plan` — a test design is never produced here, per work-item, because tests designed item by
+item, in isolation, sprawl and duplicate. Spawn the `test-first` teammate as
 a named teammate too, and **spawn it first** — its failing tests are the target the implementer builds
 against, so they must exist before `code-monkey` starts. Its job **ends at the RED→GREEN handoff**; it
 does not persist into `/pr-ready`, whose review runs on code that now exists — that is squarely outside
@@ -56,7 +56,7 @@ So it need not re-derive context:
   docstring, godoc, JSDoc).
 - **For a TDD-paired item:** brief the `test-first` teammate with the item's contracts to encode, the
   plan's **test design** it writes them to, and the instruction to **halt on any assertion the plan
-  does not determine, or any helper, fixture or structure the design does not name, rather than
+  does not determine, or any test case, helper, fixture or structure the design does not name, rather than
   invent it**; brief
   the `code-monkey` implementer that those failing tests are its acceptance criteria — make them green,
   **do not modify them**, **do not author its own tests for the item's specified behaviour** (that is
@@ -81,7 +81,7 @@ The rule every implementer carries, and the reason this flow exists:
 needed outside your item's scope — STOP and `SendMessage` the orchestrator. Do not resolve it
 yourself; do not invent an answer or scope.** A choice made because *the code already does it* or *I
 would build it this way* is exactly the invented decision this flow exists to prevent. The orchestrator
-has a minor fork ruled by the typed engineering agent for its topic (the ruling reaches the ticket only inside the posted plan,
+has a minor fork ruled by the typed engineering agent for its topic (the ruling is recorded only in the plan's work order,
 or on the PR, never as a separate comment while work is in progress), surfaces the rest, and any fork
 the agent cannot settle from the tree, to the human, and relays the answer back. Unblocked items keep moving meanwhile.
 
@@ -96,15 +96,20 @@ the agent cannot settle from the tree, to the human, and relays the answer back.
   (all of the item's tests, then the code); switch to an interleaved test↔code loop only where the plan
   marked that item for it. A test↔code disagreement is escalated per §3, **never** resolved by
   weakening a test.
+- **The case list bounds the suite; the size estimate does not gate it.** A test the design does not
+  list is not written: `test-first` halts on it, and the `testing-architect` rules whether the design
+  gains the case or the need is met by one it already has. Size against the approval sheet's estimate
+  is reported in `/pr-ready`'s readiness digest and never stops the work.
 - **Commit per work-item** — a granular commit as each plan item finishes, with a clear message.
   Checkpoints survive a dead session and give a clean per-item history; squash-merge collapses them
   anyway, so there is no cost to committing often.
 - **Verify checks CI-faithfully.** Where a repo documents a local check that diverges from CI —
   typically a package CI installs in isolation but which resolves from a parent directory locally — use
   the repo's CI-faithful recipe or read the CI job. Never sign off on the known-divergent local command.
-- **Thoroughness is a method, not a resolve:** enumerate the properties the item must hold, check each
-  against the real artifact with real data (not a fixture), hunt the class behind the instance, and
-  leave each as a check that fails on regression.
+- **Thoroughness is a method, not a resolve:** enumerate the properties the item must hold and check
+  each against the real artifact with real data (not a fixture), hunting the class behind the instance.
+  The permanent checks are the test design's; a property with no case in it goes to the `testing-architect` as a case the
+  design missed, never added as a test directly.
 - **The implementer does not run `/pr-ready` and does not merge.** It reports what changed and the PR
   URL, and stops.
 

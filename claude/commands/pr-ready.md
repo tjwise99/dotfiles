@@ -139,7 +139,9 @@ same restriction the `independent-reviewer` teammates carry by design. Each revi
 findings **straight to the implementer** by `SendMessage`; they settle loop findings (below) between
 themselves and you neither sit in that loop nor re-dispatch fixes. What reaches **you** is only what is
 the human's (below) or a short readiness digest carrying the content
-reviewer's final two verdicts word for word, noting any *send back* that was reworked.
+reviewer's final two verdicts word for word, noting any *send back* that was reworked, the delivered
+code and test size against the approval sheet's estimate, and any case for changing a merged
+requirement or verification item.
 
 **During review you are silent and ask for nothing.** `/implement`'s report-to-lead contract ends when
 this command starts: a live implementer reports a fix to the reviewer that raised it, never to you. You
@@ -168,11 +170,12 @@ ambiguity, any design decision, any finding that questions a contract, a shared 
 or the plan itself.** Neither teammate resolves such a finding between
 themselves and neither invents an answer — that is the exact defect the review exists to catch.
 **A fork** is a finding where the specification is silent and no bound the tree states moves; a finding
-that questions a contract, wording or mapping the tree can settle counts as one. **Whoever hits
+that questions a contract, wording or mapping the tree can settle counts as one — except the text of a
+merged requirement or verification item, which the loop never changes: a test that disagrees with one
+is fixed to it, and a case for changing the item goes in the readiness digest. **Whoever hits
 a fork spawns the engineer:** the reviewer or the implementer spawns a fresh engineering agent itself,
 typed for the fork's topic and one that raised no finding, handing it the fork as stated, the ticket
-and the diff. The agent rules from the tree and tells the implementer and the raising reviewer directly. The ruling reaches the ticket only inside
-the posted plan, or on the PR, never as a separate comment while work is in progress. **What reaches you
+and the diff. The agent rules from the tree and tells the implementer and the raising reviewer directly. The ruling is recorded only in the plan's work order, or on the PR, never as a separate comment while work is in progress. **What reaches you
 is only the human's:** scope or anything irreversible; a moved figure, bound or owner ruling; a fork the
 engineering agent cannot settle from the tree; and the final readiness digest. Those go to the human,
 one question at a time with a lean. **You spawn nothing and relay nothing during the loop.** Keep a running digest, read from
@@ -187,7 +190,7 @@ line, and nothing else:
 mandate: /home/<you>/.claude/reviews/pr-content.md
 diff: origin/<base>...HEAD   (in <repo path>)
 ticket: <issue number or task text, or omit>
-plan: <path, when the approved plan is not on the ticket>
+plan: <path to the plan's work order, when the plan has one>
 authorship: human | agent-from-lead-plan | lead
 send-findings-to: <implementer teammate name, when the review runs as a team>
 report: <path, unless the harness assigns a deliverable>

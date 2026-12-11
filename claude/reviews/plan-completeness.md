@@ -48,8 +48,11 @@ two of you pull in opposite directions on purpose.
    outside the plan, or is one a ruling restated?
 5. **Check the test design and the TDD pairing.** Where the ticket has testable behaviour, does the
    plan carry a test design from the `testing-architect` (`/plan` §3)? A missing one is a hole, and so
-   is anything in it a `test-first` agent would have to invent — a helper, a fixture, a table shape,
-   the level a behaviour is tested at. Does every work-item with a test surface name a `test-first`
+   is anything in it a `test-first` agent would have to invent — a test case, a helper, a fixture, a
+   table shape, the level a behaviour is tested at. Where the project keeps verification items, walk
+   the merged ones the ticket discharges: one no case discharges is a hole. Does the approval
+   sheet carry every decision of the kinds `/plan` §5 lists, and the size estimate, within its cap?
+   One of those that only the work order states has not been put to the human, and is a hole. Does every work-item with a test surface name a `test-first`
    teammate ahead of its implementer, and does every item that omits one carry an explicit recorded
    skip? A silent omission reads identically to a decision.
 6. **Thoroughness is a method, not a resolve:** check each property from step 1 against the real plan

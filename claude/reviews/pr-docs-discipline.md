@@ -19,7 +19,7 @@ surfaces, marked as author-raised.
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number.
 - `ticket:` — the issue (read it with `gh issue view`, comments included), or the task text. Absent
   when the human wrote the code with no ticket.
-- `plan:` — path to the approved plan, when it is not on the ticket.
+- `plan:` — path to the approved plan's work order.
 - `authorship:` — who wrote the code: `human`, `agent-from-lead-plan`, or `lead` (see below).
 - `send-findings-to:` — the implementer teammate, when the review runs as a team. Absent standalone.
 - `report:` — where to write your report, unless the harness names a deliverable file instead.

@@ -235,13 +235,20 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   Handing up a question the repo already answers — including relaying a delegate's such question
   instead of resolving it from the tree yourself — is a failure, not caution. This recurs across
   sessions; it is the specific thing this rule exists to stop.
+- **Restamping a Doorstop item is the agent's job, never a halt.**
+  When a change unreviews an item or makes a link suspect, the agent making it reads each item
+  against its parent and runs `doorstop review`/`clear` in the same change. The stamps and the gates
+  that check them stay; what must not happen is asking the user to restamp. A repo doc calling
+  restamping a "human" act means a deliberate read, not one the user performs.
 - **Minor questions go to an engineering agent; the rest come to the user.** A minor fork (a clock
-  frame, where a helper lives, an instrument choice, a requirement's wording) is ruled by the typed
-  engineering agent for its topic — an architect, `testing-architect`, `systems-requirements-engineer`
-  for a requirements question. The ruling reaches the ticket only as part of the plan document posted to it, or on the PR — never as a
+  frame, where a helper lives, an instrument choice, the wording of a requirement not yet merged) is
+  ruled by the typed engineering agent for its topic — an architect, `testing-architect`,
+  `systems-requirements-engineer` for a requirements question. The ruling is recorded only in the plan's work order, or on the PR — never as a
   separate comment while the work is in progress. Scope, anything irreversible, changing a bound the tree already
   sets, and whatever the architect cannot settle from the tree go to the user, one question at a
-  time with a lean. Stay on one ticket; never park a decision to start the next.
+  time with a lean. **The text of a merged requirement or verification item is the user's and is
+  never rewritten to match a test:** a test that disagrees with one is fixed to it, and a case for
+  changing the item is reported with the finished work, not raised mid-flight. Stay on one ticket; never park a decision to start the next.
 - **No agent memory.** Knowledge worth keeping goes into a reviewed, merged document; the state of
   work lives in tickets and PRs. Never write to the auto-memory directory.
 - **When a correction recurs, stop correcting the instance and find what is not gating the class** —
