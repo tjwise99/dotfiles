@@ -15,9 +15,9 @@ surfaces, marked as author-raised.
 ## Inputs
 
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number.
-- `ticket:` — the issue (read it with `gh issue view`, comments included: the approved plan's sheet is posted
-  there), or the task text. Absent when the human wrote the code with no ticket.
-- `plan:` — path to the approved plan's work order. It carries the test design and the review params,
+- `ticket:` — the issue (read it with `gh issue view`, comments included: the approval sheet is
+  posted there), or the task text. Absent when the human wrote the code with no ticket.
+- `plan:` — path to the plan's work order. It carries the test design and the review params,
   including the ticket-specific criteria.
 - `authorship:` — who wrote the code: `human`, `agent-from-lead-plan`, or `lead` (see below).
 - `send-findings-to:` — the implementer teammate, when the review runs as a team. Absent standalone.
@@ -35,9 +35,10 @@ them** — an implementer's self-report is a starting point, never evidence.
    project accept this change as it stands, with an explicit focus on human readability?* Answer it
    as if no plan existed. A plan can license what gets built, never how readable it is: a structure
    the plan specified is graded like any other, and "the plan said to" is no defence here.
-2. **Did we build the right thing?** Against the ticket, read with the approved plan attached — a
+2. **Did we build the right thing?** Against the ticket, read with the plan attached — a
    ticket's scope often moves during planning. Where the ticket and the plan disagree, report it: the
-   plan's recorded, approved decisions govern, and a divergence the plan does not record escalates.
+   approval sheet's decisions govern, and a divergence from the ticket that the sheet does not
+   record escalates.
    Check it too against the architecture's stated invariants in the tree — its ADRs, architecture
    docs and contracts — not only the ticket and plan. An inherited, accepted item (an upstream
    requirement, a ticket line, a prior ruling) that contradicts a stated invariant is a finding, not

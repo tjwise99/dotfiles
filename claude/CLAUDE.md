@@ -243,8 +243,8 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
 - **Minor questions go to an engineering agent; the rest come to the user.** A minor fork (a clock
   frame, where a helper lives, an instrument choice, the wording of a requirement not yet merged) is
   ruled by the typed engineering agent for its topic — an architect, `testing-architect`,
-  `systems-requirements-engineer` for a requirements question. The ruling is recorded only in the plan's work order, or on the PR — never as a
-  separate comment while the work is in progress. Scope, anything irreversible, changing a bound the tree already
+  `systems-requirements-engineer` for a requirements question. The ruling is recorded in the ticket's rulings block per
+  `/plan` §5 — never as a separate comment while the work is in progress. Scope, anything irreversible, changing a bound the tree already
   sets, and whatever the architect cannot settle from the tree go to the user, one question at a
   time with a lean. **The text of a merged requirement or verification item is the user's and is
   never rewritten to match a test:** a test that disagrees with one is fixed to it, and a case for

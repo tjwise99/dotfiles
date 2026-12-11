@@ -39,9 +39,9 @@ A code review answers two questions, separately, each with its own verdict:
 1. **Is the code good?** *Would a senior engineer intimately familiar with this language and this
    project accept this change as it stands, with an explicit focus on human readability?*
 2. **Did we build the right thing?** Against the specification — for a ticket, the ticket read with
-   its approved plan attached, since a ticket's scope often moves during planning. Where the ticket
-   and the plan disagree, report it: the plan's recorded, approved decisions govern, and a divergence
-   the plan does not record escalates.
+   its plan attached, since a ticket's scope often moves during planning. Where the ticket
+   and the plan disagree, report it: the approval sheet's decisions govern, and a divergence
+   from the ticket that the sheet does not record escalates.
 
 **A checklist handed to you is a floor, not the review.** Briefs often carry criteria, or the plan's
 rulings, to confirm. Confirm them, then answer the first question — no list answers it for you, and a
@@ -61,7 +61,7 @@ your findings already cover it.
 
 ## Method
 
-1. **Read the specification first**, before the diff — for a ticket, with its approved plan attached.
+1. **Read the specification first**, before the diff — for a ticket, with its plan attached.
    Form your own expectation of what the change should contain. This is what makes you a reviewer rather
    than a proofreader.
 2. **Get the material under review.** Usually a diff: `git diff <base>...HEAD`, `git diff --stat` for

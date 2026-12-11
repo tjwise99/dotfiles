@@ -26,8 +26,9 @@ unneeded work enter.
 - Build only on the surface map and the **answered** decisions. A decision still open is a blocker —
   surface it and stop; do not plan past it.
 - If planning reveals a fork discovery missed, treat it the same way, never pick: a minor fork goes to
-  the typed engineering agent for its topic, which rules it — the ruling is recorded only in the plan's work order, or on the PR, never as a separate comment while work is in progress; the rest, and
-  any fork the agent cannot settle from the tree, goes to the human.
+  the typed engineering agent for its topic, which rules it — the ruling is recorded in the
+  ticket's rulings block per §5, never as a separate comment while work is in progress; the rest,
+  and any fork the agent cannot settle from the tree, goes to the human.
 - Scale depth to the work — light for the trivial, thorough for the ambiguous — but never skip the
   pass. Where the ticket already locks the approach, this is fast: confirm the plan matches, note the
   scope boundaries, done.
@@ -59,7 +60,7 @@ unneeded work enter.
   level each behaviour is tested at, and **the case list: every test case, each naming the contract
   it proves** — a verification item where the project keeps them and one applies; a test needs no
   item to earn its place. The case list is the whole suite — a test not on it is not
-  written — and it yields the size estimate the approval sheet carries (§5). It is one design for the
+  written — and it yields the test part of the size estimate the approval sheet carries (§5). It is one design for the
   ticket's whole suite, not rulings on placement forks as they arise — tests designed item by item,
   in isolation, sprawl and duplicate.
 - **Test-first pairing (TDD).** For any work-item that produces testable behaviour, pair a `test-first`
@@ -75,7 +76,7 @@ unneeded work enter.
   cannot settle from the tree, to the human.
 - **Who opens the PR.** Decide explicitly — `/pr-ready` needs one to exist. Either the implementer
   opens it (brief it to) or this thread does after implementation.
-- **How review will run — settle it now, as an approved part of the plan.** The plan must scope far
+- **How review will run — settle it now, as part of the plan.** The plan must scope far
   enough into `/pr-ready` to state three things, so the review loop is decided here and not improvised
   when the diff lands:
   - **The feedback path — who reviews, and how findings reach the implementer.** This is the one that
@@ -119,7 +120,7 @@ unneeded work enter.
     already checks rulings against the plan itself, and §2's contracts restated here turn the content
     review into a compliance audit.
 
-  These review params are approved with the plan in §5; `/pr-ready` consumes them rather than
+  These review params are settled with the plan in §5; `/pr-ready` consumes them rather than
   re-deciding the briefing row or re-deriving the loop.
 
 ## 4. Review the plan: completeness and overbuild
@@ -163,8 +164,8 @@ directions, which is why they are separate reviewers and not one brief.
 **The reads are a cycle, not a gate.** Resolve each hole and cut with the human, in
 conversation, when it is scope, irreversible, moves a stated bound or is a fork the engineering agent
 cannot settle from the tree, and by the typed engineering agent when it is a minor fork — each ruling
-is recorded only in the plan's work order, or on the PR, never as a separate comment while work
-is in progress — and fold the answers into the plan. Then the revised plan goes back to **both**
+is recorded in the ticket's rulings block per §5, never as a separate comment while work is in
+progress — and fold the answers into the plan. Then the revised plan goes back to **both**
 reviewers — the same named
 teammates, so they hold their earlier findings — for a **full re-read of the whole revised plan**
 against the ticket, not a check of the parts you point them at. Where `/pr-ready` sends a fix back for
@@ -181,7 +182,7 @@ adjudicate what the plan skipped or overbuilt.
 
 - **Do not propose the plan while any question is open.** The `ExitPlanMode` call *is* the proposal —
   it must not fire until every open decision from discovery (§1) and every hole or cut the §4 reads
-  turned up has been answered by the human, review params (§3) included. Plan-mode entry fires no
+  turned up has been answered. Plan-mode entry fires no
   hook, so this cannot be gated mechanically; it holds as an instruction, and an unanswered decision
   blocks the proposal, no exceptions. Presenting a plan with an "open question" or "TBD" still in it is
   the failure this step exists to prevent.
@@ -191,23 +192,31 @@ adjudicate what the plan skipped or overbuilt.
     holds: the decisions being approved, one line each with its lean — anything that adds a document
     (an ADR especially), a dependency, a gate or CI job, a requirement or tree change, a numeric
     threshold, a repo setting, or a scope extension into shared code; the scope, in and out; and the
-    **size estimate** — hand-written code lines from the work-items, and test cases and test lines
+    **size estimate** — hand-written code lines from the work-items, and test cases (per verification item, where the project keeps them) and test lines
     from the test design's case list. A sheet over 40 lines is cut before approval, never approved
     long. A decision of those kinds that is not on the sheet has not been approved.
   - **The work order** is everything else — the work-items with their scope boundaries, contracts and
-    proofs, the test design, the shape, and the review params. The human approves it through the sheet
-    that summarises it and never reads it.
+    proofs, the test design, the shape, and the review params. Approving the sheet licenses the work order,
+    whose content is checked by the §4 reads and is never approved by, or read by, the human.
+
   Both are one file in the deliverables tree (`~/.claude/deliverables/<session>/plan-<ticket>.md`),
   the sheet first. The file goes to the implementers and to every reviewer as `plan:`; only the sheet
   is proposed and posted to the ticket.
 - **Exit plan mode for approval before any code is written.** The `ExitPlanMode` proposal is the
   approval sheet, and nothing else.
-- For a ticket, post the approved sheet with `gh issue comment` so the record outlives the session.
+- For a ticket, post the approved sheet with `gh issue comment` so the record outlives the session;
+  the comment carries the sheet, then the engineering rulings in a collapsed `<details>` block
+  beneath it. The comment's ID is kept in the plan file. A later ruling is recorded by the
+  engineering agent that made it: it re-reads that comment and updates it by ID
+  (`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id> -F body=@<file>`), adding the ruling to
+  the collapsed rulings block — never `--edit-last`, which edits the account's last comment and can
+  overwrite the user's own. After the PATCH it re-reads the comment and re-applies its ruling if it
+  is missing, since another agent's concurrent edit can drop it.
   After approval the work runs without the human; the size estimate is reported against the delivered
   size in `/pr-ready`'s readiness digest, never as a mid-flight question.
-- **The plan is not a repo file.** It lives as the approval sheet (the plan-mode contract and the
-  ticket comment) and the work order in the deliverables tree — `/implement` reads it from there, not
-  from the repo. Do not write a `PLAN.md` into the tree; orchestrator mode denies it, and delegating
+- **The plan is not a repo file.** It is the one file in the deliverables tree; its sheet section is
+  what is proposed and posted, copied verbatim, and a revision changes the file first — `/implement`
+  reads it from there, not from the repo. Do not write a `PLAN.md` into the tree; orchestrator mode denies it, and delegating
   that write to a subagent only launders the gate.
 
 The deliverable is an approved sheet and its work order — with the review params settled (§3) — the
