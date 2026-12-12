@@ -62,6 +62,13 @@ Check for:
 - **The documentation sweep landed** — every doc the change affects updated, each fact in the one home
   the repo's doc map assigns it, no restatement across docs. Operator-facing docs live outside `docs/`
   too: task-runner recipes, `--help` text, workflow step names.
+- **The documents the change relies on are still true with it in.** The sweep checks the documents
+  the diff edits. The larger risk is a document the diff never opens: a shared contract, ADR, testing
+  guide or config comment whose claims the change makes false. Example: a contract saying "neither
+  value is derived" when the change derives one. List every governing document the change relies on
+  or cites — contracts, ADRs, the testing and CI guides, the comments on config it changes. Read each
+  claim that covers what the change touches, and check it still holds. A claim the change makes false
+  is a finding, even though the file is not in the diff.
 - **No point-in-time numbers** — coverage percentages, test counts, file counts; document the
   mechanism a reader re-derives the current number from, not a figure that rots.
 - **No temporal phrasing** — "now", "currently", "no longer", "previously", "recently"; state the

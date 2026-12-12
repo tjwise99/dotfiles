@@ -54,6 +54,15 @@ Check for:
 
 - **Tests assert behaviour, not execution.** A test that runs a code path but carries no assertion
   capable of failing on a wrong result is coverage padding, not verification — name it as such.
+- **A test that cites a verification item fails when that item is violated.** Tracing is not
+  verification: a correctly cited test can still prove nothing. For each citing test, state the
+  violation of the item's text that would turn it red, and check that it would. Two shapes recur: an
+  assertion that reduces to a tautology (`a + c ≤ b + c` where only `a ≤ b` was meant), and a fixture
+  where every case shares one value, so the test cannot tell the cases apart. A figure the test
+  copies instead of reading is the next bullet's.
+- **The item says what its test asserts.** An item whose text claims more than its test asserts is a
+  finding against the item, reported for the readiness digest; the item text is never changed to
+  match the test.
 - **A test cites the contract, never copies it.** A test or verification item that copies a figure,
   rule or worked example its requirement or the code owns, rather than reading it from the source or
   citing it, holds the fact twice: when the source moves, the test passes against the stale copy or

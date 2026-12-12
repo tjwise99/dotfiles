@@ -263,6 +263,11 @@ passing review is not authorization to merge** (step 7).
   or review fixes added any).
 - **PR description matches the final state**, not an earlier draft, and the **base branch is
   correct**.
+- **No open item is left in prose.** Every follow-up, limitation, deferral or open-for-the-owner item
+  is fixed in this PR, filed as a ticket cited by number and name, or deferred by the human by name —
+  that deferral recorded as theirs in the PR body. Do not write such a list as an outcome, and do not
+  report merge-ready while one remains undisposed. Into an integration branch this matters most,
+  because the branch's landing PR inherits every item its sub-PRs left behind.
 - **CI all-green on the final commit** via `gh pr checks <n>`, including any expected bot comments
   (coverage reports and similar).
 - Only then is it merge-ready. **Do not merge unless explicitly asked** — the merge is the

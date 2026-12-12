@@ -42,6 +42,11 @@ two of you pull in opposite directions on purpose.
 3. **Default to unsettled when unsure.** Every observable the plan does not pin to an authority,
    every choice handed to implementer discretion, anything settled only by *the code already does it*
    or *I would build it this way* — those are open decisions, not made ones.
+   **A plan instruction that contradicts a governing document is a hole, not a decision.** Governing
+   documents are the repo's contracts, ADRs, testing and CI guides. Example: a plan that says "put the
+   record in the code comment" when the contract says a comment is never the record. The plan either amends
+   that document as its own work-item, or it has not decided. Read each instruction against the
+   documents that govern its area. Do not read it against the ticket alone.
 4. **Check the review params (`/plan` §3), not only implementer-facing holes.** The feedback path is
    an orchestration decision the implementer does not build, so the question above walks past a
    half-specified one. Are all three reviewers named, the live implementer teammate(s) named, the
