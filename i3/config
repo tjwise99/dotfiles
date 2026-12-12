@@ -37,8 +37,8 @@ bindsym $mod+Shift+x exec --no-startup-id loginctl lock-session
 exec --no-startup-id xrdb -merge ~/.Xresources
 
 # Wallpaper, palette, and every themed config — see theme/session.sh for why the
-# two steps are one script. It also starts polybar and dunst, which is why
-# neither has an exec of its own below.
+# two steps are one script. It also starts polybar, which is why the bar has
+# no exec of its own below. dunst is started by D-Bus on the first notification.
 exec_always --no-startup-id ~/.config/theme/session.sh
 
 

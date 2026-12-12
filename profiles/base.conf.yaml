@@ -26,6 +26,10 @@
 
     # Git. git reads the ignore file from this path on its own — gitconfig sets
     # no core.excludesFile, so moving it would need a setting to follow.
+    # Clipboard for the shell, nvim and ranger on every host: wl-copy, xclip
+    # or clip.exe, whichever the session has.
+    ~/.local/bin/clip: bin/clip
+
     ~/.gitconfig: git/gitconfig
     ~/.config/git/ignore: git/ignore
     ~/.config/git/hooks/pre-commit: git/hooks/pre-commit
