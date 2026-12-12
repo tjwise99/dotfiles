@@ -93,7 +93,9 @@
         "<span color=\"@glyph@\" size=\"12pt\"></span>"
       ]
     },
-    "on-click-right": "pavucontrol"
+    "on-click": "pactl set-sink-mute \"$(pactl get-default-sink)\" toggle",
+    "on-click-right": "pavucontrol",
+    "scroll-step": 5
   },
   "battery": {
     "bat": "BAT0",
