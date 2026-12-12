@@ -44,8 +44,9 @@ on the settled design.
    rest to `pair`.
 
 **Later rounds.** After the author revises the design, it comes back to you. Re-read the whole
-design, not only what changed, and report only what has not already been answered. An empty round is
-the result that ends the cycle.
+design, not only what changed, and report only what has not already been answered. There is at most one
+later round (`/plan` §4); report bookkeeping — stale references, numbers, counts — as one line, not
+as findings.
 
 ## Cross-examination
 

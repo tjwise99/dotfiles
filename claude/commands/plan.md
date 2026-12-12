@@ -26,6 +26,11 @@ unneeded work enter.
   reports the premise *failed*, do not re-verify or plan: that is a close-or-rescope call for the human.
 - Build only on the surface map and the **answered** decisions. A decision still open is a blocker —
   surface it and stop; do not plan past it.
+- **Settle every ruling before any design is written.** Owner decisions, the minor forks discovery
+  listed, and the forks the engineering agents' own answers raise are all closed first; the software
+  and test designs are then authored once, against a closed ruling set. A ruling that lands after a
+  design exists makes that design stale, and every stale line is a finding the §4 reads spend a round
+  on — so a fork that still surfaces late is ruled, and each affected design is revised once for it.
 - If planning reveals a fork discovery missed, treat it the same way, never pick: a minor fork goes to
   the typed engineering agent for its topic, which rules it — the ruling is recorded in the
   ticket's rulings block per §5, never as a separate comment while work is in progress; the rest,
@@ -145,8 +150,10 @@ The mandate is `~/.claude/reviews/plan-design-quality.md`; its inputs are `desig
 carries nothing else. The test design is aligned to the settled software design's interfaces before
 its own review runs.
 Design-quality findings are resolved by the design's author, forks through the usual
-engineering/human routing, and the revised design returns to the same reviewers for a full re-read,
-until a round comes back empty. Only then do the paired reads below run, on the settled designs.
+engineering/human routing. The revised design returns to the same reviewers for one full re-read only
+when a finding changed its structure (a type, signature, file, component, or a test's shape);
+bookkeeping fixes need none. There is no third round. Only then do the paired reads below run, on
+the settled designs.
 
 Before approval, the plan gets two independent reads, run as a pair — the move `/pr-ready` runs on the
 diff, one level up and an order of magnitude cheaper, because no code exists yet. Neither asks whether
@@ -184,22 +191,24 @@ directions, which is why they are separate reviewers and not one brief.
   already covers it. A suspicion the blind pass missed is a finding about the review as well as the
   plan; say so to the human.
 
-**The reads are a cycle, not a gate.** Resolve each hole and cut with the human, in
+**One round by default; a second only for substance.** Resolve each hole and cut with the human, in
 conversation, when it is scope, irreversible, moves a stated bound or is a fork the engineering agent
 cannot settle from the tree, and by the typed engineering agent when it is a minor fork — each ruling
 is recorded in the ticket's rulings block per §5, never as a separate comment while work is in
-progress — and fold the answers into the plan. Then the revised plan goes back to **both**
-reviewers — the same named
-teammates, so they hold their earlier findings — for a **full re-read of the whole revised plan**
-against the ticket, not a check of the parts you point them at. Where `/pr-ready` sends a fix back for
-a pass scoped to that fix, a plan gets the whole re-read: it is small, and every settlement is new plan
-text that can move the other axis — a hole settled by adding behaviour is where overbuild enters, and a
-cut can open a hole. Repeat until a round comes back empty: no hole or cut that the human or a recorded
-engineering ruling has not already answered. The one earlier stop: a round whose findings all come
-from the previous round's settlements, once the human has answered them and calls it. A settlement one reviewer keeps reopening is a
-disagreement — both positions go to the human. Anything still open is escalated, never invented. Only
-then does the plan go to approval — a clean yes on a complete, lean plan rather than a prompt to
-adjudicate what the plan skipped or overbuilt.
+progress — and fold the answers into the plan. Sort round one's findings into two kinds:
+
+- **Substantive** — a decision the plan leaves open, a contract or document the plan would leave
+  false, behaviour added or cut, scope moved. If round one found any, the revised plan goes back to
+  **both** reviewers — the same named teammates — for **one** full re-read, because every such
+  settlement is new plan text: a hole settled by adding behaviour is where overbuild enters, and a cut
+  can open a hole.
+- **Bookkeeping** — stale references, line or row numbers, counts, an owner not named, two plan
+  files disagreeing. The lead fixes these without a re-read: an implementer halts on any
+  inconsistency it meets rather than choosing, and `/pr-ready` reads the real diff.
+
+There is no third round. What round two still finds is settled with the human in conversation, not
+by another read. A settlement one reviewer keeps reopening is a disagreement — both positions go to
+the human. Anything still open is escalated, never invented. Only then does the plan go to approval.
 
 ## 5. Approve, then record
 
@@ -226,7 +235,10 @@ adjudicate what the plan skipped or overbuilt.
   the sheet first. The file goes to the implementers and to every reviewer as `plan:`; only the sheet
   is proposed and posted to the ticket. **During plan mode** subagents may write only their own plan
   files under `~/.claude/plans/`, so the work order and the designs live as the authoring agents'
-  plan files (`~/.claude/plans/<plan>-agent-<id>.md`), which reviewers read by path; the lead's plan
+  plan files (`~/.claude/plans/<plan>-agent-<id>.md`), which reviewers read by path. **Keep that
+  set small and single-sourced:** one software design and one test design, each folding in the
+  rulings its topic needed, rather than a file per ruling agent. Every extra file is one more place a
+  later ruling must be copied, and the copies drift. The lead's plan
   file carries the sheet followed by an index of those files. After approval the lead has them
   consolidated into the deliverables file before `/implement`.
 - **Exit plan mode for approval before any code is written.** The `ExitPlanMode` proposal is the

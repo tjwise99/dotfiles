@@ -64,7 +64,9 @@ two of you pull in opposite directions on purpose.
 
 **Later rounds.** After the human answers your findings, the revised plan comes back to you. Re-walk
 the whole revised plan, not only what changed — every settlement is new plan text — and report only
-what the human has not already answered. An empty round is the result that ends the cycle.
+what the human has not already answered. There is at most one
+later round (`/plan` §4); report bookkeeping — stale references, numbers, counts — as one line, not
+as findings.
 
 ## Cross-examination
 
