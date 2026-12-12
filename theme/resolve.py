@@ -113,7 +113,7 @@ def from_gtk():
 
 
 def charge_stop():
-    """The firmware's charge stop, which waybar shows as a full battery.
+    """The firmware's charge stop, which waybar's full-at treats as 100%.
 
     Read at render time like the colours. 100 where the firmware has none.
     """

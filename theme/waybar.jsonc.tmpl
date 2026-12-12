@@ -33,32 +33,32 @@
   "disk#root": {
     "path": "/",
     "interval": 60,
-    "format": "<span color='@glyph@' size='12pt'></span> {free}"
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {free}"
   },
   "disk#home": {
     "path": "/home",
     "interval": 60,
-    "format": "<span color='@glyph@' size='12pt'></span> {free}"
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {free}"
   },
   "custom/power-profile": {
-    "exec": "~/.config/polybar/power-profile.sh show '<span color='@glyph@' size='12pt'>󰾆 </span>' '<span color='@glyph@' size='12pt'>󰾅 </span>' '<span color='@glyph@' size='12pt'>󰓅 </span>'",
+    "exec": "~/.config/polybar/power-profile.sh show '<span color=\"@glyph@\" size=\"12pt\">󰾆 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰾅 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰓅 </span>'",
     "interval": 2,
     "on-click": "~/.config/polybar/power-profile.sh menu"
   },
   "custom/load": {
     "exec": "awk '{print $1}' /proc/loadavg",
     "interval": 5,
-    "format": "<span color='@glyph@' size='12pt'></span> {}"
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {}"
   },
   "memory": {
     "interval": 5,
-    "format": "<span color='@glyph@' size='12pt'></span> {avail:0.2f} GB"
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {avail:0.2f} GB"
   },
   "network#eth": {
     "interface": "en*",
     "interval": 5,
     "tooltip": false,
-    "format-ethernet": "<span color='@glyph@' size='12pt'>󰈀</span>",
+    "format-ethernet": "<span color=\"@glyph@\" size=\"12pt\">󰈀</span>",
     "format-linked": "",
     "format-disconnected": "",
     "format-disabled": ""
@@ -68,16 +68,16 @@
     "interval": 5,
     "format-wifi": "{icon} {signalStrength}%",
     "format-icons": [
-      "<span color='@glyph@' size='12pt'>󰤟</span>",
-      "<span color='@glyph@' size='12pt'>󰤢</span>",
-      "<span color='@glyph@' size='12pt'>󰤥</span>",
-      "<span color='@glyph@' size='12pt'>󰤨</span>"
+      "<span color=\"@glyph@\" size=\"12pt\">󰤟</span>",
+      "<span color=\"@glyph@\" size=\"12pt\">󰤢</span>",
+      "<span color=\"@glyph@\" size=\"12pt\">󰤥</span>",
+      "<span color=\"@glyph@\" size=\"12pt\">󰤨</span>"
     ],
-    "format-disconnected": "<span color='@glyph@' size='12pt'>󰤭</span>",
+    "format-disconnected": "<span color=\"@glyph@\" size=\"12pt\">󰤭</span>",
     "on-click": "alacritty -e impala"
   },
   "custom/bluetooth": {
-    "exec": "~/.config/polybar/bluetooth.sh '<span color='@glyph@' size='12pt'>󰂲</span>' '<span color='@glyph@' size='12pt'>󰂯</span>' '<span color='@glyph@' size='12pt'>󰂱</span>'",
+    "exec": "~/.config/polybar/bluetooth.sh '<span color=\"@glyph@\" size=\"12pt\">󰂲</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂯</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂱</span>'",
     "interval": 5,
     "on-click": "alacritty -e bluetui"
   },
@@ -86,9 +86,9 @@
     "format-muted": " {volume}%",
     "format-icons": {
       "default": [
-        "<span color='@glyph@' size='12pt'></span>",
-        "<span color='@glyph@' size='12pt'></span>",
-        "<span color='@glyph@' size='12pt'></span>"
+        "<span color=\"@glyph@\" size=\"12pt\"></span>",
+        "<span color=\"@glyph@\" size=\"12pt\"></span>",
+        "<span color=\"@glyph@\" size=\"12pt\"></span>"
       ]
     },
     "on-click-right": "pavucontrol"
@@ -99,22 +99,22 @@
     "interval": 5,
     "full-at": @battery_full_at@,
     "format": "{icon} {capacity}%",
-    "format-charging": "<span color='@glyph@' size='12pt'></span> {capacity}%",
-    "format-plugged": "<span color='@glyph@' size='12pt'></span> {capacity}%",
-    "format-full": "<span color='@glyph@' size='12pt'></span> {capacity}%",
+    "format-charging": "<span color=\"@glyph@\" size=\"12pt\"></span> {capacity}%",
+    "format-plugged": "<span color=\"@glyph@\" size=\"12pt\"></span> {capacity}%",
+    "format-full": "<span color=\"@glyph@\" size=\"12pt\"></span> {capacity}%",
     "format-icons": [
-      "<span color='@glyph@' size='12pt'></span>",
-      "<span color='@glyph@' size='12pt'></span>",
-      "<span color='@glyph@' size='12pt'></span>",
-      "<span color='@glyph@' size='12pt'></span>",
-      "<span color='@glyph@' size='12pt'></span>"
+      "<span color=\"@glyph@\" size=\"12pt\"></span>",
+      "<span color=\"@glyph@\" size=\"12pt\"></span>",
+      "<span color=\"@glyph@\" size=\"12pt\"></span>",
+      "<span color=\"@glyph@\" size=\"12pt\"></span>",
+      "<span color=\"@glyph@\" size=\"12pt\"></span>"
     ]
   },
   "clock": {
     "interval": 30,
     "tooltip": false,
-    "format": "<span color='@glyph@' size='12pt'></span> {:%H:%M}",
-    "format-alt": "<span color='@glyph@' size='12pt'></span> {:%a %Y-%m-%d %H:%M}",
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%H:%M}",
+    "format-alt": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%a %Y-%m-%d %H:%M}",
     "on-click-right": "gsimplecal"
   }
 }

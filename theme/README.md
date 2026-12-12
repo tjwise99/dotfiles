@@ -1,16 +1,16 @@
 # Desktop theming
 
-One source of truth for colours across polybar, dunst, rofi and i3 window
-borders. `theme.sh <source>` resolves values from a live source, renders every
+One source of truth for colours across the bar (polybar under i3, waybar under
+Sway), dunst, rofi, alacritty and window borders. `theme.sh <source>` resolves values from a live source, renders every
 consumer from a template, and reloads them.
 
 ```
 theme.sh gtk      # colours read from the active GTK theme
-theme.sh pywal    # colours read from the X resource database
+theme.sh pywal    # colours read from pywal's palette, ~/.cache/wal/colors.json
 ```
 
 The choice is recorded in `${XDG_STATE_HOME:-~/.local/state}/theme/source`, and
-`session.sh` re-applies it at every i3 start, defaulting to pywal. So a fresh
+`session.sh` re-applies it at every session start (i3 or Sway), defaulting to pywal. So a fresh
 machine comes up themed without anyone running this by hand, and a `theme.sh
 gtk` survives a logout rather than being reset to the default.
 
@@ -23,13 +23,16 @@ is a wrapper carrying the introspection typelibs, declared in WiseOS.
 
 | Source — edit these | |
 |---|---|
-| `wallpaper.jpg` | what `i3/config` hands `wal -i`; the pywal palette derives from it |
+| `wallpaper.jpg` | what `session.sh` hands `wal -i`; the pywal palette derives from it |
 | `resolve.py` | derives semantic values from a source |
 | `render.py` | substitutes `@key@` placeholders, verifies output |
 | `theme.sh` | resolve → render → reload |
 | `polybar.ini.tmpl` | bar config; **holds the icon glyphs** |
 | `dunstrc.tmpl` | notification styling |
-| `xresources.tmpl` | `i3wm.*` resources for window borders |
+| `xresources.tmpl` | `i3wm.*` resources for i3's window borders |
+| `sway-colors.tmpl` | Sway's window borders, included by `sway/config` |
+| `waybar.jsonc.tmpl` | Sway's bar config; **holds the icon glyphs** |
+| `waybar.css.tmpl` | Sway's bar styling |
 | `rofi.rasi.tmpl` | launcher config **and** theme, one file |
 | `alacritty.toml.tmpl` | terminal; **holds the fixed ANSI 16** |
 
@@ -38,6 +41,9 @@ is a wrapper carrying the introspection typelibs, declared in WiseOS.
 | `~/.config/polybar/config.ini` | `polybar.ini.tmpl` |
 | `~/.config/dunst/dunstrc` | `dunstrc.tmpl` |
 | `~/.config/theme/xresources` | `xresources.tmpl` |
+| `~/.config/theme/sway-colors` | `sway-colors.tmpl` |
+| `~/.config/waybar/config.jsonc` | `waybar.jsonc.tmpl` |
+| `~/.config/waybar/style.css` | `waybar.css.tmpl` |
 | `~/.config/rofi/config.rasi` | `rofi.rasi.tmpl` |
 | `~/.config/alacritty/alacritty.toml` | `alacritty.toml.tmpl` |
 
@@ -102,9 +108,9 @@ it directly.
 ## The terminal
 
 The ANSI 16 come from the source, like every other colour: `pywal` reads
-`color0`–`color15` straight out of `xrdb`. A GTK theme exposes no ANSI ramp, so
+`color0`–`color15` straight out of `colors.json`. A GTK theme exposes no ANSI ramp, so
 `from_gtk()` returns `ADWAITA_ANSI` — GNOME's terminal palette — and `from_pywal()`
-uses the same list per-index for any entry `xrdb` is missing.
+uses the same list per-index for any entry the palette is missing.
 
 **Know the trade.** A pywal palette is image-derived and often near-monochrome:
 on the current wallpaper `color1`–`color6` are all golds, so red, green and blue
@@ -134,20 +140,23 @@ silently regress on the next reboot.
 ## Adding a source
 
 Write a `from_x()` returning the same keys and register it in `SOURCES`.
-Neither existing source stores hex: `pywal` queries `xrdb`, `gtk` queries the
-live GTK theme through `gi`. A source that snapshots colours will silently go
+Neither existing source stores hex: `pywal` reads the palette `wal` last
+wrote, `gtk` queries the live GTK theme through `gi`. `pywal` reads the file
+rather than `xrdb` because the X resource database exists only under X.
+A source that snapshots colours will silently go
 stale.
 
 ## The glyph hazard
 
-`polybar.ini.tmpl` contains private-use-area characters — the Nerd Font
-icons. They live in two ranges: `U+E000`–`U+F8FF` and `U+F0000`+ (Material
+`polybar.ini.tmpl` and `waybar.jsonc.tmpl` contain private-use-area
+characters — the Nerd Font icons. waybar's were copied from polybar's by
+script, not by hand. They live in two ranges: `U+E000`–`U+F8FF` and `U+F0000`+ (Material
 Design). **Some editors and tooling strip them silently.** A stripped glyph
 renders as nothing, produces no error in any log, and looks identical to a
 working bar minus one icon.
 
-`render.py` refuses to write `config.ini` unless the rendered output contains
-exactly `EXPECTED_GLYPHS`. If you intentionally add or remove an icon,
+`render.py` refuses to write either bar's config unless the rendered output
+contains exactly its count in `EXPECTED_GLYPHS`. If you intentionally add or remove an icon,
 update that constant. To check a file by hand:
 
 ```sh
@@ -167,9 +176,14 @@ block interleaves `_alert` and `_lock` variants, so consecutive codepoints are
   the literal text into the bar. This is why colours are substituted at render
   time instead of referenced from an included file.
 - i3 runs `exec_always` on **restart only**, not on `reload`. `theme.sh` reloads
-  i3 (for `set_from_resource`) and restarts polybar and dunst itself.
-- Window border colours come from `set_from_resource` in `~/.config/i3/config`
+  i3 (for `set_from_resource`) and restarts polybar itself.
+- **Sway runs `exec_always` on `reload` too.** `theme.sh` reloads Sway (for
+  `sway-colors`), so Sway starts `session.sh` with `exec`; with `exec_always`
+  the two would call each other forever. waybar re-reads its files on SIGUSR2.
+- dunst re-reads its config through `dunstctl reload`, in either session.
+- i3's border colours come from `set_from_resource` in `~/.config/i3/config`
   reading the generated `xresources`, which `theme.sh` merges with `xrdb`.
+  Sway has no `set_from_resource`; it includes `sway-colors` instead.
 - Rofi reads its config at launch, so `theme.sh` does not reload it. There is no
   rofi daemon to restart.
 - **Rofi merges the generated theme over its own built-in default.** An element
@@ -181,12 +195,13 @@ block interleaves `_alert` and `_lock` variants, so consecutive codepoints are
   screenshot leaves the rest to surface later, on a row you happened not to have.
 - Rofi draws its own rounded corners but needs a compositor for the area outside
   them; with none running those corners render black. `picom` is started from
-  `~/.config/i3/config` for this.
+  `~/.config/i3/config` for this. Sway composites itself.
 
 ## Session daemons
 
 Launched from `~/.config/i3/config` via `exec_always`, each with its own
-`pkill` guard so a restart replaces rather than stacks:
+`pkill` guard so a restart replaces rather than stacks. `~/.config/sway/config`
+launches the two notifiers the same way, and waybar with `exec`:
 
 | | |
 |---|---|
