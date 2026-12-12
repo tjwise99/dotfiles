@@ -12,7 +12,17 @@
 # live X session, which a User= oneshot at boot does not have.
 set -u
 
-wal -i "$HOME/.config/theme/wallpaper.jpg" || echo "theme: wal failed" >&2
+wallpaper="$HOME/.config/theme/wallpaper.jpg"
+wal -i "${wallpaper}" || echo "theme: wal failed" >&2
+
+# xss-lock locks with `betterlockscreen --lock blur`, which shows a blank screen
+# until `-u` has pre-rendered the wallpaper into its cache. Rendering takes
+# seconds and this runs on every i3 reload, so it re-renders in the background
+# only when the wallpaper is newer than the cached lock image.
+lock_image="${XDG_CACHE_HOME:-$HOME/.cache}/betterlockscreen/current/lock_blur.png"
+if [ ! -e "${lock_image}" ] || [ "${wallpaper}" -nt "${lock_image}" ]; then
+    betterlockscreen -u "${wallpaper}" >/dev/null &
+fi
 
 # Whichever source was last applied, so a `theme.sh gtk` survives a logout
 # rather than being reset here. Validated rather than passed through: an
