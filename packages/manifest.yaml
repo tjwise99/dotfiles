@@ -53,16 +53,6 @@ shared:
     apt: nix-setup-systemd
     why: multi-user mode
 
-  # NixOS has both from security.polkit; the agent itself is polkit-gnome, from
-  # tier 0.
-  - name: polkit daemon
-    apt: polkitd
-    why: pkexec authorizes root through it, with the polkit-gnome dialog
-
-  - name: pkexec
-    apt: pkexec
-    why: the one way to get root, on every host
-
 # Packages installed before this manifest existed are recorded per host, in
 # packages/baseline-wsl.txt, untriaged. The name is written out because
 # resolve.py builds the path from the host, so the literal string appears
