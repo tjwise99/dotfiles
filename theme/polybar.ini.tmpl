@@ -88,14 +88,17 @@ label = %{A3:gsimplecal:}%{F@glyph@}%{T2}%{T-}%{F-} %date%%{A}
 type = internal/battery
 battery = BAT0
 adapter = AC
-full-at = 99
+; Full is the firmware's charge stop where one is set, so the icon spans the
+; range the battery is allowed to use. label-full shows the true percentage,
+; since polybar would otherwise print 100 at the stop.
+full-at = ${file:/sys/class/power_supply/BAT0/charge_control_end_threshold:99}
 poll-interval = 5
 format-charging = %{F@glyph@}%{T2}%{T-}%{F-} <label-charging>
 format-discharging = <ramp-capacity> <label-discharging>
 format-full = %{F@glyph@}%{T2}%{T-}%{F-} <label-full>
 label-charging = %percentage%%
 label-discharging = %percentage%%
-label-full = %percentage%%
+label-full = %percentage_raw%%
 ramp-capacity-0 = %{F@glyph@}%{T2}%{T-}%{F-}
 ramp-capacity-1 = %{F@glyph@}%{T2}%{T-}%{F-}
 ramp-capacity-2 = %{F@glyph@}%{T2}%{T-}%{F-}
