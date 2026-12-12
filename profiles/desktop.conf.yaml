@@ -42,3 +42,7 @@
     # The X-dependent part of the shell. zsh/zshrc sources this if the file is
     # there, so the WSL box gets the same zshrc and simply never finds it.
     ~/.config/zsh/x.zsh: zsh/zshrc.x
+
+    # Clipboard for the shell, nvim and ranger, picking wl-copy or xclip by
+    # session. Desktop-only: WSL has clip.exe.
+    ~/.local/bin/clip: bin/clip

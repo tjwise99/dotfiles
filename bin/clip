@@ -1,0 +1,15 @@
+#!/bin/sh
+# Copies stdin to the clipboard and the primary selection, under Sway or X.
+# The two keep separate clipboards, and Sway's bridge between them follows
+# window focus, so a terminal cannot count on it: the session picks the tool.
+# On WSL the equivalent is clip.exe; this is linked only on desktop hosts.
+data=$(cat; printf x)
+data=${data%x}
+
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    printf %s "$data" | wl-copy --primary
+    printf %s "$data" | wl-copy
+else
+    printf %s "$data" | xclip -selection primary
+    printf %s "$data" | xclip -selection clipboard
+fi

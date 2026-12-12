@@ -2,7 +2,7 @@
 """Render theme templates for a given source.
 
 Substitution is a plain @key@ replacement, so glyph characters in the
-templates are copied byte-for-byte. The polybar output is verified to
+templates are copied byte-for-byte. Each bar's output is verified to
 carry the expected glyph count and the render aborts if it does not --
 a lost glyph renders as nothing and produces no error anywhere else.
 """
@@ -12,7 +12,9 @@ import subprocess
 import sys
 
 THEME = pathlib.Path.home() / ".config/theme"
-EXPECTED_GLYPHS = 28
+# Per rendered file that carries icons. waybar's has polybar's 28 plus a
+# plugged-in battery state and the clock's alternate format.
+EXPECTED_GLYPHS = {"config.ini": 28, "config.jsonc": 30}
 
 TARGETS = [
     ("polybar.ini.tmpl", pathlib.Path.home() / ".config/polybar/config.ini"),
@@ -21,6 +23,9 @@ TARGETS = [
     ("rofi.rasi.tmpl", pathlib.Path.home() / ".config/rofi/config.rasi"),
     ("alacritty.toml.tmpl",
      pathlib.Path.home() / ".config/alacritty/alacritty.toml"),
+    ("sway-colors.tmpl", THEME / "sway-colors"),
+    ("waybar.jsonc.tmpl", pathlib.Path.home() / ".config/waybar/config.jsonc"),
+    ("waybar.css.tmpl", pathlib.Path.home() / ".config/waybar/style.css"),
 ]
 
 
@@ -46,11 +51,11 @@ def main(source):
         if left:
             sys.exit(f"{tmpl_name}: unresolved placeholders {sorted(set(left))}")
 
-        if dest.name == "config.ini":
+        if dest.name in EXPECTED_GLYPHS:
             got = glyphs(rendered)
-            if got != EXPECTED_GLYPHS:
+            if got != EXPECTED_GLYPHS[dest.name]:
                 sys.exit(f"{tmpl_name}: glyph count {got}, expected "
-                         f"{EXPECTED_GLYPHS} -- refusing to write")
+                         f"{EXPECTED_GLYPHS[dest.name]} -- refusing to write")
 
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(rendered)

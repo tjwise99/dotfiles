@@ -1,0 +1,16 @@
+# GENERATED from ~/.config/theme/sway-colors.tmpl by theme.sh
+# Edit the template, not this file.
+# Included by ~/.config/sway/config for window borders; the i3 equivalent is
+# xresources.tmpl, read through set_from_resource, which Sway does not have.
+
+set $fg  @fg@
+set $bg  @bar_bg@
+set $dim @muted@
+set $urg @urgent@
+
+client.focused          $fg     $fg     $bg  $fg       $fg
+client.focused_inactive $dim    $dim    $fg  $dim      $dim
+client.unfocused        $dim    $dim    $fg  $dim      $dim
+client.urgent           $urg    $urg    $bg  $urg      $urg
+client.placeholder      $bg     $bg     $fg  $bg       $bg
+client.background       $bg

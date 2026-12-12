@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 """Derive semantic theme values from a live source.
 
-pywal -> reads the current X resource database
+pywal -> reads the palette pywal last generated (~/.cache/wal/colors.json)
 gtk   -> reads the active GTK theme through gi
 
 Prints KEY=VALUE lines consumed by theme.sh. Nothing here is a stored
 snapshot; both sources are queried at render time.
 """
-import subprocess
+import json
+import pathlib
 import sys
 
 
-def xrdb():
-    out = subprocess.run(["xrdb", "-query"], capture_output=True, text=True).stdout
-    res = {}
-    for line in out.splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            res[k.strip().lstrip("*.")] = v.strip()
-    return res
+def wal_palette():
+    """pywal's own output, which needs no display server: the X resource
+    database exists only under X, and Sway's XWayland one never gets it."""
+    path = pathlib.Path.home() / ".cache/wal/colors.json"
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    return {**data.get("special", {}), **data.get("colors", {})}
 
 
 # ANSI fallback: GNOME's Adwaita terminal palette, used where a source has no
@@ -48,7 +50,7 @@ def blend(a, b, t):
 
 
 def from_pywal():
-    r = xrdb()
+    r = wal_palette()
     bg = r.get("background", "#090909")
     fg = r.get("foreground", "#f6e992")
     accent = r.get("color4", "#d0ab32")
@@ -110,10 +112,23 @@ def from_gtk():
     }
 
 
+def charge_stop():
+    """The firmware's charge stop, which waybar shows as a full battery.
+
+    Read at render time like the colours. 100 where the firmware has none.
+    """
+    path = pathlib.Path("/sys/class/power_supply/BAT0/charge_control_end_threshold")
+    try:
+        return str(int(path.read_text()))
+    except (OSError, ValueError):
+        return "100"
+
+
 SOURCES = {"pywal": from_pywal, "gtk": from_gtk}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in SOURCES:
         sys.exit("usage: resolve.py %s" % "|".join(SOURCES))
-    for k, v in SOURCES[sys.argv[1]]().items():
+    values = {**SOURCES[sys.argv[1]](), "battery_full_at": charge_stop()}
+    for k, v in values.items():
         print(f"{k}={v}")

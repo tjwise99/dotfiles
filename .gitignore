@@ -15,6 +15,7 @@ claude/history.jsonl
 # Rendered by ~/.config/theme/theme.sh from the .tmpl files beside them. The
 # templates are the source; these are output and would churn on every run.
 theme/xresources
+theme/sway-colors
 polybar/config.ini
 
 # Droppings inside directory-linked configs. Those directories are linked whole

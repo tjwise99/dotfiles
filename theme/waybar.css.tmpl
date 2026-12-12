@@ -1,0 +1,42 @@
+/* GENERATED from ~/.config/theme/waybar.css.tmpl by theme.sh
+   Edit the template, not this file. */
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11pt;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bar_bg@;
+    color: @fg@;
+}
+
+.module {
+    margin: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: @muted@;
+    background: transparent;
+}
+
+#workspaces button.focused {
+    color: @accent_fg@;
+    background: @accent@;
+}
+
+#workspaces button.urgent {
+    background: @urgent@;
+}
+
+#pulseaudio.muted {
+    color: @muted@;
+}
+
+tooltip {
+    background: @bar_bg@;
+    color: @fg@;
+}

@@ -36,10 +36,19 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
 mkdir -p "$STATE"
 printf '%s\n' "$1" > "$STATE/source"
 
-xrdb -merge "$HOME/.config/theme/xresources"
-i3-msg reload >/dev/null 2>&1 || true
-"$HOME/.config/polybar/launch.sh"
-pkill -x dunst || true
-sleep 1
-setsid dunst >/dev/null 2>&1 </dev/null &
+if [ -n "${SWAYSOCK:-}" ]; then
+    # A reload re-reads sway-colors. Sway runs session.sh with exec, not
+    # exec_always, so the reload does not re-run it and loop back here.
+    swaymsg reload >/dev/null 2>&1 || true
+    pkill -USR2 -x waybar || true
+else
+    xrdb -merge "$HOME/.config/theme/xresources"
+    i3-msg reload >/dev/null 2>&1 || true
+    "$HOME/.config/polybar/launch.sh"
+fi
+
+# dunst re-reads its config in place. Not running is fine: D-Bus starts it on
+# the next notification, with the new config. A pkill by name reaped nothing,
+# since NixOS's dunst runs as .dunst-wrapped.
+dunstctl reload >/dev/null 2>&1 || true
 echo "theme: $1"
