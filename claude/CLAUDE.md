@@ -16,7 +16,7 @@ chrome. Treats AI tooling as a first-class repo reader: source files stay byte-i
 GFM/YAML, no frontmatter or generator dialects.
 
 ## Delegation
-**Standing authorization: spawn subagents without asking** (user instruction, 2026-08-13). The
+**Standing authorization: spawn subagents without asking.** The
 harness's default prompt bundle carries "do not call the AgentTool unless the user requested it" —
 this is that request, standing. Delegate research, sweeps and review whenever a fresh or parallel
 context is worth more than the tokens.
@@ -137,7 +137,7 @@ patterns; it is a backstop, not the rule.
 ## GitHub
 Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself and is token-friendly
 (`--jq`, purpose-built subcommands). Pushes go over SSH with a passphrase-less key.
-- **Standing authorization: commit and push without asking** (user instruction, 2026-07-21) — via
+- **Standing authorization: commit and push without asking** — via
   branch + PR, never direct to a protected default branch, verify gate green before merge is
   proposed. Overrides any harness default of "commit only when asked."
 - **Merging is gated, not forbidden — so when the user authorizes a merge, do it, don't refuse.**
@@ -180,7 +180,7 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   the sentence is what gets acted on.
 - **Prove a check can fail before trusting it.** A test written first and watched failing (TDD red)
   already is that proof — write tests first, and don't break working code afterwards to re-prove
-  them. **Seeding a defect is an absolute last resort (user instruction, 2026-12-03)** — a throwaway
+  them. **Seeding a defect is an absolute last resort** — a throwaway
   run proves something once and leaves nothing behind. In order of preference: a structure that makes
   the defect impossible (one source of truth, a name derived rather than spelled twice); then a
   permanent test, written failing first, that fails on every regression; only when neither can exist
@@ -191,7 +191,7 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   same literal as the thing it guards cannot see that thing fail. A fix is not verified until the
   finding's **own** reproduction is re-run against it. A step added to a sequence must be re-run
   against every case the sequence already passed, first where the steps share mutable state.
-- **A diff the user cannot gauge in one sitting is not ready (user instruction, 2026-10-02).** Agent
+- **A diff the user cannot gauge in one sitting is not ready.** Agent
   review supplements the owner's read; it never replaces it. The owner approves only what they can
   actually judge, and an unreviewable diff gets either a rubber stamp they will regret or a rejection
   — so split before asking for review, by concern, each piece standing on its own with its own body.
@@ -203,7 +203,11 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   split is by *reviewability*, not by kind of work: a change the owner can read in one sitting is one
   PR, code, tests and docs together — never one PR for code, one for tests, one for docs. Most tickets
   are one PR; the integration branch is for the ticket that genuinely cannot be read whole.
-- **Prove the loop before hardening it (user instruction, 2026-10-02).** Build the smallest thing that
+  **Review fixes on the integration PR are commits pushed straight to the integration branch** —
+  never a new ticket or a new sub-PR. A sub-PR is a planned piece of the
+  work; a finding against the assembled branch is not, and routing it through a PR spends an issue
+  number and a review round on a change the integration PR's own reviewers re-read anyway.
+- **Prove the loop before hardening it.** Build the smallest thing that
   runs end to end on the real target and run it once, so it is known which code is load-bearing before
   any of it is polished — the same reason TDD writes the test first: the test names the MVP, and more
   is added against a measured need. This is not licence for lazy code or lazy tests: input validation,
@@ -212,7 +216,7 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   missing-file path in a tool that may not survive the week — before the loop those tools serve has
   run once. Effort follows what a piece does and how long it will live. Let every reviewer's first
   question be *what can be deleted*, before *what is wrong*. Generality nobody needs is the thing this
-  rule exists to stop. Corollary (user, 2026-10-02): prefer a structure that makes a regression
+  rule exists to stop. Corollary: prefer a structure that makes a regression
   impossible over a guard that parses for it — one entry point and a one-line grep, never a scanner
   that grows its own parser.
 - **Test each behaviour at the smallest level that guarantees it.** A shared element (library, component, helper) is tested against itself, beside it, at its own granularity. Each consumer tests its *integration* with that element — its data reaches it, it passes the right settings through, it gets the behaviour its own requirements depend on — never the element's internals. Those consumer tests are not duplicates of the element's: a unit-tested scroller does not prove it was used right where it matters, and they are what fails when someone changes a shared default. Requirements, and the verification that cites them, stay with the unit that owns them. Shared plumbing many tests use (a central fixture, the harness) lives in one shared place; a stand-in for a component, needed to test a unit, lives with that unit, beside its test.
