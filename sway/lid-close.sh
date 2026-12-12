@@ -23,4 +23,6 @@ if device=$(busctl call net.reactivated.Fprint /net/reactivated/Fprint/Manager \
     done
 fi
 
+# Replaces logind's HandleLidSwitch*, which the inhibitor in sway/config
+# overrides while Sway runs: a lid policy set in WiseOS has no effect here.
 systemctl suspend

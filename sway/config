@@ -10,9 +10,6 @@ set $up    k
 set $right l
 
 focus_follows_mouse no
-font pango:monospace 10
-
-input type:keyboard xkb_layout us
 
 # Font DPI, hinting and antialiasing for X apps under XWayland. NixOS's
 # session wrapper merges ~/.Xresources before XWayland exists, so under Sway
@@ -33,11 +30,12 @@ exec swayidle -w \
     lock 'pidof hyprlock || hyprlock &' \
     before-sleep 'loginctl lock-session'
 
-# Sway handles the lid while it runs, so the lock is up and waiting on the
-# fingerprint sensor before the suspend starts. The inhibitor ends with the
-# session, which hands the lid back to logind.
+# Sway handles the lid while it runs, so the lock is up before the suspend
+# starts. The inhibitor is held by a swaymsg that exits when Sway shuts down,
+# which hands the lid back to logind.
 exec systemd-inhibit --what=handle-lid-switch --who=sway \
-    --why='lid-close.sh locks before suspending' sleep infinity
+    --why='lid-close.sh locks before suspending' \
+    swaymsg -t subscribe '["shutdown"]'
 bindswitch --locked lid:on exec ~/.config/sway/lid-close.sh
 
 default_border pixel
@@ -64,7 +62,7 @@ bindsym $mod+Tab exec rofi -show window
 bindsym $mod+d exec rofi -show run
 bindsym $mod+Shift+question exec ~/.config/sway/shortcuts.sh
 
-bindsym --release Print exec ~/.config/sway/screenshot.sh region
+bindsym Print exec ~/.config/sway/screenshot.sh region
 bindsym Shift+Print exec ~/.config/sway/screenshot.sh full
 
 bindsym $mod+$left focus left
@@ -106,9 +104,10 @@ bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
-# Sway has no in-place restart; both keys reload.
 bindsym $mod+Shift+c reload
-bindsym $mod+Shift+r reload
+# Sway has no in-place restart. This re-renders the theme, which reloads Sway
+# and restarts waybar, so a dead bar comes back from the keyboard.
+bindsym $mod+Shift+r exec ~/.config/theme/theme.sh "$(cat ~/.local/state/theme/source)"
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway? This ends your Wayland session.' -B 'Yes, exit Sway' 'swaymsg exit'
 
 mode "resize" {

@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 THEME = pathlib.Path.home() / ".config/theme"
-EXPECTED_GLYPHS = {"config.jsonc": 30}
+EXPECTED_GLYPHS = {"config.jsonc": 32}
 
 TARGETS = [
     ("dunstrc.tmpl", pathlib.Path.home() / ".config/dunst/dunstrc"),

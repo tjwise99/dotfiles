@@ -12,8 +12,8 @@ cd ~/dotfiles && ./install
 ```
 
 `./install` detects the host (`microsoft` in `/proc/version` → wsl; `ID` in `/etc/os-release` →
-nixos) and applies `profiles/base.conf.yaml`, then `profiles/desktop.conf.yaml` if the
-host has an X server, then that host's own profile. Override with `DOTFILES_HOST=nixos ./install`.
+nixos) and applies `profiles/base.conf.yaml`, then `profiles/desktop.conf.yaml` on nixos,
+then that host's own profile. Override with `DOTFILES_HOST=nixos ./install`.
 Pass `--dry-run` to see every link it would make without touching anything.
 
 The desktop links are keyed on having a display rather than on the distro, so the laptop keeps one
@@ -198,7 +198,7 @@ is `/bin/sh`.
 Every block in `env.sh` is guarded on the capability it needs rather than on the host name, which is
 what lets both files be byte-identical on the two machines.
 
-`zsh/zshrc.x` is the part that needs X. `profiles/desktop.conf.yaml` deploys it to every graphical host, and `zsh/zshrc`
+`zsh/zshrc.x` is the part that needs a graphical session. `profiles/desktop.conf.yaml` deploys it to every graphical host, and `zsh/zshrc`
 sources it if it is there, so the WSL box runs the same zshrc and simply never finds it.
 
 Bash is not configured by this repo. zsh is the login shell everywhere, `~/.zshenv` covers the

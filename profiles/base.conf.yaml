@@ -1,4 +1,4 @@
-# Deployed on every host. A config belongs here unless it needs an X server.
+# Deployed on every host. A config belongs here unless it needs a graphical session.
 - defaults:
     link:
       relink: true
@@ -26,13 +26,13 @@
 
     # Git. git reads the ignore file from this path on its own — gitconfig sets
     # no core.excludesFile, so moving it would need a setting to follow.
-    # Clipboard for the shell, nvim and ranger on every host: wl-copy, or
-    # clip.exe on WSL.
-    ~/.local/bin/clip: bin/clip
-
     ~/.gitconfig: git/gitconfig
     ~/.config/git/ignore: git/ignore
     ~/.config/git/hooks/pre-commit: git/hooks/pre-commit
+
+    # Clipboard for the shell, nvim and ranger on every host: wl-copy, or
+    # clip.exe on WSL.
+    ~/.local/bin/clip: bin/clip
 
     # Claude Code — individual children only. ~/.claude also holds
     # projects/, history.jsonl and caches, which must not be tracked.

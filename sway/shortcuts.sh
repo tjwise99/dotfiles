@@ -82,7 +82,6 @@ function prettykeys(s,   n, i, parts, out, k, low) {
 	action = ""
 	for (i++; i <= n; i++) action = (action == "") ? f[i] : action " " f[i]
 
-	sub(/^exec[[:space:]]+--no-startup-id[[:space:]]+/, "", action)
 	sub(/^exec[[:space:]]+/, "", action)
 	action = unquote(action)
 	if (length(action) > 90) action = substr(action, 1, 87) "..."

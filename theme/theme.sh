@@ -44,7 +44,7 @@ if [ -n "${SWAYSOCK:-}" ]; then
     swaymsg reload >/dev/null 2>&1 || true
     # Matched by command line: NixOS's waybar runs as .waybar-wrapped, so a
     # match on the name finds nothing and every run stacks another bar.
-    pkill -f '(^|/)waybar( |$)' || true
+    pkill -f '^([^ ]*/)?waybar( |$)' || true
     setsid waybar >/dev/null 2>&1 </dev/null &
 fi
 

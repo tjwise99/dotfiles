@@ -2,5 +2,5 @@
 # is every graphical host. Anything here that would also make sense
 # over ssh belongs in shell/interactive.sh instead.
 
-# Java apps that render blank under a reparenting WM.
-alias fixWindows='export _JAVA_AWT_WM_NONREPARENTING=0'
+# Java apps that render blank under a non-reparenting WM such as Sway.
+alias fixWindows='export _JAVA_AWT_WM_NONREPARENTING=1'

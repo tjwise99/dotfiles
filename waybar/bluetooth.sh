@@ -15,7 +15,12 @@ if ! timeout 2 bluetoothctl show 2>/dev/null | grep -q 'Powered: yes'; then
 fi
 
 names=$(timeout 2 bluetoothctl devices Connected 2>/dev/null | awk '
-    $1 == "Device" { sub(/^Device [^ ]+ /, ""); out = out (n++ ? ", " : "") $0 }
+    $1 == "Device" {
+        sub(/^Device [^ ]+ /, "")
+        # waybar parses the output as Pango markup.
+        gsub(/&/, "\\&amp;"); gsub(/</, "\\&lt;"); gsub(/>/, "\\&gt;")
+        out = out (n++ ? ", " : "") $0
+    }
     END { print out }')
 
 if [ -n "$names" ]; then
