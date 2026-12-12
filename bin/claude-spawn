@@ -1,7 +1,8 @@
 #!/bin/sh
 # claude-spawn <dir> [name]
 # Start Claude Code in a detached tmux session named NAME (default: the basename
-# of DIR) with DIR as its working directory, and print the attach command.
+# of DIR) with DIR as its working directory, and print the attach command. NAME is
+# also the session's display name and its Remote Control name.
 # An existing session of that name is left alone.
 set -eu
 
@@ -25,7 +26,9 @@ name=$(printf %s "$name" | tr '.:' '-')
 if tmux has-session -t "=$name" 2>/dev/null; then
     echo "claude-spawn: session '$name' already exists; started nothing"
 else
-    tmux new-session -d -s "$name" -c "$dir" -n claude "zsh -lic claude"
+    # The name reaches claude through the environment, never spliced into the command string.
+    tmux new-session -d -s "$name" -c "$dir" -n claude -e "CLAUDE_SPAWN_NAME=$name" \
+        'zsh -lic '\''claude --name "$CLAUDE_SPAWN_NAME" --remote-control "$CLAUDE_SPAWN_NAME"'\'''
     echo "claude-spawn: started session '$name' in $dir"
 fi
 echo "tmux attach -t $name"
