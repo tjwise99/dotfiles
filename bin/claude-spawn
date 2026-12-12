@@ -1,0 +1,31 @@
+#!/bin/sh
+# claude-spawn <dir> [name]
+# Start Claude Code in a detached tmux session named NAME (default: the basename
+# of DIR) with DIR as its working directory, and print the attach command.
+# An existing session of that name is left alone.
+set -eu
+
+if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+    echo "usage: claude-spawn <dir> [name]" >&2
+    exit 2
+fi
+
+dir=$1
+if [ ! -d "$dir" ]; then
+    echo "claude-spawn: no such directory: $dir" >&2
+    exit 1
+fi
+dir=$(cd "$dir" && pwd)
+
+# tmux treats '.' and ':' in a target as separators, so they cannot appear in a name.
+name=${2:-$(basename "$dir")}
+name=$(printf %s "$name" | tr '.:' '--')
+
+# '=' makes the match exact; a bare name matches by prefix.
+if tmux has-session -t "=$name" 2>/dev/null; then
+    echo "claude-spawn: session '$name' already exists; started nothing"
+else
+    tmux new-session -d -s "$name" -c "$dir" -n claude "zsh -lic claude"
+    echo "claude-spawn: started session '$name' in $dir"
+fi
+echo "tmux attach -t $name"

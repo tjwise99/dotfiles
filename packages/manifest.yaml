@@ -34,6 +34,10 @@ shared:
   - name: unzip
     apt: unzip
 
+  - name: tmux
+    apt: tmux
+    why: hosts the always-on Claude Code sessions (bin/claude-spawn)
+
   - name: zsh
     apt: zsh
     why: the login shell on both hosts

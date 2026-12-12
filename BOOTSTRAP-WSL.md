@@ -199,3 +199,47 @@ prepending after `~/.zshenv` has set the order.
 - `zenity` is installed on both hosts and backs `SUDO_ASKPASS`, but it only
   engages where a display exists. Under WSL that is WSLg, so it works; over ssh
   without forwarding it correctly does nothing.
+
+## 9. The always-on lead session
+
+A Claude Code session that exists whenever the distro is up, from which other
+sessions are spawned. Four pieces:
+
+| Piece | What it is |
+| --- | --- |
+| `bin/claude-spawn` | Linked to `~/.local/bin/claude-spawn` by the base profile. `claude-spawn <dir> [name]` starts a detached tmux session `name` (default: the basename of `dir`) with `dir` as its working directory, running `zsh -lic claude`, and prints its `tmux attach -t <name>` command. An existing session of that name is left alone and said so. A `dir` that does not exist is refused. |
+| `systemd/claude-lead.service` | A user unit, linked by `profiles/wsl.conf.yaml` and enabled by `systemd/enable-lead.sh`. Runs `claude-spawn ~ lead` at boot. `KillMode=process` leaves the tmux server running after the start; `systemctl --user stop claude-lead` kills only the `lead` session. |
+| User linger | `loginctl enable-linger "$USER"` — lets the user manager, and so the unit, start at boot with no login. Already on for this host; check with `loginctl show-user "$USER" -p Linger`. |
+| `claude/settings.json` | An allow rule for `Bash(claude-spawn:*)`, so the lead spawns sessions without a permission prompt. |
+
+`./install` does the Linux side. The one Windows-side step is that WSL only boots
+when something calls it, so nothing starts the unit after a Windows restart until
+a Task Scheduler task at logon does. Find the distro name with `wsl -l -q`, then
+paste once into PowerShell on Windows:
+
+```powershell
+$a = New-ScheduledTaskAction -Execute 'wsl.exe' -Argument '-d <distro> --exec /bin/true'
+$t = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+Register-ScheduledTask -TaskName 'WSL boot' -Action $a -Trigger $t
+```
+
+`--exec /bin/true` starts the distro, and with it the user manager and the unit,
+then exits; the VM stays up while the unit's tmux server runs.
+
+Use it:
+
+```sh
+tmux attach -t lead          # the lead; detach with Ctrl-b d
+tmux ls                      # every session
+tmux attach -t <name>        # any other, by name
+claude-spawn ~/some/repo     # what the lead runs to start one
+```
+
+**Why tmux and not Windows Terminal tabs.** Opening a tab from inside the distro
+means calling `wt.exe` or `wsl.exe` through WSL's Windows interop, and that can
+break with `UtilAcceptVsock ... accept4 failed 110` until the VM restarts. A
+tmux-hosted session needs no interop: it is a process in the distro, and the
+terminal that attaches to it is whichever one the owner opens.
+
+Prove it after `./install`: `systemctl --user status claude-lead` is active,
+`tmux ls` lists `lead`, and `tmux capture-pane -p -t lead` shows Claude Code's prompt.

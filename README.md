@@ -26,7 +26,8 @@ genuinely fresh WSL box it is not optional: cargo builds need a compiler, which 
 packages.
 
 Bringing up a WSL box has prerequisites that live on the Windows side and a first-run order that
-matters: [`BOOTSTRAP-WSL.md`](BOOTSTRAP-WSL.md).
+matters: [`BOOTSTRAP-WSL.md`](BOOTSTRAP-WSL.md), which also describes the always-on Claude lead
+session (`bin/claude-spawn`, `systemd/claude-lead.service`).
 
 ## Layout
 

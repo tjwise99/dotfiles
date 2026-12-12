@@ -34,6 +34,10 @@
     # clip.exe on WSL.
     ~/.local/bin/clip: bin/clip
 
+    # Starts Claude Code in a named detached tmux session. A tool, so every host
+    # has it; only WSL runs the unit that calls it at boot.
+    ~/.local/bin/claude-spawn: bin/claude-spawn
+
     # Claude Code — individual children only. ~/.claude also holds
     # projects/, history.jsonl and caches, which must not be tracked.
     ~/.claude/CLAUDE.md: claude/CLAUDE.md

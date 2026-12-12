@@ -55,6 +55,7 @@
       "Bash(just check-verify-ci-parity:*)",
       "Bash(just tools:*)",
       "Bash(just justfiles:*)",
+      "Bash(claude-spawn:*)",
       "Bash(git ls-files:*)",
       "Bash(git rev-parse:*)",
       "Bash(git grep:*)",

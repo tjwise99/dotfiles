@@ -1,13 +1,18 @@
-# WSL-only links — currently none.
+# WSL-only links and steps.
 #
 # ~/.aws and ~/.azure are deliberately absent: they are symlinks into the
 # Windows user profile, so they are neither tracked nor deployed.
 #
-# Empty by design, and kept rather than deleted so `install` does not warn that
-# this host has no profile — it has one, and it says nothing. Everything the WSL
-# box needs lives in base.conf.yaml, because the only thing it genuinely lacks
-# is X, and nothing in base needs it. A line arriving here should have to argue
-# that it does.
+# Everything the WSL box needs lives in base.conf.yaml, because the only thing it
+# genuinely lacks is X, and nothing in base needs it. A line arriving here has to
+# argue that it does.
+#
+# claude-lead.service argues it: it exists because this host has no desktop
+# session. On a graphical host the owner opens a terminal and runs claude there,
+# and the session manager is what restarts it after a login. WSL has no login
+# to hang that on: the distro boots when Windows calls it, and a unit started
+# by the user manager is the only thing that runs then. A graphical host has no
+# use for the unit, and base would enable a tmux session on every laptop boot.
 #
 # ~/.bashrc used to be the exception. It went when bash stopped being a shell
 # this repo configures: zsh is the login shell everywhere, ~/.zshenv reaches the
@@ -18,3 +23,12 @@
       relink: true
       force: true
       create: true
+
+- link:
+    ~/.config/systemd/user/claude-lead.service: systemd/claude-lead.service
+
+- shell:
+    - command: ./systemd/enable-lead.sh
+      description: Enable the always-on lead session
+      stdout: true
+      stderr: true
