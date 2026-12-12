@@ -8,8 +8,8 @@
 - clean: ["~", "~/.claude"]
 
 - link:
-    # Shell. lightdm's Xsession sources ~/.profile before starting the graphical
-    # session, so on the laptop it is the only file that can put a directory on
+    # Shell. greetd sources ~/.profile before starting the graphical
+    # session, so on NixOS it is the only file that can put a directory on
     # the session PATH, independently of which shell that host logs in with.
     ~/.profile: shell/profile
 

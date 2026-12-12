@@ -4,5 +4,5 @@
 # or those callers run without mise's tools on PATH.
 #
 # Sources the file rather than holding the settings, because ~/.profile needs
-# the same block for the graphical session and lightdm's Xsession is not zsh.
+# the same block for the graphical session and greetd reads it with /bin/sh.
 [ -r "${HOME}/dotfiles/shell/env.sh" ] && . "${HOME}/dotfiles/shell/env.sh"

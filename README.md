@@ -192,8 +192,8 @@ reaches neither: before `~/.zshenv` existed, `env -i zsh -c 'command -v rg'` fou
 the toolchain's PATH was set up in a file those callers never open. The split is what fixes
 that, and it has to be a split rather than a move — a non-interactive shell's stdout **is** the
 command's output, so the sync-health banner printed from `~/.zshenv` prepends itself to the data every `ssh host cat
-…` returns. Both halves stay POSIX sh, because `~/.profile` is read by lightdm's Xsession and that
-is `/bin/sh`.
+…` returns. Both halves stay POSIX sh, because greetd sources `~/.profile` with `/bin/sh` before it
+starts the session.
 
 Every block in `env.sh` is guarded on the capability it needs rather than on the host name, which is
 what lets both files be byte-identical on the two machines.

@@ -6,7 +6,7 @@
 # from this file lands in the caller's data. What prints belongs in
 # shell/interactive.sh, which only ~/.zshrc reads.
 #
-# POSIX sh: ~/.profile is read by lightdm's Xsession, which is not zsh.
+# POSIX sh: ~/.profile is read by greetd with /bin/sh, not zsh.
 #
 # Every block is guarded on the capability it needs, never on the host name,
 # which is what lets this file be byte-identical on both machines. The guard
