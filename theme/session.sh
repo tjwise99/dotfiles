@@ -22,7 +22,8 @@ wal -n -i "${wallpaper}" || echo "theme: wal failed" >&2
 # trimmed: the bar hides that edge on the desktop, but neither screen has a bar.
 # Trimmed in the background, and only when the wallpaper is newer than the copy.
 # The greeter cannot read ~, so the image is also copied to $GREETER_WALLPAPER,
-# a path WiseOS declares; it reaches the greeter at the next boot.
+# a path WiseOS declares, readable by the greeter's own user; it shows there the
+# next time the greeter starts, after a logout or a boot.
 lock_source="${XDG_CACHE_HOME:-$HOME/.cache}/theme/lock-source.png"
 # Written beside it and renamed, so an interrupted trim never leaves a truncated
 # file that the -nt test would then keep.
@@ -34,7 +35,7 @@ lock_source="${XDG_CACHE_HOME:-$HOME/.cache}/theme/lock-source.png"
             -fuzz 5% -trim +repage "${partial}" &&
             mv -f "${partial}" "${lock_source}"
     fi
-    cp -f "${lock_source}" "${GREETER_WALLPAPER}" ||
+    install -m 644 "${lock_source}" "${GREETER_WALLPAPER}" ||
         echo "theme: greeter wallpaper copy failed" >&2
 } &
 
