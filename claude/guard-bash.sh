@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # PreToolUse hook on Bash. Gates PR merges — it does not forbid them.
 #
-#   A real `gh pr merge`, or gh's `--admin` branch-protection bypass, is:
+#   A real `gh pr merge`, a `gh api` merge/queue/auto-merge (GraphQL enqueuePullRequest,
+#   mergePullRequest, enablePullRequestAutoMerge; REST PUT pulls/N/merge; POST repos/o/r/merges),
+#   or gh's `--admin` branch-protection bypass, is:
 #     allow — when an unexpired, matching grant sits in ~/.claude/merge-auth
 #             (written by claude/merge-authorize.sh). This is the ahead-of-time
 #             path: authorize once, walk away, let an unattended merge land
@@ -13,6 +15,8 @@
 # The command is split into simple-command segments on shell separators and only
 # a segment whose effective command is `gh` is inspected, so an incidental
 # mention of "gh pr merge" in an echo, grep, path or commit message is untouched.
+# Matching is per simple command on the raw text, so `bash -c "gh …"`, `$(…)`, an absolute-path
+# `gh`, `gh alias` and a token split by quotes (`enqueue""PullRequest`) are not seen.
 # Ordinary commits and pushes are never gated. deny is not used here: a gate that
 # hard-refuses legal input with no override is a worse failure than one that asks.
 set -u
@@ -80,6 +84,46 @@ authorized() {
     return 0
 }
 
+# Sets api_pr (a literal PR number, else empty) and returns 0 when a `gh api` simple command
+# merges, queues or arms a merge, or builds its query where the hook cannot read it:
+#   REST    a /pulls/<x>/merge or /merges path with a non-GET method (an explicit GET passes;
+#           with no method flag, only -f/-F/--field/--input make it a write)
+#   GraphQL a query naming enqueuePullRequest / mergePullRequest / enablePullRequestAutoMerge,
+#           or one from @file, --input, $(...), a backtick or a variable
+# dequeue/disable mutations and read-only calls match nothing. A quote left open on the segment
+# means the argument continues on later lines, so the rest of the command is searched too.
+api_merge_route() {
+    local seg="$1" hay="$1" q rc=1 sq dq
+    api_pr=""
+    [[ "$seg" =~ ^gh[[:space:]]+(-[^[:space:]]+[[:space:]]+([^-][^[:space:]]*[[:space:]]+)?)*api([[:space:]]|$) ]] || return 1
+    sq="${seg//[^\']/}"; dq="${seg//[^\"]/}"
+    if [ $(( ${#sq} % 2 )) = 1 ] || [ $(( ${#dq} % 2 )) = 1 ]; then hay="$seg${cmd#*"$seg"}"; fi
+    shopt -s nocasematch
+    if [[ "$hay" =~ (enqueuePullRequest|mergePullRequest|enablePullRequestAutoMerge) ]] ||
+       { [[ "$hay" =~ graphql ]] &&
+         [[ "$hay" =~ (query=[\"\']?@|--input|\$\(|\`|query=[\"\']?\$) ]]; }; then
+        rc=0
+    fi
+    if [[ "$hay" =~ /pulls/[^[:space:]]*/merge || "$hay" =~ /merges([^[:alnum:]_-]|$) ]]; then
+        if [[ "$hay" =~ (^|[[:space:]])(-X|--method)[[:space:]=]*[\"\']?GET[\"\']?([[:space:]]|$) ]]; then
+            :
+        elif [[ "$hay" =~ (^|[[:space:]])(-X|--method) ]] ||
+             [[ "$hay" =~ (^|[[:space:]])(-[fF]|--field|--raw-field|--input) ]]; then
+            rc=0
+            [[ "$hay" =~ /pulls/([0-9]+)/merge/?([^[:alnum:]_-]|$) ]] && api_pr="${BASH_REMATCH[1]}"
+            [[ "$hay" == *..* ]] && api_pr=""
+        fi
+    fi
+    # A variable in a non-GET call may expand to a merge path; ask rather than guess.
+    if [ "$rc" = 1 ] && [[ "$hay" != *graphql* && "$hay" == *\$* ]] &&
+       [[ "$hay" =~ (^|[[:space:]])(-X|--method)[[:space:]=]*[\"\']?[A-Za-z] ]] &&
+       ! [[ "$hay" =~ (^|[[:space:]])(-X|--method)[[:space:]=]*[\"\']?GET[\"\']?([[:space:]]|$) ]]; then
+        rc=0
+    fi
+    shopt -u nocasematch
+    return $rc
+}
+
 # Inspect each simple command on its own. Splitting on && || | ; means a gh
 # invocation chained after something harmless is still seen, without matching
 # the same text quoted inside another command's arguments.
@@ -119,10 +163,17 @@ while IFS= read -r seg; do
             is_merge=0; has_admin=0
             [[ "$seg" =~ (^|[[:space:]])pr[[:space:]]+merge([[:space:]]|$) ]] && is_merge=1
             [[ "$seg" =~ (^|[[:space:]])--admin([[:space:]=]|$) ]] && has_admin=1
-            [ "$is_merge" = 1 ] || [ "$has_admin" = 1 ] || continue
+
+            # `gh api` merge routes, matched on the raw text, quotes and all, case-insensitively,
+            # so no quoting parser is needed; anything unreadable asks. See api_merge_route.
+            is_api=0; api_pr=""
+            api_merge_route "$seg" && is_api=1
+            [ "$is_merge" = 1 ] || [ "$has_admin" = 1 ] || [ "$is_api" = 1 ] || continue
 
             cmd_pr=""
-            if [[ "$seg" =~ /pull/([0-9]+) ]]; then
+            if [ "$is_api" = 1 ]; then
+                cmd_pr="$api_pr"
+            elif [[ "$seg" =~ /pull/([0-9]+) ]]; then
                 cmd_pr="${BASH_REMATCH[1]}"
             elif [[ "$seg" =~ (^|[[:space:]])([0-9]+)([[:space:]]|$) ]]; then
                 cmd_pr="${BASH_REMATCH[2]}"
