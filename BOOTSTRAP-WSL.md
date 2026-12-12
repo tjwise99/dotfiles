@@ -207,12 +207,12 @@ sessions are spawned. Four pieces:
 
 | Piece | What it is |
 | --- | --- |
-| `bin/claude-spawn` | Linked to `~/.local/bin/claude-spawn` by the base profile. `claude-spawn <dir> [name]` starts a detached tmux session `name` (default: the basename of `dir`) with `dir` as its working directory, running `zsh -lic claude`, and prints its `tmux attach -t <name>` command. An existing session of that name is left alone and said so. A `dir` that does not exist is refused. |
-| `systemd/claude-lead.service` | A user unit, linked by `profiles/wsl.conf.yaml` and enabled by `systemd/enable-lead.sh`. Runs `claude-spawn ~ lead` at boot. `KillMode=process` leaves the tmux server running after the start; `systemctl --user stop claude-lead` kills only the `lead` session. |
+| `bin/claude-spawn` | Linked to `~/.local/bin/claude-spawn` by the base profile. `claude-spawn <dir> [name]` starts a detached tmux session `name` (default: the basename of `dir`) with `dir` as its working directory, running Claude Code under `name` as both its display name and its Remote Control name, so each session is listed by that name in the Claude app, and prints its `tmux attach -t <name>` command. An existing session of that name is left alone and said so. A `dir` that does not exist is refused. |
+| `systemd/claude-lead.service` | A user unit, linked by `profiles/wsl.conf.yaml` and enabled by `systemd/enable-lead.sh`. Runs `claude-spawn ~/claude-lead lead` at boot, creating `~/claude-lead` if it is missing. The lead has a folder of its own because Claude Code never saves workspace trust for the home directory: a lead started in `~` stops at the trust prompt on every boot. `KillMode=process` leaves the tmux server running after the start; `systemctl --user stop claude-lead` kills only the `lead` session. |
 | User linger | `systemd/enable-lead.sh` runs `loginctl enable-linger "$USER"`, which lets the user manager, and so the unit, start at boot with no login. It warns if linger cannot be enabled. |
 | `claude/settings.json` | An allow rule for `Bash(claude-spawn:*)`, so the lead spawns sessions without a permission prompt. |
 
-`./install` does the Linux side. The one Windows-side step is that WSL only boots
+`./install` does the Linux side, except one prompt: the first start of the lead in a new `~/claude-lead` asks whether to trust that folder. Answer it once (`tmux attach -t lead`, choose *Yes, I trust this folder*, detach with Ctrl-b d); Claude Code saves it, and later boots start straight at the prompt. The one Windows-side step is that WSL only boots
 when something calls it, so nothing starts the unit after a Windows restart until
 a Task Scheduler task at logon does. Find the distro name with `wsl -l -q`, then
 paste once into PowerShell on Windows:
