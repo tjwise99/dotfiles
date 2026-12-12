@@ -12,8 +12,13 @@ exec 9>"${RUNTIME}/polybar-launch.lock" 2>/dev/null &&
 # reaps nothing and every relaunch stacks another bar. IPC is wrapper-agnostic.
 # The wait matches the argv `polybar main` (present on every platform) rather
 # than the name; this script's own argv is its path, so `-f` does not self-match.
-polybar-msg cmd quit >/dev/null 2>&1 || true
-while pgrep -f 'polybar main' >/dev/null 2>&1; do sleep 1; done
+# The quit is re-sent every pass: a bar started a moment earlier has no IPC
+# socket yet, so a single quit misses it and the wait, holding the lock, never
+# ends — every later launch then queues behind it.
+while pgrep -f 'polybar main' >/dev/null 2>&1; do
+    polybar-msg cmd quit >/dev/null 2>&1 || true
+    sleep 1
+done
 
 # polybar exits outright if the pulseaudio module cannot reach the daemon, and
 # i3 runs this in the same second pulseaudio.service finishes starting.
