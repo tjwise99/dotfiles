@@ -1,6 +1,3 @@
-# Sway session: i3/config ported to Wayland. Same keys, layout and daemons;
-# the differences are what Wayland replaces, each noted where it happens.
-
 # NixOS's session wiring: exports the display to D-Bus and systemd, and starts
 # sway-session.target, which starts the polkit agent.
 include /etc/sway/config.d/*
@@ -22,15 +19,13 @@ input type:keyboard xkb_layout us
 # that merge reaches nothing; xrdb's own connection starts XWayland.
 exec xrdb -merge ~/.Xresources
 
-# Sway draws the wallpaper; under i3, `wal -i` does.
 output * bg ~/.config/theme/wallpaper.jpg fill
 
 # Locking: hyprlock checks the fingerprint in parallel with the password.
-# Locks go through logind, as on i3, so every path reaches the same locker.
+# Locks go through logind, so every path reaches the same locker.
 # pidof keeps a second lock request from stacking a second hyprlock; the
 # trailing & lets swayidle return while the screen stays locked. After 10 idle
-# minutes it locks and turns the screen off, as the X server's default
-# screensaver and DPMS timeouts did under i3, where xss-lock locked on them.
+# minutes it locks and turns the screen off.
 bindsym $mod+Shift+x exec loginctl lock-session
 exec swayidle -w \
     timeout 600 'loginctl lock-session' \
@@ -40,7 +35,7 @@ exec swayidle -w \
 
 # Sway handles the lid while it runs, so the lock is up and waiting on the
 # fingerprint sensor before the suspend starts. The inhibitor ends with the
-# session, which hands the lid back to logind for i3.
+# session, which hands the lid back to logind.
 exec systemd-inhibit --what=handle-lid-switch --who=sway \
     --why='lid-close.sh locks before suspending' sleep infinity
 bindswitch --locked lid:on exec ~/.config/sway/lid-close.sh
@@ -67,10 +62,10 @@ bindsym $mod+Shift+q kill
 bindsym $mod+space exec rofi -show drun
 bindsym $mod+Tab exec rofi -show window
 bindsym $mod+d exec rofi -show run
-bindsym $mod+Shift+question exec ~/.config/i3/shortcuts.sh ~/.config/sway/config
+bindsym $mod+Shift+question exec ~/.config/sway/shortcuts.sh
 
-bindsym --release Print exec ~/.config/i3/screenshot.sh region
-bindsym Shift+Print exec ~/.config/i3/screenshot.sh full
+bindsym --release Print exec ~/.config/sway/screenshot.sh region
+bindsym Shift+Print exec ~/.config/sway/screenshot.sh full
 
 bindsym $mod+$left focus left
 bindsym $mod+$down focus down
@@ -131,8 +126,8 @@ bindsym $mod+r mode "resize"
 # exec, not exec_always: theme.sh reloads Sway, and Sway re-runs exec_always
 # on reload, so session.sh would call itself in a loop. theme.sh starts waybar.
 exec ~/.config/theme/session.sh
-exec_always ~/.config/i3/network-notify.sh
-exec_always ~/.config/i3/battery-notify.sh
+exec_always ~/.config/sway/network-notify.sh
+exec_always ~/.config/sway/battery-notify.sh
 exec opencloud
 
 # Wayland has no window types, so the calendar is floated by name.

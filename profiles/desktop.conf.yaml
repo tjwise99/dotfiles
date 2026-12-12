@@ -1,4 +1,4 @@
-# Links for a host with a display server (X or Wayland). The test is whether the config is useless
+# Links for a graphical host. The test is whether the config is useless
 # without one — not whether it reads like a desktop thing. ranger and htop read
 # that way and live in base.conf.yaml, because they work over ssh and under WSL.
 #
@@ -22,23 +22,15 @@
     # cost is that generated output lands in the repo too — .gitignore carries
     # the exclusions, and theme/README.md says which files are rendered.
     ~/.config/theme: theme
-    ~/.config/i3: i3
-    ~/.config/polybar: polybar
+    ~/.config/waybar: waybar
     ~/.config/sway: sway
     ~/.config/hypr: hypr
 
-    # Not directories: these two live at fixed paths in $HOME. .Xresources is
-    # hand-written (Xft DPI) rather than rendered from theme/ — i3 merges it at
-    # login, whereas the theme templates render only when theme.sh is run.
-    ~/.xprofile: x/xprofile
+    # A fixed path in $HOME rather than a directory. Font DPI and hinting for X
+    # apps under XWayland, which sway/config merges at login; hand-written
+    # rather than rendered from theme/, since it is a display fact.
     ~/.Xresources: x/Xresources
 
-    # Same fixed-path case: i3/picom-launch.sh names ~/.config/picom.conf
-    # explicitly, so this lands beside the X files rather than inside the
-    # whole-directory i3 link. Static, unlike its neighbours in ~/.config —
-    # rofi, dunst and alacritty are rendered by theme.sh and stay untracked.
-    ~/.config/picom.conf: x/picom.conf
-
-    # The X-dependent part of the shell. zsh/zshrc sources this if the file is
+    # The desktop-only part of the shell. zsh/zshrc sources this if the file is
     # there, so the WSL box gets the same zshrc and simply never finds it.
     ~/.config/zsh/x.zsh: zsh/zshrc.x

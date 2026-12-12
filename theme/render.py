@@ -2,7 +2,7 @@
 """Render theme templates for a given source.
 
 Substitution is a plain @key@ replacement, so glyph characters in the
-templates are copied byte-for-byte. Each bar's output is verified to
+templates are copied byte-for-byte. The bar's output is verified to
 carry the expected glyph count and the render aborts if it does not --
 a lost glyph renders as nothing and produces no error anywhere else.
 """
@@ -12,14 +12,10 @@ import subprocess
 import sys
 
 THEME = pathlib.Path.home() / ".config/theme"
-# Per rendered file that carries icons. waybar's has polybar's 28 plus a
-# plugged-in battery state and the clock's alternate format.
-EXPECTED_GLYPHS = {"config.ini": 28, "config.jsonc": 30}
+EXPECTED_GLYPHS = {"config.jsonc": 30}
 
 TARGETS = [
-    ("polybar.ini.tmpl", pathlib.Path.home() / ".config/polybar/config.ini"),
     ("dunstrc.tmpl", pathlib.Path.home() / ".config/dunst/dunstrc"),
-    ("xresources.tmpl", THEME / "xresources"),
     ("rofi.rasi.tmpl", pathlib.Path.home() / ".config/rofi/config.rasi"),
     ("alacritty.toml.tmpl",
      pathlib.Path.home() / ".config/alacritty/alacritty.toml"),

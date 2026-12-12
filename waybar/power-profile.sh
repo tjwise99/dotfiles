@@ -1,9 +1,9 @@
 #!/bin/sh
-# Power profile for polybar's power-profile module. `show` prints the active
+# Power profile for waybar's power-profile module. `show` prints the active
 # profile's glyph and the fastest core's clock; `menu` lists the profiles in
 # rofi, the current one selected, and switches to the one picked.
 #
-# The glyphs arrive as arguments from polybar.ini.tmpl so they stay where the
+# The glyphs arrive as arguments from waybar.jsonc.tmpl so they stay where the
 # theme colours them and render.py counts them. Every powerprofilesctl call is
 # bounded: it waits on D-Bus, and a hung call would freeze the module's output.
 profile=$(timeout 2 powerprofilesctl get 2>/dev/null)

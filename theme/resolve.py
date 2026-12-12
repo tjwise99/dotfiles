@@ -13,8 +13,7 @@ import sys
 
 
 def wal_palette():
-    """pywal's own output, which needs no display server: the X resource
-    database exists only under X, and Sway's XWayland one never gets it."""
+    """pywal's own output, read from its cache file."""
     path = pathlib.Path.home() / ".cache/wal/colors.json"
     try:
         data = json.loads(path.read_text())

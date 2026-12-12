@@ -1,9 +1,9 @@
 #!/bin/sh
-# Renders the keybindings from the live i3 config in a searchable rofi list.
+# Renders the keybindings from the live Sway config in a searchable rofi list.
 
-config=${1:-${XDG_CONFIG_HOME:-$HOME/.config}/i3/config}
+config=${1:-${XDG_CONFIG_HOME:-$HOME/.config}/sway/config}
 [ -r "$config" ] || {
-	notify-send -a i3 "i3 shortcuts" "cannot read $config"
+	notify-send -a sway "Sway shortcuts" "cannot read $config"
 	exit 1
 }
 
@@ -12,7 +12,7 @@ config=${1:-${XDG_CONFIG_HOME:-$HOME/.config}/i3/config}
 skip='^XF86'
 
 awk -v skip="$skip" '
-# Substitutes i3 set-variables; the token scan takes the longest name, so
+# Substitutes set-variables; the token scan takes the longest name, so
 # $ws10 never resolves as $ws1 followed by a literal 0.
 function expand(s,   out, name, val) {
 	out = ""
@@ -134,7 +134,7 @@ END {
 	}
 }
 ' "$config" | rofi -dmenu -i -no-custom -p shortcuts \
-	-mesg "i3 keybindings from ${config#$HOME/} — type to filter, Esc to close" \
+	-mesg "Sway keybindings from ${config#$HOME/} — type to filter, Esc to close" \
 	-theme-str '
 		window { width: 60%; }
 		listview { lines: 22; }

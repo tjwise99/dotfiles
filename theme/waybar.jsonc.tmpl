@@ -1,6 +1,6 @@
 // GENERATED from ~/.config/theme/waybar.jsonc.tmpl by theme.sh
-// Edit the template, not this file. Holds the icon glyphs, like
-// polybar.ini.tmpl; render.py counts them.
+// Edit the template, not this file. Holds the icon glyphs, which
+// render.py counts.
 {
   "layer": "top",
   "position": "bottom",
@@ -43,9 +43,9 @@
     "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {specific_free:0.0f} GB"
   },
   "custom/power-profile": {
-    "exec": "~/.config/polybar/power-profile.sh show '<span color=\"@glyph@\" size=\"12pt\">󰾆 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰾅 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰓅 </span>'",
+    "exec": "~/.config/waybar/power-profile.sh show '<span color=\"@glyph@\" size=\"12pt\">󰾆 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰾅 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰓅 </span>'",
     "interval": 2,
-    "on-click": "~/.config/polybar/power-profile.sh menu"
+    "on-click": "~/.config/waybar/power-profile.sh menu"
   },
   "custom/load": {
     "exec": "awk '{print $1}' /proc/loadavg",
@@ -79,7 +79,7 @@
     "on-click": "alacritty -e impala"
   },
   "custom/bluetooth": {
-    "exec": "~/.config/polybar/bluetooth.sh '<span color=\"@glyph@\" size=\"12pt\">󰂲</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂯</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂱</span>'",
+    "exec": "~/.config/waybar/bluetooth.sh '<span color=\"@glyph@\" size=\"12pt\">󰂲</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂯</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂱</span>'",
     "interval": 5,
     "on-click": "alacritty -e bluetui"
   },

@@ -187,9 +187,11 @@ prepending after `~/.zshenv` has set the order.
 
 ## 8. Expected to differ from the laptop, correctly
 
-- No `~/.config/zsh/x.zsh`, so no `fixWindows` or `clip` alias. That file is
+- No `~/.config/zsh/x.zsh`, so no `fixWindows` alias. That file is
   deployed by the desktop profile alone and `zsh/zshrc` tests for it.
-- No theme, i3, polybar or Xresources links. Those are desktop-profile links, and this host has no X server.
+- No theme, Sway, waybar or Xresources links. Those are desktop-profile links,
+  and this host has no desktop session of its own. `clip` is linked here too,
+  and uses `clip.exe`.
 - History starts empty. `~/.zhistory` is per-machine and never synced.
 - `gh` is unauthenticated until `gh auth login` is run here; `shell/env.sh`
   lifts the token out of the keyring and skips the block silently when there is
