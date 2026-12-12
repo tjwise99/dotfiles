@@ -36,9 +36,11 @@ STATE="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
 mkdir -p "$STATE"
 printf '%s\n' "$1" > "$STATE/source"
 
-# Outside a Sway session there is nothing to reload; the next login renders
-# again anyway.
-if [ -n "${SWAYSOCK:-}" ]; then
+# Outside the Sway session (ssh, a TTY) the files are rewritten but the running
+# bar and borders keep the old colours until Super+Shift+R or the next login.
+if [ -z "${SWAYSOCK:-}" ]; then
+    echo "theme: not in Sway; the bar and borders update at Super+Shift+R or the next login" >&2
+else
     # A reload re-reads sway-colors. Sway runs session.sh with exec, not
     # exec_always, so the reload does not re-run it and loop back here.
     swaymsg reload >/dev/null 2>&1 || true

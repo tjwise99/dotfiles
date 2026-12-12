@@ -97,13 +97,14 @@ hand-picked path. Isolate only when the clone is genuinely busy: check its curre
 - **Password prompts are answerable — run them, don't hand them back.** Root goes through
   **`pkexec`**: the polkit agent's dialog takes the fingerprint where there is a reader and the
   password elsewhere. Say so before the call, which blocks until the user answers. One authorization
-  covers one `pkexec`, so batch root work into one `pkexec sh -c '…'`, with absolute paths, since
-  pkexec clears the environment. Not `sudo -A` on a host with a reader: PAM asks for the finger first,
-  sudo prints that only to a terminal, and the call hangs unseen. `sudo -A` (zenity, through
+  covers one `pkexec`, so batch root work into one `pkexec sh -c '…'`. pkexec runs it in root's home
+  directory with a minimal environment, so pass absolute paths (or `--keep-cwd`) and no variables.
+  Not `sudo -A` on a host with a reader: PAM asks for the finger first, sudo prints that only to a
+  terminal, and the call stalls unseen until the finger step times out. `sudo -A` (zenity, through
   `SUDO_ASKPASS`) is for a host with no polkit agent, and must sit in the *same* call as the command,
   since the credential does not cache between Bash calls. ssh puts its own prompts on the desktop
-  through `SSH_ASKPASS` (zenity), automatically. Headless and cron have no display; all of these are
-  no-ops there.
+  through `SSH_ASKPASS` (zenity), automatically. Headless and cron have no display: the askpass
+  prompts never appear, and pkexec has no agent to ask, so it fails.
 - **Runtimes are mise-managed** in `~/.config/mise/config.toml` — add one there and re-run
   `~/dotfiles/install` rather than installing by hand.
 - **Don't prepend `cd <path> &&` to every command.** The Bash tool starts in the primary working

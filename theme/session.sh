@@ -22,10 +22,16 @@ wal -n -i "${wallpaper}" || echo "theme: wal failed" >&2
 # bar hides that edge on the desktop, but the lock screen has no bar. Trimmed
 # in the background, and only when the wallpaper is newer than the copy.
 lock_source="${XDG_CACHE_HOME:-$HOME/.cache}/theme/lock-source.png"
+# Written beside it and renamed, so an interrupted trim never leaves a truncated
+# file that the -nt test would then keep.
 if [ ! -e "${lock_source}" ] || [ "${wallpaper}" -nt "${lock_source}" ]; then
     mkdir -p "${lock_source%/*}"
-    magick "${wallpaper}" -gravity south -background white -splice 0x1 \
-        -fuzz 5% -trim +repage "${lock_source}" &
+    partial="${lock_source%.png}.partial.png"
+    {
+        magick "${wallpaper}" -gravity south -background white -splice 0x1 \
+            -fuzz 5% -trim +repage "${partial}" &&
+            mv -f "${partial}" "${lock_source}"
+    } &
 fi
 
 # Whichever source was last applied, so a `theme.sh gtk` survives a logout
