@@ -17,6 +17,11 @@ font pango:monospace 10
 
 input type:keyboard xkb_layout us
 
+# Font DPI, hinting and antialiasing for X apps under XWayland. NixOS's
+# session wrapper merges ~/.Xresources before XWayland exists, so under Sway
+# that merge reaches nothing; xrdb's own connection starts XWayland.
+exec xrdb -merge ~/.Xresources
+
 # Sway draws the wallpaper; under i3, `wal -i` does.
 output * bg ~/.config/theme/wallpaper.jpg fill
 
