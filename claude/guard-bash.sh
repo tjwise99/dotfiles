@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse hook on Bash. Gates PR merges — it does not forbid them.
+# Tests: claude/test-guard-bash.sh
 #
 #   A real `gh pr merge`, a `gh api` merge/queue/auto-merge (GraphQL enqueuePullRequest,
 #   mergePullRequest, enablePullRequestAutoMerge; REST PUT pulls/N/merge; POST repos/o/r/merges),
