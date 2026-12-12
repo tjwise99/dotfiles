@@ -179,7 +179,8 @@ block interleaves `_alert` and `_lock` variants, so consecutive codepoints are
   i3 (for `set_from_resource`) and restarts polybar itself.
 - **Sway runs `exec_always` on `reload` too.** `theme.sh` reloads Sway (for
   `sway-colors`), so Sway starts `session.sh` with `exec`; with `exec_always`
-  the two would call each other forever. waybar re-reads its files on SIGUSR2.
+  the two would call each other forever. `theme.sh` restarts waybar, matching
+  it by command line since NixOS runs it as `.waybar-wrapped`.
 - dunst re-reads its config through `dunstctl reload`, in either session.
 - i3's border colours come from `set_from_resource` in `~/.config/i3/config`
   reading the generated `xresources`, which `theme.sh` merges with `xrdb`.
@@ -201,7 +202,7 @@ block interleaves `_alert` and `_lock` variants, so consecutive codepoints are
 
 Launched from `~/.config/i3/config` via `exec_always`, each with its own
 `pkill` guard so a restart replaces rather than stacks. `~/.config/sway/config`
-launches the two notifiers the same way, and waybar with `exec`:
+launches the two notifiers the same way; `theme.sh` starts waybar:
 
 | | |
 |---|---|

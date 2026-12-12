@@ -40,7 +40,10 @@ if [ -n "${SWAYSOCK:-}" ]; then
     # A reload re-reads sway-colors. Sway runs session.sh with exec, not
     # exec_always, so the reload does not re-run it and loop back here.
     swaymsg reload >/dev/null 2>&1 || true
-    pkill -USR2 -x waybar || true
+    # Matched by command line: NixOS's waybar runs as .waybar-wrapped, so a
+    # match on the name finds nothing and every run stacks another bar.
+    pkill -f '(^|/)waybar( |$)' || true
+    setsid waybar >/dev/null 2>&1 </dev/null &
 else
     xrdb -merge "$HOME/.config/theme/xresources"
     i3-msg reload >/dev/null 2>&1 || true

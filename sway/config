@@ -120,9 +120,8 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 # exec, not exec_always: theme.sh reloads Sway, and Sway re-runs exec_always
-# on reload, so session.sh would call itself in a loop.
+# on reload, so session.sh would call itself in a loop. theme.sh starts waybar.
 exec ~/.config/theme/session.sh
-exec waybar
 exec_always ~/.config/i3/network-notify.sh
 exec_always ~/.config/i3/battery-notify.sh
 exec opencloud

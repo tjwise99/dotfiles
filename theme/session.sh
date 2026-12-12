@@ -53,10 +53,14 @@ if [ -r "${XDG_STATE_HOME:-$HOME/.local/state}/theme/source" ]; then
     esac
 fi
 
-# Under X, theme.sh is what starts polybar, so the fallback has to start the
-# bar itself: a bar with stale colours beats no bar. Sway starts waybar from
-# its own config, so there the failure is only reported.
+# theme.sh is what starts the bar, so the fallback has to start it itself: a
+# bar with stale colours beats no bar, and the failure is worth seeing rather
+# than inferring from an empty screen.
 "$HOME/.config/theme/theme.sh" "${source}" || {
-    echo "theme: ${source} failed to render" >&2
-    [ -n "${WAYLAND_DISPLAY:-}" ] || "$HOME/.config/polybar/launch.sh"
+    echo "theme: ${source} failed to render — starting the bar unthemed" >&2
+    if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+        setsid waybar >/dev/null 2>&1 </dev/null &
+    else
+        "$HOME/.config/polybar/launch.sh"
+    fi
 }
