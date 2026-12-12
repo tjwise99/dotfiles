@@ -26,11 +26,6 @@
     ~/.config/sway: sway
     ~/.config/hypr: hypr
 
-    # A fixed path in $HOME rather than a directory. Font DPI and hinting for X
-    # apps under XWayland, which sway/config merges at login; hand-written
-    # rather than rendered from theme/, since it is a display fact.
-    ~/.Xresources: x/Xresources
-
     # The desktop-only part of the shell. zsh/zshrc sources this if the file is
     # there, so the WSL box gets the same zshrc and simply never finds it.
     ~/.config/zsh/x.zsh: zsh/zshrc.x

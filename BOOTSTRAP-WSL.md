@@ -189,7 +189,7 @@ prepending after `~/.zshenv` has set the order.
 
 - No `~/.config/zsh/x.zsh`, so no `fixWindows` alias. That file is
   deployed by the desktop profile alone and `zsh/zshrc` tests for it.
-- No theme, Sway, waybar or Xresources links. Those are desktop-profile links,
+- No theme, Sway or waybar links. Those are desktop-profile links,
   and this host has no desktop session of its own. `clip` is linked here too,
   and uses `clip.exe`.
 - History starts empty. `~/.zhistory` is per-machine and never synced.

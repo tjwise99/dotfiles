@@ -126,10 +126,6 @@ not by reading the default. Do not delete it as redundant.
 A window still has to be **restarted once** to pick up a change to this key
 itself, since the running process was launched under the old config.
 
-X apps under XWayland take their font DPI and hinting from `~/.Xresources`,
-which `sway/config` merges at login. It is hand-written rather than rendered
-here, since it is a display fact rather than a colour.
-
 ## Adding a source
 
 Write a `from_x()` returning the same keys and register it in `SOURCES`.

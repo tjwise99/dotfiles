@@ -11,11 +11,6 @@ set $right l
 
 focus_follows_mouse no
 
-# Font DPI, hinting and antialiasing for X apps under XWayland. NixOS's
-# session wrapper merges ~/.Xresources before XWayland exists, so under Sway
-# that merge reaches nothing; xrdb's own connection starts XWayland.
-exec xrdb -merge ~/.Xresources
-
 output * bg ~/.config/theme/wallpaper.jpg fill
 
 # Locking: hyprlock checks the fingerprint in parallel with the password.
