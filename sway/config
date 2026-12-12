@@ -105,9 +105,9 @@ bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
 bindsym $mod+Shift+c reload
-# Sway has no in-place restart. This re-renders the theme, which reloads Sway
-# and restarts waybar, so a dead bar comes back from the keyboard.
-bindsym $mod+Shift+r exec ~/.config/theme/theme.sh "$(cat ~/.local/state/theme/source)"
+# Sway has no in-place restart. This re-runs the login's theme step, which
+# reloads Sway and restarts waybar, so a dead bar comes back from the keyboard.
+bindsym $mod+Shift+r exec ~/.config/theme/session.sh
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway? This ends your Wayland session.' -B 'Yes, exit Sway' 'swaymsg exit'
 
 mode "resize" {

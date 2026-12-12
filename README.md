@@ -16,8 +16,8 @@ nixos) and applies `profiles/base.conf.yaml`, then `profiles/desktop.conf.yaml` 
 then that host's own profile. Override with `DOTFILES_HOST=nixos ./install`.
 Pass `--dry-run` to see every link it would make without touching anything.
 
-The desktop links are keyed on having a display rather than on the distro, so the laptop keeps one
-declaration of its desktop across hosts. A copy per host would be two lists that can disagree with
+The desktop links are one profile applied to every nixos host, so the laptops keep one
+declaration of their desktop. A copy per host would be two lists that can disagree with
 nothing comparing them.
 
 `./install --packages` additionally installs what [Packages](#packages) declares. That is the step
