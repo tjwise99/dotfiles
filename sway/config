@@ -28,6 +28,13 @@ exec swayidle -w \
     lock 'pidof hyprlock || hyprlock &' \
     before-sleep 'loginctl lock-session'
 
+# Sway handles the lid while it runs, so the lock is up and waiting on the
+# fingerprint sensor before the suspend starts. The inhibitor ends with the
+# session, which hands the lid back to logind for i3.
+exec systemd-inhibit --what=handle-lid-switch --who=sway \
+    --why='lid-close.sh locks before suspending' sleep infinity
+bindswitch --locked lid:on exec ~/.config/sway/lid-close.sh
+
 bar {
     position top
     status_command while date +'%a %d %b  %H:%M'; do sleep 30; done
