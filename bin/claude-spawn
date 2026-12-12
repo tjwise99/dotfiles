@@ -19,7 +19,7 @@ dir=$(cd "$dir" && pwd)
 
 # tmux treats '.' and ':' in a target as separators, so they cannot appear in a name.
 name=${2:-$(basename "$dir")}
-name=$(printf %s "$name" | tr '.:' '--')
+name=$(printf %s "$name" | tr '.:' '-')
 
 # '=' makes the match exact; a bare name matches by prefix.
 if tmux has-session -t "=$name" 2>/dev/null; then

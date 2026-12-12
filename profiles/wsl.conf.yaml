@@ -7,12 +7,8 @@
 # genuinely lacks is X, and nothing in base needs it. A line arriving here has to
 # argue that it does.
 #
-# claude-lead.service argues it: it exists because this host has no desktop
-# session. On a graphical host the owner opens a terminal and runs claude there,
-# and the session manager is what restarts it after a login. WSL has no login
-# to hang that on: the distro boots when Windows calls it, and a unit started
-# by the user manager is the only thing that runs then. A graphical host has no
-# use for the unit, and base would enable a tmux session on every laptop boot.
+# claude-lead.service argues its place in BOOTSTRAP-WSL.md section 9: this host has no
+# desktop session to start a terminal from.
 #
 # ~/.bashrc used to be the exception. It went when bash stopped being a shell
 # this repo configures: zsh is the login shell everywhere, ~/.zshenv reaches the

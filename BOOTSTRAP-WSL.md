@@ -209,7 +209,7 @@ sessions are spawned. Four pieces:
 | --- | --- |
 | `bin/claude-spawn` | Linked to `~/.local/bin/claude-spawn` by the base profile. `claude-spawn <dir> [name]` starts a detached tmux session `name` (default: the basename of `dir`) with `dir` as its working directory, running `zsh -lic claude`, and prints its `tmux attach -t <name>` command. An existing session of that name is left alone and said so. A `dir` that does not exist is refused. |
 | `systemd/claude-lead.service` | A user unit, linked by `profiles/wsl.conf.yaml` and enabled by `systemd/enable-lead.sh`. Runs `claude-spawn ~ lead` at boot. `KillMode=process` leaves the tmux server running after the start; `systemctl --user stop claude-lead` kills only the `lead` session. |
-| User linger | `loginctl enable-linger "$USER"` — lets the user manager, and so the unit, start at boot with no login. Already on for this host; check with `loginctl show-user "$USER" -p Linger`. |
+| User linger | `systemd/enable-lead.sh` runs `loginctl enable-linger "$USER"`, which lets the user manager, and so the unit, start at boot with no login. It warns if linger cannot be enabled. |
 | `claude/settings.json` | An allow rule for `Bash(claude-spawn:*)`, so the lead spawns sessions without a permission prompt. |
 
 `./install` does the Linux side. The one Windows-side step is that WSL only boots
@@ -218,13 +218,24 @@ a Task Scheduler task at logon does. Find the distro name with `wsl -l -q`, then
 paste once into PowerShell on Windows:
 
 ```powershell
-$a = New-ScheduledTaskAction -Execute 'wsl.exe' -Argument '-d <distro> --exec /bin/true'
+$a = New-ScheduledTaskAction -Execute 'wsl.exe' -Argument '-d <distro> --exec sleep infinity'
 $t = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
-Register-ScheduledTask -TaskName 'WSL boot' -Action $a -Trigger $t
+$s = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero)
+Register-ScheduledTask -TaskName 'WSL boot' -Action $a -Trigger $t -Settings $s
 ```
 
-`--exec /bin/true` starts the distro, and with it the user manager and the unit,
-then exits; the VM stays up while the unit's tmux server runs.
+`wsl.exe` starts the distro, and with it the user manager and the unit.
+`sleep infinity` keeps a WSL client attached, because a distro with no client
+shuts down after its idle timeout, tmux server or not. The task runs in the
+background with no time limit and no window of its own to close.
+
+**Unverified.** Windows interop is broken inside the session that wrote this, so
+the keep-alive could not be measured. Until the owner runs the task, waits past
+the idle timeout, and sees `lead` in `tmux ls` from a fresh terminal, treat it as
+a design, not a fact.
+
+Nothing restarts the session if Claude exits; the tmux session ends with it.
+`systemctl --user restart claude-lead` brings it back.
 
 Use it:
 

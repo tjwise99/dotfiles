@@ -7,7 +7,8 @@ RemainAfterExit=yes
 # Absolute path: the user manager's PATH does not include ~/.local/bin.
 ExecStart=%h/.local/bin/claude-spawn %h lead
 # Stopping the unit ends the lead session only.
-ExecStop=/usr/bin/tmux kill-session -t =lead
+# tmux comes from apt, at /usr/bin. The leading - ignores a session already gone.
+ExecStop=-/usr/bin/tmux kill-session -t =lead
 # tmux forks its server out of ExecStart, into this unit's cgroup. The default
 # KillMode would take the server, and every other session on it, down with the
 # unit on stop.

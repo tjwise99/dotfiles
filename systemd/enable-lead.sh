@@ -8,6 +8,11 @@ if ! systemctl --user show-environment >/dev/null 2>&1; then
     exit 0
 fi
 
+# Linger lets the user manager, and so the unit, start at boot with no login.
+if ! loginctl enable-linger "$USER" 2>/dev/null; then
+    echo "WARNING: could not enable linger — claude-lead will not start at boot" >&2
+fi
+
 systemctl --user daemon-reload
 systemctl --user enable --now claude-lead.service
 systemctl --user status claude-lead.service --no-pager | sed -n '1,3p'
