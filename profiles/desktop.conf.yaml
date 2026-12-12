@@ -1,4 +1,4 @@
-# Links for a host with an X server. The test is whether the config is useless
+# Links for a host with a display server (X or Wayland). The test is whether the config is useless
 # without one — not whether it reads like a desktop thing. ranger and htop read
 # that way and live in base.conf.yaml, because they work over ssh and under WSL.
 #
@@ -24,6 +24,8 @@
     ~/.config/theme: theme
     ~/.config/i3: i3
     ~/.config/polybar: polybar
+    ~/.config/sway: sway
+    ~/.config/hypr: hypr
 
     # Not directories: these two live at fixed paths in $HOME. .Xresources is
     # hand-written (Xft DPI) rather than rendered from theme/ — i3 merges it at
