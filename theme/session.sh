@@ -18,10 +18,18 @@ wal -i "${wallpaper}" || echo "theme: wal failed" >&2
 # xss-lock locks with `betterlockscreen --lock blur`, which shows a blank screen
 # until `-u` has pre-rendered the wallpaper into its cache. Rendering takes
 # seconds and this runs on every i3 reload, so it re-renders in the background
-# only when the wallpaper is newer than the cached lock image.
+# only when the wallpaper is newer than the cached lock image. It renders from a
+# copy with any uniform white bottom edge trimmed: the bar hides that edge on
+# the desktop, but the lock screen has no bar.
 lock_image="${XDG_CACHE_HOME:-$HOME/.cache}/betterlockscreen/current/lock_blur.png"
+lock_source="${XDG_CACHE_HOME:-$HOME/.cache}/theme/lock-source.png"
 if [ ! -e "${lock_image}" ] || [ "${wallpaper}" -nt "${lock_image}" ]; then
-    betterlockscreen -u "${wallpaper}" >/dev/null &
+    mkdir -p "${lock_source%/*}"
+    {
+        magick "${wallpaper}" -gravity south -background white -splice 0x1 \
+            -fuzz 5% -trim +repage "${lock_source}" &&
+            betterlockscreen -u "${lock_source}" >/dev/null
+    } &
 fi
 
 # Whichever source was last applied, so a `theme.sh gtk` survives a logout
