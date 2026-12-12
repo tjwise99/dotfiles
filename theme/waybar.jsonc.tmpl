@@ -33,12 +33,14 @@
   "disk#root": {
     "path": "/",
     "interval": 60,
-    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {free}"
+    "unit": "GiB",
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {specific_free:0.0f} GB"
   },
   "disk#home": {
     "path": "/home",
     "interval": 60,
-    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {free}"
+    "unit": "GiB",
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {specific_free:0.0f} GB"
   },
   "custom/power-profile": {
     "exec": "~/.config/polybar/power-profile.sh show '<span color=\"@glyph@\" size=\"12pt\">󰾆 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰾅 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰓅 </span>'",
@@ -52,7 +54,7 @@
   },
   "memory": {
     "interval": 5,
-    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {avail:0.2f} GB"
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {avail:0.2f} GiB"
   },
   "network#eth": {
     "interface": "en*",
