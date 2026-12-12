@@ -7,10 +7,10 @@ RemainAfterExit=yes
 # A folder of its own, not ~: Claude Code never saves workspace trust for the home directory.
 ExecStartPre=/bin/mkdir -p %h/claude-lead
 # Absolute path: the user manager's PATH does not include ~/.local/bin.
-ExecStart=%h/.local/bin/claude-spawn %h/claude-lead lead
+ExecStart=%h/.local/bin/claude-spawn %h/claude-lead wsl-lead-dispatcher
 # Stopping the unit ends the lead session only.
 # tmux comes from apt, at /usr/bin. The leading - ignores a session already gone.
-ExecStop=-/usr/bin/tmux kill-session -t =lead
+ExecStop=-/usr/bin/tmux kill-session -t =wsl-lead-dispatcher
 # tmux forks its server out of ExecStart, into this unit's cgroup. The default
 # KillMode would take the server, and every other session on it, down with the
 # unit on stop.
