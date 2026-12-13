@@ -53,7 +53,7 @@ The group takes effect on next login.
 ## 3. Make zsh the login shell
 
 Bash is not configured by this repo — there is no `~/.bashrc` — so a login shell that is not zsh
-gets only what `~/.profile` sets. Switch before the first switch of Home Manager.
+gets only what `~/.profile` sets. Change the login shell before the first Home Manager switch.
 
 ```sh
 chsh -s "$(command -v zsh)"
