@@ -4,11 +4,12 @@ description: >-
   Design before any ticket or code. Invoke whenever a request changes how something is shaped —
   take stock and condense, consolidate duplicates, clean up, simplify, restructure, reorganise,
   redesign, or add a subsystem or tool — and whenever a ticket asks for a structure nobody has
-  designed yet. The main thread is the architect: it designs the target from a stock-take in
-  conversation with the human, asking each decision as it surfaces, one question at a time; the
-  agreed design is drawn as C4 Before/After views in a tabbed page; independent reads check it for
-  holes and overbuild; only then is the ticket written from the approved design and handed to
-  /work-ticket. Not for a ticket whose design is already settled — that goes to /work-ticket.
+  designed yet. The main thread is the architect: the stock-take is published first as a tabbed
+  page of C4 Before views, and the target is designed against that page in conversation with the
+  human, one question at a time, each answer drawn into the page's After views as it lands;
+  independent reads check it for holes and overbuild; only then is the ticket written from the
+  approved design and handed to /work-ticket. Not for a ticket whose design is already settled —
+  that goes to /work-ticket.
 ---
 
 # Design first
@@ -29,14 +30,22 @@ rulings, the conversation — would be relayed and lost in the relay. A minor fo
 only because the brief for it is small: the typed engineering agent is spawned with the request, the
 human's rulings and the premises that fork needs.
 
-**Design is a conversation with the human, not a document handed to them.** Every decision that is
+**Design is a conversation with the human, worked on a page they can see.** Every decision that is
 the human's — scope, anything irreversible, a bound the tree already sets that would move, and
 whatever the engineering agent cannot settle from the tree — is asked in the conversation the moment
 it surfaces: one question, its honest pros and cons in prose, a lean,
 then stop and wait for the answer. Design continues only on the answer. A decision is never filed in
 the page, in a list of open questions, or behind a "shall I draw it?" — a page or list that holds an
-unanswered decision is the failure this rule exists to stop. Nothing is drawn, built or published
-while a decision the design depends on is unanswered; when unsure whether a fork is minor, it is not.
+unanswered decision is the failure this rule exists to stop. No After view is drawn and nothing is
+built while a decision it depends on is unanswered; when unsure whether a fork is minor, it is not.
+
+**The shape is shown, never narrated.** The question and its trade go in the conversation; the
+structure they are about goes in the page. The Before views exist from the first message the human
+sees, so each question points at the view it changes. When the human asks how something is built
+today — what a file is for, how two parts relate — the answer is a view or a note added to the
+page and republished, with one line in the conversation saying where; never an ASCII diagram or
+paragraphs of structure in the chat. A structural question the human has to ask is a sign the
+Before views are missing something: draw it.
 
 ## 1. Take stock
 
@@ -44,6 +53,12 @@ Fan out read-only recon (one agent per slice, the agent whose expertise fits) fo
 design needs**: what exists, who calls what, where things duplicate or conflict, which documents
 already decide something, and what each piece costs. This is input to the design, not a deliverable to
 the human — no findings dump, no question list. Each recon agent writes its findings to a file.
+
+Then the lead draws the **Before** views from the recon — L1, L2, and an L3 for each container the
+request touches — with today's headline counts and inventory, and publishes the page (§5). That
+page, with a short line saying what stands out in it, is the human's first sight of the stock-take,
+and it is where the design is worked from here on. It is published before the first question is
+asked.
 
 ## 2. Design it
 
@@ -71,10 +86,11 @@ And it holds itself to these, every time:
   the code — this repo's and any system it relies on — not list what you have not looked at. An
   unknown reaches the human only when no file, command or test available here can settle it.
 
-**The deliverable is the design page itself** (§5 says what it must show), drawn only once the
-decisions it depends on are answered in conversation. It is one HTML file that is the
-design record for the life of the design: every revision is made in it directly and republished, never
-re-derived from another document. It holds:
+**The deliverable is the design page itself** (§5 says what it must show), the one published in §1.
+Each answer the human gives goes into it at once — the ruling into the rulings tab, the change into
+the After views — and the page is republished before the next question, so the target grows in
+view. It is one HTML file that is the design record for the life of the design: every revision is
+made in it directly and republished, never re-derived from another document. It holds:
 
 - C4 views drawn by hand as inline SVG (§5 says how), each in a **Before**
   version (today) and an **After** version (the target): the L1 context, the L2 containers, and one
@@ -109,7 +125,8 @@ re-derived from another document. It holds:
 
 ## 3. The human sees it first
 
-The page goes to the human **before any review**. The human catches premise errors on sight — a wrong
+The human has had the page since §1; once the last decision is answered, they read the finished After
+**before any review**. The human catches premise errors on sight — a wrong
 reading of what was asked, a constraint that should not be one — and no reviewer working from the same
 premises can. Reviewing a design whose premise is wrong spends a round on the wrong thing. Each premise
 correction is made in the page, which is republished.
@@ -129,8 +146,8 @@ that needs the human's call is asked in the conversation, one at a time, before 
 
 ## 5. The page
 
-The agreed design reaches the human as **an artifact page**; the decisions behind it reached them as
-questions in the conversation first. The page shows:
+The design is worked on **an artifact page**, opened at §1 with the Before views and filled in as
+each decision lands; the decisions themselves are asked in the conversation. The page shows:
 
 - **real C4, drawn by hand**: L1 context, L2 containers, L3 components, each laid out by hand as
   inline SVG in C4's notation (Person, System, Container, Component, boundaries, labelled
@@ -144,8 +161,10 @@ questions in the conversation first. The page shows:
 - **one tab per view or concern**, and a final tab with the rulings;
 - the inventory tables are designed, not dumped: each row is a name, its job, and its verdict.
 
-A `ui-designer` pass sets the page's visual hierarchy before it is published. The page is the design
-record of what was agreed; the conversation is where it was agreed.
+Until the first decision lands, the After toggle shows the Before views with a note that nothing is
+decided yet. A `ui-designer` pass sets the page's visual hierarchy once, on the first publish; later
+republishes keep it. The page is the design record of what was agreed; the conversation is where it
+was agreed.
 
 If drawing the page surfaces a new fork, stop drawing and ask it in the conversation. Each answer goes
 into the page, and the page is republished.
