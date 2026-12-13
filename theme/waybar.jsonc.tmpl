@@ -126,23 +126,9 @@
   },
   "clock": {
     "interval": 30,
-    "tooltip-format": "<tt>{calendar}</tt>",
-    "calendar": {
-      "mode": "month",
-      "weeks-pos": "right",
-      "format": {
-        "months": "<span color='@accent@'>{}</span>",
-        "weekdays": "<span color='@muted@'>{}</span>",
-        "days": "<span color='@fg@'>{}</span>",
-        "today": "<span color='@accent@'><b><u>{}</u></b></span>",
-        "weeks": "<span color='@muted@'>{}</span>"
-      }
-    },
-    "actions": {
-      "on-click-right": "mode",
-      "on-scroll-up": "shift_up",
-      "on-scroll-down": "shift_down"
-    },
+    "tooltip": false,
+    "on-click": "alacritty -e calcure",
+    "format-alt-click": "click-right",
     "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%H:%M}",
     "format-alt": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%a %Y-%m-%d %H:%M}"
   }
