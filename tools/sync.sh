@@ -36,20 +36,6 @@ fail() {
     exit 1
 }
 
-# Removing a submodule, by this script's rebase or a manual pull, leaves its
-# checkout behind, and `git add -A` would stage it as a gitlink with no
-# .gitmodules entry. Before the add, so any run clears the last one's. Only when
-# nothing tracks it: a host still on a tree that has the submodule keeps it.
-# Delete once every host has synced past the dotbot retirement.
-for retired in dotbot-plugins/dotbot-asdf dotbot \
-    zsh/plugins/powerlevel10k zsh/plugins/zsh-syntax-highlighting \
-    zsh/plugins/zsh-autosuggestions zsh/plugins/zsh-history-substring-search \
-    zsh/plugins/zsh-completions; do
-    if [ -d "${retired}" ] && [ -z "$(git ls-files -- "${retired}")" ]; then
-        rm -rf "${retired}"
-    fi
-done
-
 if [ -n "$(git status --porcelain)" ]; then
     git add -A
     scope="$(git diff --cached --name-only | cut -d/ -f1 | sort -u | paste -sd, -)"
