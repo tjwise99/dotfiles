@@ -13,10 +13,11 @@ timer never fires. Check inside the distro:
 systemctl --user show-environment >/dev/null 2>&1 && echo on || echo off
 ```
 
-If off:
+If off, add it to `/etc/wsl.conf` rather than replacing the file: Ubuntu keeps
+`[user] default=<you>` there, and losing that line starts the distro as root.
 
 ```sh
-printf '[boot]\nsystemd=true\n' | sudo tee /etc/wsl.conf
+grep -q '^systemd=true' /etc/wsl.conf 2>/dev/null || printf '\n[boot]\nsystemd=true\n' | sudo tee -a /etc/wsl.conf
 ```
 
 then from **Windows**: `wsl --shutdown`, and reopen the distro. This is a real
@@ -32,11 +33,14 @@ Terminal → Settings → your Ubuntu profile → Appearance → Font face.
 
 ## 2. Packages the switch cannot install
 
-Four apt packages, because everything else comes from the Home Manager switch:
+Five apt packages, because everything else comes from the Home Manager switch:
 
 ```sh
-sudo apt install git zsh nix-bin nix-setup-systemd
+sudo apt install git zsh nix-bin nix-setup-systemd build-essential
 ```
+
+`build-essential` is there because nvim-treesitter's `:TSUpdate` needs a C compiler and the Nix
+profile ships none.
 
 The Nix package does not finish its own setup. Initialise the store, turn on flakes, start the
 daemon, and join the group that gates its socket:
@@ -49,6 +53,14 @@ getent group nix-users && sudo usermod -aG nix-users "$USER"
 ```
 
 The group takes effect on next login.
+
+The Nix installer's user tmpfiles rule needs two directories that only root can create. The rule
+ships with `nix-setup-systemd`, so every login from here on fails until they exist, and the first
+switch exits 73:
+
+```sh
+sudo install -d -m 0755 -o "$USER" "/nix/var/nix/profiles/per-user/$USER" "/nix/var/nix/gcroots/per-user/$USER"
+```
 
 ## 3. Make zsh the login shell
 
@@ -76,7 +88,7 @@ Lets the user manager, and so every Home Manager user unit, start at boot with n
 root, so Home Manager cannot do it:
 
 ```sh
-loginctl enable-linger "$USER"
+sudo loginctl enable-linger "$USER"
 ```
 
 ## 5. Clone
@@ -91,14 +103,7 @@ git clone https://github.com/tjwise99/WiseOS.git ~/code/WiseOS
 
 ## 6. Home Manager
 
-The Nix installer's user tmpfiles rule needs two directories that only root can create. Without
-them `systemd-tmpfiles --user` fails at login and the first switch exits 73:
-
-```sh
-sudo install -d -m 0755 -o $USER /nix/var/nix/profiles/per-user/$USER /nix/var/nix/gcroots/per-user/$USER
-```
-
-Then one switch installs every tool and makes every link into `~/dotfiles`. A fresh box has no
+One switch installs every tool and makes every link into `~/dotfiles`. A fresh box has no
 `home-manager` command yet, so the first one runs it through `nix run`; every later one is
 `home-manager switch -b hm-backup --flake ~/code/WiseOS#wsl`:
 
