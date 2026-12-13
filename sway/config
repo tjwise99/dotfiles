@@ -15,22 +15,11 @@ output * bg ~/.config/theme/wallpaper.jpg fill
 
 # Locking: hyprlock checks the fingerprint in parallel with the password.
 # Locks go through logind, so every path reaches the same locker.
-# pidof keeps a second lock request from stacking a second hyprlock; the
-# trailing & lets swayidle return while the screen stays locked. After 10 idle
-# minutes it locks and turns the screen off.
+# Idle locking is swayidle.service, configured in swayidle.conf beside this file.
 bindsym $mod+Shift+x exec loginctl lock-session
-exec swayidle -w \
-    timeout 600 'loginctl lock-session' \
-    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-    lock 'pidof hyprlock || hyprlock &' \
-    before-sleep 'loginctl lock-session'
 
 # Sway handles the lid while it runs, so the lock is up before the suspend
-# starts. The inhibitor is held by a swaymsg that exits when Sway shuts down,
-# which hands the lid back to logind.
-exec systemd-inhibit --what=handle-lid-switch --who=sway \
-    --why='lid-close.sh locks before suspending' \
-    swaymsg -t subscribe '["shutdown"]'
+# starts. lid-inhibit.service holds the lid inhibitor for the session.
 bindswitch --locked lid:on exec ~/.config/sway/lid-close.sh
 
 default_border pixel
@@ -100,9 +89,9 @@ bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
 bindsym $mod+Shift+c reload
-# Sway has no in-place restart. This re-runs the login's theme step, which
-# reloads Sway and restarts waybar, so a dead bar comes back from the keyboard.
-bindsym $mod+Shift+r exec ~/.config/theme/session.sh
+# Sway has no in-place restart. This re-runs the theme step, which re-renders
+# the configs and reloads Sway, dunst and waybar.
+bindsym $mod+Shift+r exec systemctl --user restart theme
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway? This ends your Wayland session.' -B 'Yes, exit Sway' 'swaymsg exit'
 
 mode "resize" {
@@ -117,15 +106,5 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
-# exec, not exec_always: theme.sh reloads Sway, and Sway re-runs exec_always
-# on reload, so session.sh would call itself in a loop. theme.sh starts waybar.
-exec ~/.config/theme/session.sh
-exec_always ~/.config/sway/network-notify.sh
-exec_always ~/.config/sway/battery-notify.sh
-exec opencloud
-
-# Wayland has no window types, so the calendar is floated by name.
-for_window [app_id="gsimplecal"] floating enable, move position 1682 875
-
-# Window border colours, rendered by theme.sh.
+# Window border colours, rendered by theme/render.py.
 include ~/.config/theme/sway-colors

@@ -10,8 +10,6 @@
 # wrong thing to watch: `ip monitor` says the same thing under NetworkManager,
 # iwd, or a hand-run dhcpcd.
 
-pkill -f "ip -o monitor link address" 2>/dev/null
-
 ip -o monitor link address 2>/dev/null | awk '
     # Address gained or lost. Carries the address itself, which is the part
     # actually worth reading off a notification.
