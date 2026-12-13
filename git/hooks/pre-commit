@@ -13,7 +13,7 @@ set -uo pipefail
 export PATH="${HOME}/.nix-profile/bin:/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}/bin:${HOME}/.local/bin:${PATH}"
 
 if ! command -v gitleaks >/dev/null 2>&1; then
-    echo "pre-commit: gitleaks not found — run ~/dotfiles/install" >&2
+    echo "pre-commit: gitleaks not found — it is installed by home-manager switch (WiseOS home/wise.nix)" >&2
     exit 1
 fi
 

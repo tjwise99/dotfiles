@@ -1,43 +1,33 @@
 # dotfiles
 
-Config, Claude Code setup, and notes for a WSL box and NixOS laptops. Deployed with
-[Dotbot](https://github.com/anishathalye/dotbot): everything tracked here is symlinked into place,
-so the deployed file *is* the repo file and the two can never drift.
+Config, Claude Code setup, and notes for a WSL box and NixOS laptops. This repo holds the files;
+[WiseOS](https://github.com/tjwise99/WiseOS) holds the Nix that installs every tool and makes every
+link. Home Manager links each tracked file into place with an out-of-store symlink, so the deployed
+file *is* the repo file and the two can never drift.
 
 ## Bootstrap
 
+Clone it, then switch WiseOS. The links appear on the switch:
+
 ```sh
-git clone --recursive git@github.com:tjwise99/dotfiles.git ~/dotfiles
-cd ~/dotfiles && ./install
+git clone git@github.com:tjwise99/dotfiles.git ~/dotfiles
 ```
 
-`./install` detects the host (`microsoft` in `/proc/version` → wsl; `ID` in `/etc/os-release` →
-nixos) and applies `profiles/base.conf.yaml`, then `profiles/desktop.conf.yaml` on nixos,
-then that host's own profile. Override with `DOTFILES_HOST=nixos ./install`.
-Pass `--dry-run` to see every link it would make without touching anything.
-
-The desktop links are one profile applied to every nixos host, so the laptops keep one
-declaration of their desktop. A copy per host would be two lists that can disagree with
-nothing comparing them.
-
-`./install --packages` additionally installs what [Packages](#packages) declares. That is the step
-that needs root, so it is opt-in and every other step stays runnable unattended — but on a
-genuinely fresh WSL box it is not optional: cargo builds need a compiler, which is one of the
-packages.
+A laptop then runs `sudo nixos-rebuild switch --flake ~/code/WiseOS`; the WSL box runs
+`home-manager switch -b hm-backup --flake ~/code/WiseOS#wsl`. What each link points at, and what
+else a switch installs, is declared in WiseOS' `home/wise.nix` and the host modules beside it, not
+here.
 
 Bringing up a WSL box has prerequisites that live on the Windows side and a first-run order that
 matters: [`BOOTSTRAP-WSL.md`](BOOTSTRAP-WSL.md), which also covers the always-on Claude lead
-session (section 9).
+session.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `profiles/` | The manifest — what gets linked where, per host |
-| `packages/` | What each host installs from its own package manager |
 | `shell/`, `zsh/`, `git/`, `gh/` | Shell and tool config |
 | `nvim/` | NvChad-based Neovim config, vendored from upstream |
-| `zsh/plugins/` | Submodules. Prompt and zsh plugins, pinned so both hosts match |
 | `claude/` | `CLAUDE.md`, agents, skills, commands |
 | `notes/` | `lessons/`, `PROJECT_PLAYBOOK.md` |
 | `local/` | Gitignored. Keys and machine-specific config |
@@ -45,78 +35,8 @@ session (section 9).
 ## local/
 
 Secrets and anything that differs per machine live in `local/`, which is never tracked. Keys are
-cheap to regenerate, so they are deliberately not synced — a fresh `./install` gives you a working
+cheap to regenerate, so they are deliberately not synced — a fresh switch gives you a working
 environment with the credentials left to fill in.
-
-## Toolchain
-
-Runtimes are managed by [mise](https://mise.jdx.dev) and declared once, in `asdf/mise-config.toml`,
-linked to `~/.config/mise/config.toml`. `./install` installs a pinned, checksum-verified mise binary
-into `~/.local/bin` (`asdf/install-mise.sh`), then runs `mise install` — so a fresh machine gets a
-working toolchain, not just config pointing at one. Runtimes arrive as prebuilt upstream binaries,
-never compiled. The directory is named `asdf/` for history; it holds the toolchain scripts.
-
-Add a runtime by naming it in `asdf/mise-config.toml` and re-running `./install`. A repository's own
-`mise.toml` overrides these versions inside it: interactive zsh runs `mise activate`, so `cd` into
-the repository changes `node --version`, and `cd` out restores the global one. `mise activate` also
-keeps mise's shims directory on PATH as the auto-install path: the active versions resolve ahead of
-it, and a pin that was bumped but not installed installs on first use of the tool. A tool's first
-install on a host still needs one `mise install`.
-
-`asdf/verify-tools.sh` fails the install if any declared tool is missing, or if mise lists no global
-tools at all: `mise install` exits 0 when it read no config, which would otherwise leave a machine
-with no runtimes while reporting success.
-
-`asdf/install-mise.sh` pins the mise version and the sha256 of its linux-x64 binary. To bump it, set
-`VERSION` and copy the `mise-v<VERSION>-linux-x64` line from that release's `SHASUMS256.txt`.
-
-Python is owned by mise, not by the distro: `python` in `asdf/mise-config.toml` is a prebuilt
-interpreter, and the bare `python3` that mason and every shebang look for resolves to it.
-
-Shadowing the distro `python3` is safe here for a reason worth writing down, because it is not
-visible from the shebangs: `packages/resolve.py`, `tools/check-manifest.py` and Dotbot's own
-launcher each prepend `dotbot/lib/pyyaml/lib` to `sys.path`. They need *a* Python 3.7+, never the
-host's, and never PyYAML installed anywhere. A consumer added later that imports a third-party
-module without vendoring it is what would break, and nothing here would catch it.
-
-mise carries the language runtimes and the editor. CLI tools are tier 0, built by Nix from
-[WiseOS](https://github.com/tjwise99/WiseOS)' `home/wise.nix` — a flake lock pins a version as well
-as `mise-config.toml` does, without compiling it on every fresh box. mise's tool directories sit
-ahead of Nix on PATH (`shell/env.sh`), so a tool pinned in both answers mise.
-
-## Packages
-
-`packages/manifest.yaml` names what each host installs from its own package manager, in tiers by who
-owns the tool:
-
-| Tier | Owner | Cross-host |
-| --- | --- | --- |
-| 0 | Nix, via [WiseOS](https://github.com/tjwise99/WiseOS)' `home/wise.nix` | One build everywhere; no package names here at all |
-| 1 | mise, via `asdf/mise-config.toml` | One pinned version everywhere; no package names here at all |
-| 2 | `shared:` in the manifest | The same tool under two names |
-
-Tier 2 is the only place a package name is written per host, which is why the design pushes work
-up out of it rather than across into a bigger table. Tier 0 is what a tool declared per-distro cannot do:
-follow a machine with no distro package manager to declare it to. `shared:` is down to the
-bootstrap set as a result.
-
-**A tool leaves tiers 1-3 only after every host that needs it can get it from tier 0.** Removing a
-row reaches the other host within 20 minutes of a commit, and a host not yet running Home Manager
-has nothing to supply the replacement.
-
-`packages/sync-packages.sh` expands the list and hands it whole to `apt-get`. It
-resolves nothing, orders nothing and removes nothing.
-
-`packages/resolve.py --verify` checks both directions. Declared-but-absent asks whether a package is
-present at all, not whether it was installed by name: a package that arrived as another's
-dependency is present but absent from `apt-mark showmanual`. The undeclared
-direction is measured over explicit installs only, against `packages/baseline-<host>.txt` — the
-untriaged set that predates the manifest, recorded so the check reports what was installed since
-rather than everything the image shipped. It fails when that file is absent rather than silently
-running half of what it claims to.
-
-An entry with no name for a supported host must say `unavailable` and why. A missing column is an
-error: a resolver that drops what it does not recognise reports success over whatever survived.
 
 ## Neovim
 
@@ -142,10 +62,9 @@ Two things do not install themselves on first launch:
 | Step | Command | Notes |
 | --- | --- | --- |
 | Plugins | `:Lazy restore` | Bootstraps itself; treesitter compiles its 34 parsers on the first start |
-| LSP, formatters, debuggers | `:MasonToolsInstall` | 40 tools, and the slowest step by a wide margin |
+| LSP, formatters, debuggers | `:MasonToolsInstallSync` | 40 tools, and the slowest step by a wide margin |
 
-Mason is what pulls in the runtime dependencies the rest of this file already provides: node and go
-and cargo from mise, a C compiler from `build-essential`, and a `python3` from mise that can build a venv.
+Mason pulls its tools in over the runtimes Home Manager installs (node, go, python).
 
 The clangd config is upstream's and is left as-is. It only attaches inside a project holding a
 `.clangd-docker` marker, so on a host with no such project it is inert rather than wrong.
@@ -156,13 +75,10 @@ font belongs to the Windows terminal emulator, so it is not a package this repo 
 ## Shells
 
 zsh is the login shell on both hosts, and `zsh/zshrc` is deployed on both. It sources its prompt and
-plugins from `zsh/plugins/`, which are pinned submodules, rather than from `/usr/share` — Ubuntu
-names them differently and puts them elsewhere than NixOS, and sourcing by distro path would make
-the file behave according to which machine it landed on.
-
-Those paths are written out in full rather than built from a variable, because
-`tools/check-manifest.py` vouches for a tracked file by finding its path as a literal string in a
-deployed one, and an interpolated prefix is never contiguous with the rest of the path.
+plugins from `~/.local/share/zsh/plugins/`, which Home Manager fills from nixpkgs (WiseOS'
+`home/wise.nix`; `zsh-completions` is the site-functions directory), rather than from `/usr/share` —
+Ubuntu names them differently and puts them elsewhere than NixOS, and sourcing by distro path would
+make the file behave according to which machine it landed on.
 
 `zsh/zshrc` also carries the shell behaviour a distro's stock zsh config would otherwise supply —
 the bindings for keys zsh leaves unbound (Home, End, Delete, page keys, word-wise motion), `WORDCHARS`, the
@@ -199,7 +115,7 @@ starts the session.
 Every block in `env.sh` is guarded on the capability it needs rather than on the host name, which is
 what lets both files be byte-identical on the two machines.
 
-`zsh/zshrc.x` is the part that needs a graphical session. `profiles/desktop.conf.yaml` deploys it to every graphical host, and `zsh/zshrc`
+`zsh/zshrc.x` is the part that needs a graphical session. WiseOS' `home/graphical-session.nix` links it to `~/.config/zsh/x.zsh` on every graphical host, and `zsh/zshrc`
 sources it if it is there, so the WSL box runs the same zshrc and simply never finds it.
 
 Bash is not configured by this repo. zsh is the login shell everywhere, `~/.zshenv` covers the
@@ -216,8 +132,7 @@ is gitignored; the token itself lives in the system keyring and is cheap to reis
 `gh auth login`, so it is not worth syncing.
 
 `gh config set` rewrites the file in place through the symlink. It preserves comments attached to a
-key but drops anything above the first one, so notes about the file belong in
-`profiles/base.conf.yaml` or here — not in its header, where the next write will eat them.
+key but drops anything above the first one, so notes about the file belong here — not in its header, where the next write will eat them.
 
 ## Sync
 
@@ -239,19 +154,5 @@ would believe you were backed up.
 WSL is where that case is real: it boots without systemd unless `/etc/wsl.conf` contains
 `[boot]\nsystemd=true` and the distro has been restarted with `wsl --shutdown`. Until then nothing
 runs the timer there and the `SessionEnd` hook is the only thing backing the repo up.
-`systemd/enable-timer.sh` says so loudly instead of exiting quietly.
 
-`systemctl --user disable dotfiles-sync.timer` deletes
-`~/.config/systemd/user/dotfiles-sync.timer`, which is Dotbot's deployed symlink rather than an
-enable link. Re-running `./install` puts it back.
-
-## tools/check-manifest.py
-
-Asserts the manifest and the tracked tree agree in both directions: every tracked file is deployed
-by some profile, and every source a profile names exists. A file added to the repo but not wired
-into a profile would otherwise sit here forever without reaching any machine.
-
-`--deployed` adds a third direction — every target is still a symlink into this repo. A tool that
-replaces a managed file instead of writing through it breaks the link silently, and the repo keeps
-looking healthy while no longer receiving changes. `~/.claude/settings.json` is the likeliest
-candidate, since Claude Code writes to it.
+The timer and its service are declared in WiseOS' `home/wise.nix` and managed by Home Manager.

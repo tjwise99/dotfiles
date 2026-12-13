@@ -151,9 +151,3 @@ The bar lives in a mandate file rather than an agent definition so any agent can
 `testing-architect` runs the test-quality mandate. `independent-reviewer` separately treats a focus
 list in any brief, mandate or not, as the author's suspicions rather than its scope, which covers
 reviews spawned ad hoc.
-
-## Agents and skills
-
-`agents/README.md` holds the agent inventory, which `tools/check-manifest.py` enforces against the
-files on disk in both directions — a row naming an agent that is not in the repo, or an agent with no
-row, fails the gate.

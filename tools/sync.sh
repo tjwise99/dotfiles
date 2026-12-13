@@ -36,21 +36,19 @@ fail() {
     exit 1
 }
 
-# Reported, not enforced: a tracked file no profile deploys should still be
-# backed up. Losing it to protect it would be the wrong trade.
-gate_note=""
-if ! python3 tools/check-manifest.py --deployed >/dev/null 2>&1; then
-    gate_note="manifest gate failing — run tools/check-manifest.py --deployed"
-fi
-
 # Removing a submodule, by this script's rebase or a manual pull, leaves its
 # checkout behind, and `git add -A` would stage it as a gitlink with no
 # .gitmodules entry. Before the add, so any run clears the last one's. Only when
 # nothing tracks it: a host still on a tree that has the submodule keeps it.
-# Delete once every host has synced past the dotbot-asdf removal.
-if [ -d dotbot-plugins/dotbot-asdf ] && [ -z "$(git ls-files -- dotbot-plugins/dotbot-asdf)" ]; then
-    rm -rf dotbot-plugins/dotbot-asdf
-fi
+# Delete once every host has synced past the dotbot retirement.
+for retired in dotbot-plugins/dotbot-asdf dotbot \
+    zsh/plugins/powerlevel10k zsh/plugins/zsh-syntax-highlighting \
+    zsh/plugins/zsh-autosuggestions zsh/plugins/zsh-history-substring-search \
+    zsh/plugins/zsh-completions; do
+    if [ -d "${retired}" ] && [ -z "$(git ls-files -- "${retired}")" ]; then
+        rm -rf "${retired}"
+    fi
+done
 
 if [ -n "$(git status --porcelain)" ]; then
     git add -A
@@ -69,11 +67,6 @@ fi
 
 if [ -n "$(git log "origin/${BRANCH}..HEAD" --oneline)" ]; then
     git push -q origin "${BRANCH}" || fail "push rejected"
-fi
-
-if [ -n "${gate_note}" ]; then
-    printf '%s\n' "${gate_note}" >"${MARKER}"
-    exit 0
 fi
 
 rm -f "${MARKER}"
