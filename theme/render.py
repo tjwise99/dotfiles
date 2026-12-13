@@ -21,9 +21,11 @@ THEME = HOME / ".config/theme"
 EXPECTED_GLYPHS = {"config.jsonc": 42}
 
 RELOAD_SWAY = ["swaymsg", "reload"]
+RELOAD_SWAYNC = ["swaync-client", "--reload-css"]
 RELOAD_WAYBAR = ["systemctl", "--user", "--no-block", "reload", "waybar.service"]
 # (template, output, reload command run once after all outputs are written)
 TARGETS = [
+    ("swaync.css.tmpl", HOME / ".config/swaync/style.css", RELOAD_SWAYNC),
     ("rofi.rasi.tmpl", HOME / ".config/rofi/config.rasi", None),
     ("alacritty.toml.tmpl", HOME / ".config/alacritty/alacritty.toml", None),
     ("sway-colors.tmpl", THEME / "sway-colors", RELOAD_SWAY),

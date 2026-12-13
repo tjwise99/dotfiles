@@ -1,0 +1,49 @@
+/* GENERATED from ~/.config/theme/swaync.css.tmpl by render.py
+   Edit the template, not this file. swaync loads its stock stylesheet first
+   and this one over it, so only what the palette sets is here. */
+
+:root {
+  --cc-bg: @bar_bg@;
+  --text-color: @fg@;
+  --text-color-disabled: @muted@;
+  --bg-selected: @accent@;
+  --noti-border-color: @notify_frame_low@;
+  --border-radius: @corner_radius@px;
+  --font-size-body: @font_size@pt;
+  --font-size-summary: @font_size@pt;
+}
+
+* {
+  font-family: "@font_family@";
+}
+
+/* Card colour per urgency, opaque. The stock sheet takes the background as
+   an r, g, b triple, so the cards are set here rather than through it. */
+.notification-row .notification-background .notification,
+.notification-group.collapsed .notification-row .notification {
+  background: @notify_bg@;
+  border: @frame_width@px solid @accent@;
+}
+
+.notification-row .notification-background .notification.low {
+  background: @notify_bg_low@;
+  border-color: @notify_frame_low@;
+}
+
+.notification-row .notification-background .notification.low .notification-default-action .notification-content .text-box label {
+  color: @notify_fg_low@;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: @urgent@;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: @padding@px @hpadding@px;
+}
+
+/* Flush under the title row, the body's first line loses the tops of its
+   letters. */
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  margin-top: 4px;
+}
