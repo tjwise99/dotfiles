@@ -93,11 +93,11 @@ sudo loginctl enable-linger "$USER"
 
 ## 5. Clone
 
-There is no SSH key on a fresh machine, so clone over HTTPS. Neither repo has submodules, so no
-`--recursive`:
+There is no SSH key on a fresh machine, so clone over HTTPS. WiseOS has no submodules, so no
+`--recursive`. `~/dotfiles` is not cloned by hand: the Home Manager switch in the next step clones
+it when it is missing.
 
 ```sh
-git clone https://github.com/tjwise99/dotfiles.git ~/dotfiles
 git clone https://github.com/tjwise99/WiseOS.git ~/code/WiseOS
 ```
 
@@ -155,8 +155,6 @@ prepending after `~/.zshenv` has set the order.
 
 ## 8. Expected to differ from the laptop, correctly
 
-- No `~/.config/zsh/x.zsh`, so no `fixWindows` alias. That file is
-  deployed by the desktop profile alone and `zsh/zshrc` tests for it.
 - No theme, Sway or waybar links. Those are desktop-profile links,
   and this host has no desktop session of its own. `clip` is linked here too,
   and uses `clip.exe`.

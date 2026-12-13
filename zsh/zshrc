@@ -140,10 +140,6 @@ setopt appendhistory inc_append_history histignorealldups histignorespace
 # this file.
 [ -r "${HOME}/dotfiles/shell/interactive.sh" ] && source "${HOME}/dotfiles/shell/interactive.sh"
 
-# X-only settings. WiseOS' home/graphical-session.nix links this; on WSL it is absent
-# and the test is what makes this file identical on both hosts.
-[[ -r "${HOME}/.config/zsh/x.zsh" ]] && source "${HOME}/.config/zsh/x.zsh"
-
 # Host-specific aliases — university logins, NAS addresses, partition layouts.
 # This repo is public and pushes itself every 20 minutes, so anything naming a
 # real host or account belongs in local/, which is gitignored.

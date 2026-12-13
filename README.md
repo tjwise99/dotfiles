@@ -7,13 +7,10 @@ file *is* the repo file and the two can never drift.
 
 ## Bootstrap
 
-Clone it, then switch WiseOS. The links appear on the switch:
+Switching WiseOS is the whole bootstrap: its Home Manager activation clones this repo to
+`~/dotfiles` when it is missing, and the links appear on the same switch.
 
-```sh
-git clone git@github.com:tjwise99/dotfiles.git ~/dotfiles
-```
-
-A laptop then runs `sudo nixos-rebuild switch --flake ~/code/WiseOS`; the WSL box runs
+A laptop runs `sudo nixos-rebuild switch --flake ~/code/WiseOS`; the WSL box runs
 `home-manager switch -b hm-backup --flake ~/code/WiseOS#wsl`. What each link points at, and what
 else a switch installs, is declared in WiseOS' `home/wise.nix` and the host modules beside it, not
 here.
@@ -29,7 +26,6 @@ session.
 | `shell/`, `zsh/`, `git/`, `gh/` | Shell and tool config |
 | `nvim/` | NvChad-based Neovim config, vendored from upstream |
 | `claude/` | `CLAUDE.md`, agents, skills, commands |
-| `notes/` | `lessons/`, `PROJECT_PLAYBOOK.md` |
 | `local/` | Gitignored. Keys and machine-specific config |
 
 ## local/
@@ -114,9 +110,6 @@ starts the session.
 
 Every block in `env.sh` is guarded on the capability it needs rather than on the host name, which is
 what lets both files be byte-identical on the two machines.
-
-`zsh/zshrc.x` is the part that needs a graphical session. WiseOS' `home/graphical-session.nix` links it to `~/.config/zsh/x.zsh` on every graphical host, and `zsh/zshrc`
-sources it if it is there, so the WSL box runs the same zshrc and simply never finds it.
 
 Bash is not configured by this repo. zsh is the login shell everywhere, `~/.zshenv` covers the
 non-interactive callers `~/.bashrc` was once kept for, and the scripts here with a `bash` shebang
