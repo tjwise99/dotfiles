@@ -1,0 +1,49 @@
+# Every colour and metric the templates use. Edit this, then run
+# `systemctl --user restart theme`.
+#
+# Values are Adwaita-dark as the GTK theme rendered them, written down once.
+# rofi_bg_alt is a literal; the pywal source derived it by blending bg toward fg.
+
+# Terminal ANSI 16: GNOME's Adwaita palette.
+color0  = "#241f31"
+color1  = "#c01c28"
+color2  = "#2ec27e"
+color3  = "#f5c211"
+color4  = "#1e78e4"
+color5  = "#9841bb"
+color6  = "#0ab9dc"
+color7  = "#c0bfbc"
+color8  = "#5e5c64"
+color9  = "#ed333b"
+color10 = "#57e389"
+color11 = "#f8e45c"
+color12 = "#51a1ff"
+color13 = "#c061cb"
+color14 = "#4fd2fd"
+color15 = "#f6f5f4"
+
+bar_bg    = "#2D2D2D"
+fg        = "#EEEEEC"
+accent    = "#15539E"
+accent_fg = "#FFFFFF"
+muted     = "#919190"
+urgent    = "#CC0000"
+glyph     = "#3584e4"
+
+dunst_bg        = "#353535"
+dunst_bg_low    = "#2D2D2D"
+dunst_fg_low    = "#919190"
+dunst_frame_low = "#1B1B1B"
+
+rofi_bg     = "#353535"
+rofi_bg_alt = "#2D2D2D"
+rofi_border = "#1B1B1B"
+
+term_bg = "#2D2D2D"
+term_fg = "#EEEEEC"
+
+font          = "Sans 10"
+frame_width   = "1"
+corner_radius = "12"
+padding       = "16"
+hpadding      = "18"

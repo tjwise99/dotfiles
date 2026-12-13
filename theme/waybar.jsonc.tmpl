@@ -1,4 +1,4 @@
-// GENERATED from ~/.config/theme/waybar.jsonc.tmpl by theme.sh
+// GENERATED from ~/.config/theme/waybar.jsonc.tmpl by render.py
 // Edit the template, not this file. Holds the icon glyphs, which
 // render.py counts.
 {
@@ -12,12 +12,12 @@
     "tray",
     "disk#root",
     "disk#home",
-    "custom/power-profile",
-    "custom/load",
+    "power-profiles-daemon",
+    "cpu",
     "memory",
     "network#eth",
     "network#wifi",
-    "custom/bluetooth",
+    "bluetooth",
     "pulseaudio",
     "battery",
     "clock"
@@ -42,15 +42,17 @@
     "unit": "GiB",
     "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {specific_free:0.0f} GB"
   },
-  "custom/power-profile": {
-    "exec": "~/.config/waybar/power-profile.sh show '<span color=\"@glyph@\" size=\"12pt\">󰾆 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰾅 </span>' '<span color=\"@glyph@\" size=\"12pt\">󰓅 </span>'",
-    "interval": 2,
-    "on-click": "~/.config/waybar/power-profile.sh menu"
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "format-icons": {
+      "power-saver": "<span color=\"@glyph@\" size=\"12pt\">󰾆 </span>",
+      "balanced": "<span color=\"@glyph@\" size=\"12pt\">󰾅 </span>",
+      "performance": "<span color=\"@glyph@\" size=\"12pt\">󰓅 </span>"
+    }
   },
-  "custom/load": {
-    "exec": "awk '{print $1}' /proc/loadavg",
+  "cpu": {
     "interval": 5,
-    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {}"
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {load:0.2f} {max_frequency:0.1f} GHz"
   },
   "memory": {
     "interval": 5,
@@ -80,9 +82,14 @@
     "format-disabled": "<span color=\"@glyph@\" size=\"12pt\">󰤭</span>",
     "on-click": "alacritty -e impala"
   },
-  "custom/bluetooth": {
-    "exec": "~/.config/waybar/bluetooth.sh '<span color=\"@glyph@\" size=\"12pt\">󰂲</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂯</span>' '<span color=\"@glyph@\" size=\"12pt\">󰂱</span>'",
-    "interval": 5,
+  "bluetooth": {
+    "format": "<span color=\"@glyph@\" size=\"12pt\">󰂲</span>",
+    "format-disabled": "<span color=\"@glyph@\" size=\"12pt\">󰂲</span>",
+    "format-no-controller": "<span color=\"@glyph@\" size=\"12pt\">󰂲</span>",
+    "format-on": "<span color=\"@glyph@\" size=\"12pt\">󰂯</span>",
+    "format-connected": "<span color=\"@glyph@\" size=\"12pt\">󰂱</span> {device_alias}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
     "on-click": "alacritty -e bluetui"
   },
   "pulseaudio": {
@@ -96,12 +103,10 @@
       ]
     },
     "on-click": "pactl set-sink-mute \"$(pactl get-default-sink)\" toggle",
-    "on-click-right": "pavucontrol",
+    "on-click-right": "alacritty -e wiremix -v output",
     "scroll-step": 5
   },
   "battery": {
-    "bat": "BAT0",
-    "adapter": "AC",
     "interval": 5,
     "format": "{icon} {capacity}%",
     "format-charging": "<span color=\"@glyph@\" size=\"12pt\"></span> {capacity}%",
@@ -117,9 +122,24 @@
   },
   "clock": {
     "interval": 30,
-    "tooltip": false,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "format": {
+        "months": "<span color='@accent@'>{}</span>",
+        "weekdays": "<span color='@muted@'>{}</span>",
+        "days": "<span color='@fg@'>{}</span>",
+        "today": "<span color='@accent@'><b><u>{}</u></b></span>",
+        "weeks": "<span color='@muted@'>{}</span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    },
     "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%H:%M}",
-    "format-alt": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%a %Y-%m-%d %H:%M}",
-    "on-click-right": "gsimplecal"
+    "format-alt": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%a %Y-%m-%d %H:%M}"
   }
 }
