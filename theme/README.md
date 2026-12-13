@@ -1,6 +1,6 @@
 # Desktop theming
 
-One palette, `palette.toml`, feeds waybar, dunst, rofi, alacritty and Sway's window borders.
+One palette, `palette.toml`, feeds waybar, rofi, alacritty and Sway's window borders.
 `render.py` substitutes it into the templates, writes the outputs, reloads the consumers, and
 copies the wallpaper for the greeter. WiseOS' `theme.service` runs it once per Sway session,
 before waybar starts.
@@ -26,7 +26,6 @@ configs; a palette in Nix, which would need a switch for every colour edit.
 | `palette.toml` | every colour and metric, keyed by the `@key@` names the templates use |
 | `render.py` | the whole theme step: templates, outputs, reload commands, greeter copy |
 | `wallpaper.jpg` | the desktop wallpaper, and also shown by hyprlock and, as a copy, by the greeter |
-| `dunstrc.tmpl` | notification styling |
 | `sway-colors.tmpl` | window borders, included by `sway/config` |
 | `waybar.jsonc.tmpl` | bar config; **holds the icon glyphs** |
 | `waybar.css.tmpl` | bar styling |
@@ -35,7 +34,6 @@ configs; a palette in Nix, which would need a switch for every colour edit.
 
 | Generated — never hand-edit | rendered from |
 |---|---|
-| `~/.config/dunst/dunstrc` | `dunstrc.tmpl` |
 | `~/.config/theme/sway-colors` | `sway-colors.tmpl` |
 | `~/.config/waybar/config.jsonc` | `waybar.jsonc.tmpl` |
 | `~/.config/waybar/style.css` | `waybar.css.tmpl` |

@@ -21,7 +21,8 @@
     "bluetooth",
     "pulseaudio",
     "battery",
-    "clock"
+    "clock",
+    "custom/notification"
   ],
   "sway/workspaces": {
     "disable-scroll": true,
@@ -131,5 +132,23 @@
     "format-alt-click": "click-right",
     "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%H:%M}",
     "format-alt": "<span color=\"@glyph@\" size=\"12pt\"></span> {:%a %Y-%m-%d %H:%M}"
+  },
+  "custom/notification": {
+    "return-type": "json",
+    "exec": "swaync-client -swb",
+    "escape": true,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "<span color=\"@urgent@\" size=\"12pt\"></span>",
+      "none": "<span color=\"@glyph@\" size=\"12pt\"></span>",
+      "dnd-notification": "<span color=\"@urgent@\" size=\"12pt\"></span>",
+      "dnd-none": "<span color=\"@glyph@\" size=\"12pt\"></span>",
+      "inhibited-notification": "<span color=\"@urgent@\" size=\"12pt\"></span>",
+      "inhibited-none": "<span color=\"@glyph@\" size=\"12pt\"></span>",
+      "dnd-inhibited-notification": "<span color=\"@urgent@\" size=\"12pt\"></span>",
+      "dnd-inhibited-none": "<span color=\"@glyph@\" size=\"12pt\"></span>"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
   }
 }

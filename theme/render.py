@@ -18,14 +18,12 @@ import tomllib
 
 HOME = pathlib.Path.home()
 THEME = HOME / ".config/theme"
-EXPECTED_GLYPHS = {"config.jsonc": 34}
+EXPECTED_GLYPHS = {"config.jsonc": 42}
 
 RELOAD_SWAY = ["swaymsg", "reload"]
-RELOAD_DUNST = ["dunstctl", "reload"]
 RELOAD_WAYBAR = ["systemctl", "--user", "--no-block", "reload", "waybar.service"]
 # (template, output, reload command run once after all outputs are written)
 TARGETS = [
-    ("dunstrc.tmpl", HOME / ".config/dunst/dunstrc", RELOAD_DUNST),
     ("rofi.rasi.tmpl", HOME / ".config/rofi/config.rasi", None),
     ("alacritty.toml.tmpl", HOME / ".config/alacritty/alacritty.toml", None),
     ("sway-colors.tmpl", THEME / "sway-colors", RELOAD_SWAY),

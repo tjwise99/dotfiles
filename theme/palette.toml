@@ -26,11 +26,6 @@ muted     = "#919190"
 urgent    = "#CC0000"
 glyph     = "#3584e4"
 
-dunst_bg        = "#353535"
-dunst_bg_low    = "#2D2D2D"
-dunst_fg_low    = "#919190"
-dunst_frame_low = "#1B1B1B"
-
 rofi_bg     = "#353535"
 rofi_bg_alt = "#2D2D2D"
 rofi_border = "#1B1B1B"

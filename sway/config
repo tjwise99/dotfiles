@@ -45,6 +45,8 @@ bindsym $mod+space exec rofi -show drun
 bindsym $mod+Tab exec rofi -show window
 bindsym $mod+d exec rofi -show run
 bindsym $mod+Shift+question exec ~/.config/sway/shortcuts.sh
+bindsym $mod+n exec swaync-client -t -sw
+bindsym $mod+Shift+n exec swaync-client -d -sw
 
 bindsym Print exec ~/.config/sway/screenshot.sh region
 bindsym Shift+Print exec ~/.config/sway/screenshot.sh full
@@ -90,7 +92,7 @@ bindsym $mod+Shift+0 move container to workspace number 10
 
 bindsym $mod+Shift+c reload
 # Sway has no in-place restart. This re-runs the theme step, which re-renders
-# the configs and reloads Sway, dunst and waybar.
+# the configs and reloads Sway and waybar.
 bindsym $mod+Shift+r exec systemctl --user restart theme
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway? This ends your Wayland session.' -B 'Yes, exit Sway' 'swaymsg exit'
 

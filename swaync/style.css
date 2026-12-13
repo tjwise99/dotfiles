@@ -1,0 +1,12 @@
+/* swaync's stock stylesheet, which Home Manager links in beside this file,
+   with the text block given room: the stock 4px padding and the font's own
+   line height put the body's lines and the card's edge against each other. */
+@import url("default.css");
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 8px 12px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box label {
+  line-height: 1.3;
+}
