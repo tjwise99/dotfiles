@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the theme: palette.toml and the templates in, configs and images out.
+"""Render the theme: palette.toml and the templates in, configs out.
 
 Substitution is a plain @key@ replacement, so glyph characters in the
 templates are copied byte-for-byte. The bar's output is verified to
@@ -7,7 +7,7 @@ carry the expected glyph count and the render aborts if it does not --
 a lost glyph renders as nothing and produces no error anywhere else.
 
 Run by theme.service; `systemctl --user restart theme` is the only entry point.
-Exits nonzero if the lock image or greeter copy could not be produced.
+Exits nonzero if the greeter copy could not be made.
 """
 import os
 import pathlib
@@ -34,7 +34,6 @@ TARGETS = [
 ]
 
 WALLPAPER = THEME / "wallpaper.jpg"
-LOCK_IMAGE = HOME / ".cache/theme/lock-source.png"
 
 
 def glyphs(text):
@@ -80,44 +79,21 @@ def reload_consumers():
             print(f"theme: {' '.join(cmd)} failed: {detail}", file=sys.stderr)
 
 
-def lock_and_greeter_images():
-    """Trim the wallpaper into the lock image and copy it for the greeter.
+def greeter_wallpaper():
+    """Copy the wallpaper where the greeter's own user can read it.
 
-    hyprlock and the greeter show the wallpaper with any uniform white bottom
-    edge trimmed: the bar hides that edge on the desktop, but neither screen
-    has a bar. Returns the list of failures.
+    Returns the list of failures.
     """
-    failures = []
-    stale = (not LOCK_IMAGE.exists()
-             or WALLPAPER.stat().st_mtime > LOCK_IMAGE.stat().st_mtime)
-    if stale:
-        LOCK_IMAGE.parent.mkdir(parents=True, exist_ok=True)
-        partial = LOCK_IMAGE.with_suffix(".partial.png")
-        try:
-            subprocess.run(
-                ["magick", str(WALLPAPER), "-gravity", "south",
-                 "-background", "white", "-splice", "0x1", "-fuzz", "5%",
-                 "-trim", "+repage", str(partial)],
-                check=True, capture_output=True, text=True)
-            partial.replace(LOCK_IMAGE)
-        except (OSError, subprocess.CalledProcessError) as err:
-            partial.unlink(missing_ok=True)
-            detail = getattr(err, "stderr", "") or err
-            failures.append(f"lock image trim failed: {str(detail).strip()}")
-
     greeter = os.environ.get("GREETER_WALLPAPER")
     if not greeter:
-        failures.append("GREETER_WALLPAPER is not set")
-    elif not LOCK_IMAGE.exists():
-        failures.append("greeter copy skipped: no lock image")
-    else:
-        try:
-            subprocess.run(["install", "-m", "644", str(LOCK_IMAGE), greeter],
-                           check=True, capture_output=True, text=True)
-        except (OSError, subprocess.CalledProcessError) as err:
-            detail = getattr(err, "stderr", "") or err
-            failures.append(f"greeter copy failed: {str(detail).strip()}")
-    return failures
+        return ["GREETER_WALLPAPER is not set"]
+    try:
+        subprocess.run(["install", "-m", "644", str(WALLPAPER), greeter],
+                       check=True, capture_output=True, text=True)
+    except (OSError, subprocess.CalledProcessError) as err:
+        detail = getattr(err, "stderr", "") or err
+        return [f"greeter copy failed: {str(detail).strip()}"]
+    return []
 
 
 def main():
@@ -126,7 +102,7 @@ def main():
 
     render_outputs(values)
     reload_consumers()
-    failures = lock_and_greeter_images()
+    failures = greeter_wallpaper()
     for msg in failures:
         print(f"theme: {msg}", file=sys.stderr)
     print(f"glyphs=ok values={len(values)}")

@@ -2,7 +2,7 @@
 
 One palette, `palette.toml`, feeds waybar, dunst, rofi, alacritty and Sway's window borders.
 `render.py` substitutes it into the templates, writes the outputs, reloads the consumers, and
-prepares the lock and greeter images. WiseOS' `theme.service` runs it once per Sway session,
+copies the wallpaper for the greeter. WiseOS' `theme.service` runs it once per Sway session,
 before waybar starts.
 
 ```
@@ -17,8 +17,8 @@ Nix pins; nothing is read from a live source.
 | Source — edit these | |
 |---|---|
 | `palette.toml` | every colour and metric, keyed by the `@key@` names the templates use |
-| `render.py` | the whole theme step: templates, outputs, reload commands, lock trim, greeter copy |
-| `wallpaper.jpg` | the desktop wallpaper, and the source of the lock and greeter images |
+| `render.py` | the whole theme step: templates, outputs, reload commands, greeter copy |
+| `wallpaper.jpg` | the desktop wallpaper, and also shown by hyprlock and, as a copy, by the greeter |
 | `dunstrc.tmpl` | notification styling |
 | `sway-colors.tmpl` | window borders, included by `sway/config` |
 | `waybar.jsonc.tmpl` | bar config; **holds the icon glyphs** |
@@ -34,14 +34,13 @@ Nix pins; nothing is read from a live source.
 | `~/.config/waybar/style.css` | `waybar.css.tmpl` | the same reload |
 | `~/.config/rofi/config.rasi` | `rofi.rasi.tmpl` | nothing; read at launch |
 | `~/.config/alacritty/alacritty.toml` | `alacritty.toml.tmpl` | nothing; live reload |
-| `~/.cache/theme/lock-source.png` | `wallpaper.jpg` | read by hyprlock |
-| `$GREETER_WALLPAPER` | the lock image | read by the greeter at its next start |
+| `$GREETER_WALLPAPER` | `wallpaper.jpg` | read by the greeter at its next start |
 
 Each generated config carries a header saying so. Edits to them are lost on the next run.
 
 A reload that fails because its consumer is not running yet (the unit runs before waybar) is
-reported on stderr and ignored: the consumer reads the new files when it starts. A missing lock
-image or greeter copy makes `render.py` exit nonzero after everything else is written.
+reported on stderr and ignored: the consumer reads the new files when it starts. A missing
+greeter copy makes `render.py` exit nonzero after everything else is written.
 
 ## Changing the wallpaper
 
