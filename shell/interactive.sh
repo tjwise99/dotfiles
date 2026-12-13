@@ -26,8 +26,8 @@ alias l='ls -CF'
 alias grep='grep --color=auto'
 alias dirsize='sudo du -hc . | sort -rh | head -20'
 
-# Guarded for the same reason shell/env.sh guards EDITOR: nvim arrives from mise,
-# so on a host that has not finished ./install it is absent, and an unguarded
+# Guarded for the same reason shell/env.sh guards EDITOR: nvim arrives from Home Manager,
+# so on a host that has not finished a Home Manager switch it is absent, and an unguarded
 # alias would take `vim` down with it rather than falling back to the vim that is
 # there. EDITOR stays on vim deliberately — an alias reaches this shell only, so
 # pointing git, ranger and sudoedit at nvim is a separate decision from this one.

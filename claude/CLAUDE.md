@@ -105,8 +105,6 @@ hand-picked path. Isolate only when the clone is genuinely busy: check its curre
   since the credential does not cache between Bash calls. ssh puts its own prompts on the desktop
   through `SSH_ASKPASS` (zenity), automatically. Headless and cron have no display: the askpass
   prompts never appear, and pkexec has no agent to ask, so it fails.
-- **Runtimes are mise-managed** in `~/.config/mise/config.toml` — add one there and re-run
-  `~/dotfiles/install` rather than installing by hand.
 - **Don't prepend `cd <path> &&` to every command.** The Bash tool starts in the primary working
   directory and cwd *persists* across calls, so a bare command from the repo root already runs there —
   the reflexive `cd` is noise, and a compound `cd X && cmd` is harder to match against the permission

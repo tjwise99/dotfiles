@@ -1,4 +1,4 @@
-# Sourced by zsh/zshrc where profiles/desktop.conf.yaml has deployed it, which
+# Sourced by zsh/zshrc where WiseOS' home/graphical-session.nix has linked it, which
 # is every graphical host. Anything here that would also make sense
 # over ssh belongs in shell/interactive.sh instead.
 

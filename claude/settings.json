@@ -195,7 +195,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "env PATH=\"$HOME/.local/bin:$PATH\" mise exec -C \"$HOME\" -- ccstatusline"
+    "command": "ccstatusline"
   },
   "feedbackDrafts": "off",
   "modelSettings": {

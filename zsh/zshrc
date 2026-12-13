@@ -1,14 +1,9 @@
 # ~/.zshrc — interactive zsh. Deployed on every host.
 #
-# Plugins and prompt come from this repo, not /usr/share. Ubuntu names them
-# differently and puts them elsewhere than NixOS, so sourcing by distro path
-# would make this file behave according to which box it landed on.
-# Pinned submodules under zsh/plugins/ give both hosts the same versions.
-#
-# Paths below are written out rather than built from a variable: tools/
-# check-manifest.py vouches for a tracked file by finding its path as a literal
-# string in a deployed one, and an interpolated prefix is never contiguous with
-# the rest of the path in this file's text.
+# Plugins and prompt come from Home Manager's one path, ~/.local/share/zsh/plugins,
+# not /usr/share: Ubuntu names them differently and puts them elsewhere than
+# NixOS, so sourcing by distro path would make this file behave according to
+# which box it landed on. WiseOS' home/wise.nix pins the versions.
 
 # vi keymap. zsh would also reach it on its own, since it picks from EDITOR and
 # shell/env.sh sets that to vim — choosing it here is what makes the rest of
@@ -27,7 +22,7 @@ KEYTIMEOUT=1
 # Completion. Nothing on Ubuntu sets this up.
 mkdir -p "${HOME}/.cache/zsh"
 autoload -U compinit colors zcalc
-fpath+=("${HOME}/dotfiles/zsh/plugins/zsh-completions/src")
+fpath+=("${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-completions")
 compinit -d "${HOME}/.cache/zsh/zcompdump"
 colors
 zstyle ':completion:*' cache-path "${HOME}/.cache/zsh/compcache"
@@ -39,13 +34,13 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
 
 # ~/.p10k.zsh is the generated prompt config, tracked as zsh/p10k.zsh.
-source "${HOME}/dotfiles/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme"
+source "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme"
 [[ -r "${HOME}/.p10k.zsh" ]] && source "${HOME}/.p10k.zsh"
 
-source "${HOME}/dotfiles/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "${HOME}/dotfiles/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh"
+source "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh"
 # Last, per its README: it wraps widgets the plugins above define.
-source "${HOME}/dotfiles/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+source "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # Keys whose escape sequence zsh leaves unbound. terminfo is consulted where the
 # terminal reports one, because the literal sequences differ between terminals
@@ -145,7 +140,7 @@ setopt appendhistory inc_append_history histignorealldups histignorespace
 # this file.
 [ -r "${HOME}/dotfiles/shell/interactive.sh" ] && source "${HOME}/dotfiles/shell/interactive.sh"
 
-# X-only settings. profiles/desktop.conf.yaml deploys this; on WSL it is absent
+# X-only settings. WiseOS' home/graphical-session.nix links this; on WSL it is absent
 # and the test is what makes this file identical on both hosts.
 [[ -r "${HOME}/.config/zsh/x.zsh" ]] && source "${HOME}/.config/zsh/x.zsh"
 
