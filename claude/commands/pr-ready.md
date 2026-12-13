@@ -175,7 +175,7 @@ merged requirement or verification item, which the loop never changes: a test th
 is fixed to it, and a case for changing the item goes in the readiness digest. **Whoever hits
 a fork spawns the engineer:** the reviewer or the implementer spawns a fresh engineering agent itself,
 typed for the fork's topic and one that raised no finding, handing it the fork as stated, the ticket,
-the diff and the plan. The agent rules from the tree and tells the implementer and the raising reviewer directly. The ruling is recorded in the ticket's rulings block per
+the diff and the plan. The agent rules from the tree and tells the implementer and the raising reviewer directly. The ruling is recorded in the plan file per
 `/plan` §5. **What reaches you
 is only the human's:** scope or anything irreversible; a moved figure, bound or owner ruling; a fork the
 engineering agent cannot settle from the tree; and the final readiness digest. Those go to the human,

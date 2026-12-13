@@ -71,6 +71,8 @@ Check for:
   is a finding, even though the file is not in the diff.
 - **No point-in-time numbers** — coverage percentages, test counts, file counts; document the
   mechanism a reader re-derives the current number from, not a figure that rots.
+- **No owner attributions** in the diff, its commit messages or the PR body — "owner ruling",
+  "(owner, date)", "per the owner", quoted remarks. A decision is stated as a decision.
 - **No temporal phrasing** — "now", "currently", "no longer", "previously", "recently"; state the
   timeless fact.
 - **Every reference to a state, version or comparison point identifies the same thing six months from
@@ -105,8 +107,8 @@ recur also names the tool that would catch it automatically, as a recommendation
 
 A fork your finding opens is not yours to rule: you raised it. Spawn a fresh engineering agent
 yourself, typed for the fork's topic and one that raised no finding, and hand it the fork as stated,
-the ticket and the diff. It rules from the tree — the ruling reaches the ticket only inside the posted
-plan, or on the PR, never as a separate comment while work is in progress — and tells you and the
+the ticket and the diff. It rules from the tree — the ruling is recorded in the plan file, never
+on the ticket — and tells you and the
 implementer directly.
 
 Status lives in your report file, never in a message to the lead, and so does a tool recommendation.

@@ -114,7 +114,7 @@ and confirming that with the human is the whole return of this run.
 Otherwise sort the open-decisions list per your global rule *Minor questions go to an engineering
 agent*. Each minor fork goes to the typed engineering agent for its topic, which rules it; the
 ruling is recorded in the discovery brief, since no work order exists yet, and the plan's work order
-carries it forward into the collapsed rulings block beneath the approval sheet on the ticket. Bring
+carries it forward into the plan file's rulings. Bring
 the rest — and any fork the agent cannot settle from the tree — **to the human**, one question at a
 time with a lean, and stop. Do not plan, do not branch, do not write code. State the rule every
 downstream step inherits, because it is the one this command exists to enforce:

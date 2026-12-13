@@ -33,7 +33,7 @@ unneeded work enter.
   on — so a fork that still surfaces late is ruled, and each affected design is revised once for it.
 - If planning reveals a fork discovery missed, treat it the same way, never pick: a minor fork goes to
   the typed engineering agent for its topic, which rules it — the ruling is recorded in the
-  ticket's rulings block per §5, never as a separate comment while work is in progress; the rest,
+  plan file per §5, and nowhere on the ticket; the rest,
   and any fork the agent cannot settle from the tree, goes to the human.
 - Scale depth to the work — light for the trivial, thorough for the ambiguous — but never skip the
   pass. Where the ticket already locks the approach, this is fast: confirm the plan matches, note the
@@ -194,8 +194,7 @@ directions, which is why they are separate reviewers and not one brief.
 **One round by default; a second only for substance.** Resolve each hole and cut with the human, in
 conversation, when it is scope, irreversible, moves a stated bound or is a fork the engineering agent
 cannot settle from the tree, and by the typed engineering agent when it is a minor fork — each ruling
-is recorded in the ticket's rulings block per §5, never as a separate comment while work is in
-progress — and fold the answers into the plan. Sort round one's findings into two kinds:
+is recorded in the plan file per §5, and nowhere on the ticket — and fold the answers into the plan. Sort round one's findings into two kinds:
 
 - **Substantive** — a decision the plan leaves open, a contract or document the plan would leave
   false, behaviour added or cut, scope moved. If round one found any, the revised plan goes back to
@@ -243,14 +242,9 @@ the human. Anything still open is escalated, never invented. Only then does the 
   consolidated into the deliverables file before `/implement`.
 - **Exit plan mode for approval before any code is written.** The `ExitPlanMode` proposal is the
   approval sheet, followed after a `---` by the index of the work-order files.
-- For a ticket, post the approved sheet with `gh issue comment` so the record outlives the session;
-  the comment carries the sheet, then the engineering rulings in a collapsed `<details>` block
-  beneath it. The comment's ID is kept in the plan file. A later ruling is recorded by the
-  engineering agent that made it: it re-reads that comment and updates it by ID
-  (`gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id> -F body=@<file>`), adding the ruling to
-  the collapsed rulings block — never `--edit-last`, which edits the account's last comment and can
-  overwrite the user's own. After the PATCH it re-reads the comment and re-applies its ruling if it
-  is missing, since another agent's concurrent edit can drop it.
+- For a ticket, post the approved sheet once, with `gh issue comment`, at approval, so the record
+  outlives the session. Engineering rulings are recorded only in the plan file in the deliverables
+  tree; nothing else posts decisions to the ticket.
   After approval the work runs without the human; the size estimate is reported against the delivered
   size in `/pr-ready`'s readiness digest, never as a mid-flight question.
 - **The plan is not a repo file.** After approval it is the one file in the deliverables tree; its sheet section is

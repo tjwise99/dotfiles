@@ -171,7 +171,10 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   question and leaves the request open; continued engagement is not consent. Binds every irreversible
   or outward-facing action. Two corollaries: **don't perform a gate you would walk through anyway**,
   and **when authorisation is ambiguous, produce the inspectable form** — write the draft, print the
-  diff, show the command, so the failure mode costs a file rather than a mutation.
+  diff, show the command, so the failure mode costs a file rather than a mutation. **An explicit
+  instruction is not ambiguous:** when the user says a change should be made, that is the consent —
+  make it, then show what changed. Never answer an instruction with a proposal for approval, and never
+  re-ask a decision the user has already stated.
 - **Never report a procedure as done without running it**, and check that the claim you write is the
   claim you tested. Not "it would pass" — ran, with the output. A correct 404 against one host once
   became "this machine cannot be rebuilt" in a handoff; the check was right, the sentence wasn't, and
@@ -252,8 +255,8 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
 - **Minor questions go to an engineering agent; the rest come to the user.** A minor fork (a clock
   frame, where a helper lives, an instrument choice, the wording of a requirement not yet merged) is
   ruled by the typed engineering agent for its topic — an architect, `testing-architect`,
-  `systems-requirements-engineer` for a requirements question. The ruling is recorded in the ticket's rulings block per
-  `/plan` §5 — never as a separate comment while the work is in progress. Scope, anything irreversible, changing a bound the tree already
+  `systems-requirements-engineer` for a requirements question. The ruling is recorded in the plan file per
+  `/plan` §5 — never as a comment on the ticket. Scope, anything irreversible, changing a bound the tree already
   sets, and whatever the architect cannot settle from the tree go to the user, one question at a
   time with a lean. **The text of a merged requirement or verification item is the user's and is
   never rewritten to match a test:** a test that disagrees with one is fixed to it, and a case for
@@ -271,6 +274,9 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   because a renumber rewrites `links:` but not prose.
 - **Minimal inline comments.** No narrative blocks, no temporal language ("now", "no longer") — state
   the timeless fact, and prefer the tool's native doc facility. Trim legacy density when touching.
+- **No owner attributions anywhere** — not in tracked files, commits, PR or issue bodies or comments,
+  or case records. No "owner ruling", "(owner, date)", "per the owner" or quoted remarks: state the
+  decision as a decision, and tell delegates so in the brief.
 - **On environment problems, stop and ask.** Root-owned files, EACCES, blocked symlinks, processes
   dying on odd signals — one diagnostic to characterise it, then surface it with the specific fix and
   wait. Don't chain retries or build workarounds; the user can usually fix it in one step.
