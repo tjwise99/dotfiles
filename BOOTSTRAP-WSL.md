@@ -155,7 +155,7 @@ prepending after `~/.zshenv` has set the order.
 
 ## 8. Expected to differ from the laptop, correctly
 
-- No theme, Sway or waybar links. Those are desktop-profile links,
+- No theme or Sway links. Those are desktop-profile links,
   and this host has no desktop session of its own. `clip` is linked here too,
   and uses `clip.exe`.
 - History starts empty. `~/.zhistory` is per-machine and never synced.

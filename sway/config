@@ -19,7 +19,7 @@ output * bg ~/.config/theme/wallpaper.jpg fill
 bindsym $mod+Shift+x exec loginctl lock-session
 
 # Sway handles the lid while it runs, so the lock is up before the suspend
-# starts. lid-inhibit.service holds the lid inhibitor for the session.
+# starts.
 bindswitch --locked lid:on exec ~/.config/sway/lid-close.sh
 
 default_border pixel

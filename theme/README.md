@@ -44,9 +44,10 @@ greeter copy makes `render.py` exit nonzero after everything else is written.
 
 ## Changing the wallpaper
 
-Replace `wallpaper.jpg` and restart the unit. The wallpaper no longer derives any colour; edit
-`palette.toml` for that. `~/.config/theme` is a whole-directory link, so the new image is in place
-as soon as it is written here.
+Replace `wallpaper.jpg` and restart the unit. The image is used as it is by Sway, hyprlock and the
+greeter, so crop off any uniform edge first; colours come from `palette.toml` only.
+`~/.config/theme` is a whole-directory link, so the new image is in place as soon as it is written
+here.
 
 ## Adding a colour
 

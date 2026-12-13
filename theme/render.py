@@ -6,7 +6,7 @@ templates are copied byte-for-byte. The bar's output is verified to
 carry the expected glyph count and the render aborts if it does not --
 a lost glyph renders as nothing and produces no error anywhere else.
 
-Run by theme.service; `systemctl --user restart theme` is the only entry point.
+Run by theme.service.
 Exits nonzero if the greeter copy could not be made.
 """
 import os
