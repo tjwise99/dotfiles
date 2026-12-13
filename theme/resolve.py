@@ -111,23 +111,11 @@ def from_gtk():
     }
 
 
-def charge_stop():
-    """The firmware's charge stop, which waybar's full-at treats as 100%.
-
-    Read at render time like the colours. 100 where the firmware has none.
-    """
-    path = pathlib.Path("/sys/class/power_supply/BAT0/charge_control_end_threshold")
-    try:
-        return str(int(path.read_text()))
-    except (OSError, ValueError):
-        return "100"
-
-
 SOURCES = {"pywal": from_pywal, "gtk": from_gtk}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in SOURCES:
         sys.exit("usage: resolve.py %s" % "|".join(SOURCES))
-    values = {**SOURCES[sys.argv[1]](), "battery_full_at": charge_stop()}
+    values = SOURCES[sys.argv[1]]()
     for k, v in values.items():
         print(f"{k}={v}")
