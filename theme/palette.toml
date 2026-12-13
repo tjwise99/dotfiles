@@ -1,7 +1,4 @@
-# Every colour and metric the templates use; see README.md to apply a change.
-#
-# Values are Adwaita-dark as the GTK theme rendered them, written down once.
-# rofi_bg_alt is a literal.
+# Every colour and metric the templates use; README.md says why it is fixed and how to apply a change.
 
 # Terminal ANSI 16: GNOME's Adwaita palette.
 color0  = "#241f31"

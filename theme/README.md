@@ -9,8 +9,15 @@ before waybar starts.
 systemctl --user restart theme    # re-render after editing palette.toml or a template
 ```
 
-That is the only entry point. The colours are Adwaita-dark, written down once from the GTK theme
-Nix pins; nothing is read from a live source.
+That is the only entry point.
+
+## One fixed palette
+
+The colours are one Adwaita-dark palette, written down in `palette.toml` from the GTK theme Nix
+pins. Nothing is read from a live source, so a change is an edit to that file plus a restart of
+the unit. Rejected: reading a live source (pywal or the GTK theme), which needs a runtime
+dependency for colours that never change; Stylix, which writes over the linked, live-edited
+configs; a palette in Nix, which would need a switch for every colour edit.
 
 ## Layout
 
