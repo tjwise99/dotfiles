@@ -13,6 +13,7 @@
     "disk#root",
     "disk#home",
     "power-profiles-daemon",
+    "cpu#freq",
     "cpu",
     "memory",
     "network#eth",
@@ -50,9 +51,13 @@
       "performance": "<span color=\"@glyph@\" size=\"12pt\">󰓅 </span>"
     }
   },
+  "cpu#freq": {
+    "interval": 5,
+    "format": "{max_frequency:0.1f} GHz"
+  },
   "cpu": {
     "interval": 5,
-    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {load:0.2f} {max_frequency:0.1f} GHz"
+    "format": "<span color=\"@glyph@\" size=\"12pt\"></span> {load:0.2f}"
   },
   "memory": {
     "interval": 5,
@@ -102,8 +107,7 @@
         "<span color=\"@glyph@\" size=\"12pt\"></span>"
       ]
     },
-    "on-click": "pactl set-sink-mute \"$(pactl get-default-sink)\" toggle",
-    "on-click-right": "alacritty -e wiremix -v output",
+    "on-click": "alacritty -e wiremix -v output",
     "scroll-step": 5
   },
   "battery": {
