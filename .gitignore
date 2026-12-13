@@ -12,6 +12,7 @@ claude/history.jsonl
 *_token
 .DS_Store
 
+# Rendered by theme/render.py from sway-colors.tmpl.
 theme/sway-colors
 
 # Droppings inside directory-linked configs. Those directories are linked whole

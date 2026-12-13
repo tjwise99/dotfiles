@@ -20,10 +20,10 @@ HOME = pathlib.Path.home()
 THEME = HOME / ".config/theme"
 EXPECTED_GLYPHS = {"config.jsonc": 34}
 
-# (template, output, reload command run after all outputs are written)
 RELOAD_SWAY = ["swaymsg", "reload"]
 RELOAD_DUNST = ["dunstctl", "reload"]
 RELOAD_WAYBAR = ["systemctl", "--user", "--no-block", "reload", "waybar.service"]
+# (template, output, reload command run once after all outputs are written)
 TARGETS = [
     ("dunstrc.tmpl", HOME / ".config/dunst/dunstrc", RELOAD_DUNST),
     ("rofi.rasi.tmpl", HOME / ".config/rofi/config.rasi", None),
@@ -82,18 +82,19 @@ def reload_consumers():
 def greeter_wallpaper():
     """Copy the wallpaper where the greeter's own user can read it.
 
-    Returns the list of failures.
+    Returns an error message, or None on success.
     """
     greeter = os.environ.get("GREETER_WALLPAPER")
     if not greeter:
-        return ["GREETER_WALLPAPER is not set"]
+        return "GREETER_WALLPAPER is not set"
     try:
         subprocess.run(["install", "-m", "644", str(WALLPAPER), greeter],
                        check=True, capture_output=True, text=True)
-    except (OSError, subprocess.CalledProcessError) as err:
-        detail = getattr(err, "stderr", "") or err
-        return [f"greeter copy failed: {str(detail).strip()}"]
-    return []
+    except subprocess.CalledProcessError as err:
+        return f"greeter copy failed: {err.stderr.strip()}"
+    except OSError as err:
+        return f"greeter copy failed: {err}"
+    return None
 
 
 def main():
@@ -102,11 +103,11 @@ def main():
 
     render_outputs(values)
     reload_consumers()
-    failures = greeter_wallpaper()
-    for msg in failures:
-        print(f"theme: {msg}", file=sys.stderr)
+    error = greeter_wallpaper()
+    if error:
+        print(f"theme: {error}", file=sys.stderr)
     print(f"glyphs=ok values={len(values)}")
-    sys.exit(1 if failures else 0)
+    sys.exit(1 if error else 0)
 
 
 if __name__ == "__main__":

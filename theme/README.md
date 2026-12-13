@@ -33,17 +33,18 @@ configs; a palette in Nix, which would need a switch for every colour edit.
 | `rofi.rasi.tmpl` | launcher config **and** theme, one file |
 | `alacritty.toml.tmpl` | terminal; **holds the fixed ANSI 16** |
 
-| Generated — never hand-edit | rendered from | reloaded by |
-|---|---|---|
-| `~/.config/dunst/dunstrc` | `dunstrc.tmpl` | `dunstctl reload` |
-| `~/.config/theme/sway-colors` | `sway-colors.tmpl` | `swaymsg reload` |
-| `~/.config/waybar/config.jsonc` | `waybar.jsonc.tmpl` | `systemctl --user reload waybar.service` |
-| `~/.config/waybar/style.css` | `waybar.css.tmpl` | the same reload |
-| `~/.config/rofi/config.rasi` | `rofi.rasi.tmpl` | nothing; read at launch |
-| `~/.config/alacritty/alacritty.toml` | `alacritty.toml.tmpl` | nothing; live reload |
-| `$GREETER_WALLPAPER` | `wallpaper.jpg` | read by the greeter at its next start |
+| Generated — never hand-edit | rendered from |
+|---|---|
+| `~/.config/dunst/dunstrc` | `dunstrc.tmpl` |
+| `~/.config/theme/sway-colors` | `sway-colors.tmpl` |
+| `~/.config/waybar/config.jsonc` | `waybar.jsonc.tmpl` |
+| `~/.config/waybar/style.css` | `waybar.css.tmpl` |
+| `~/.config/rofi/config.rasi` | `rofi.rasi.tmpl` |
+| `~/.config/alacritty/alacritty.toml` | `alacritty.toml.tmpl` |
+| `$GREETER_WALLPAPER` | `wallpaper.jpg`, copied |
 
-Each generated config carries a header saying so. Edits to them are lost on the next run.
+Each generated config carries a header saying so. Edits to them are lost on the next run. The
+command that reloads each consumer is in `TARGETS` in `render.py`.
 
 A reload that fails because its consumer is not running yet (the unit runs before waybar) is
 reported on stderr and ignored: the consumer reads the new files when it starts. A missing
