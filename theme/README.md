@@ -99,8 +99,8 @@ running process was launched under the old config.
 
 ## Constraints worth knowing
 
-- `render.py` rejects any `@word@` left in a rendered file, so a template cannot carry pactl's
-  `@DEFAULT_SINK@`; waybar's mute click names the sink through `pactl get-default-sink` instead.
+- `render.py` rejects any `@word@` left in a rendered file, so a template cannot carry a literal
+  `@word@`, such as pactl's `@DEFAULT_SINK@`.
 - Rofi reads its config at launch. There is no rofi daemon to restart.
 - **Rofi merges the generated theme over its own built-in default.** An element state given only a
   `text-color` keeps the *default* theme's light row background — the `*` block's
