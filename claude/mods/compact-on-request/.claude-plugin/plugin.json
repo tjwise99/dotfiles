@@ -1,0 +1,1 @@
+{ "name": "compact-on-request", "version": "0.1.0", "description": "A tool the model calls to compact the conversation once the current turn ends" }
