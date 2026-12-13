@@ -13,6 +13,16 @@ A page that only updates when an agent remembers to publish it goes stale the mo
 or gone. Split the job: a **build script** turns data files into one HTML file, a **timer** runs a
 small rebuild script, and a **container** serves whatever is in a directory. No agent is in the loop.
 
+## Where it lives
+
+`<work>` is a durable directory the user creates, e.g. `${XDG_STATE_HOME:-$HOME/.local/state}/status-page/<name>`.
+**Never under the session scratchpad or `/tmp/claude-*`:** it is a tmpfs recreated per session, and a `-v` source
+missing at boot is created by dockerd as root. `rebuild-site.sh` refuses such a path. Name the unit and container
+after `<name>`, one set per page.
+
+Migration: remove an older unnamed instance by hand (container `status-page` or `session-page`, units
+`status-page-rebuild.*` or `session-page-rebuild.*`); `teardown.sh` handles named instances only.
+
 ## Layout
 
 ```
@@ -124,9 +134,14 @@ fallback stack after the web fonts.
 ## Container
 
 ```sh
-docker run -d --name status-page --restart unless-stopped \
-  -p <port>:80 -v <work>/site:/usr/share/nginx/html:ro nginx:stable-alpine
+mkdir -p <work>/site     # the user creates the source; dockerd must never do it
+docker run -d --name status-page-<name> --label status-page=<name> --restart unless-stopped \
+  -p <port>:80 \
+  --mount type=bind,source=<work>/site,target=/usr/share/nginx/html,readonly nginx:stable-alpine
 ```
+
+Use `--mount type=bind`, never `-v`: `--mount` errors on a missing source, while `-v` has dockerd create it
+as root. The source is an absolute path with no `..`. The label lets teardown find it.
 
 Replace the file atomically (write a temp file in `site/`, `mv` over `index.html`) so a reader never
 sees a half-written page.
@@ -148,7 +163,7 @@ sees a half-written page.
 
 ## Timer (user units, nothing system-wide)
 
-`~/.config/systemd/user/status-page-rebuild.service`:
+`~/.config/systemd/user/status-page-<name>-rebuild.service`:
 
 ```ini
 [Service]
@@ -156,7 +171,7 @@ Type=oneshot
 ExecStart=<work>/report/rebuild-site.sh
 ```
 
-`~/.config/systemd/user/status-page-rebuild.timer`:
+`~/.config/systemd/user/status-page-<name>-rebuild.timer`:
 
 ```ini
 [Timer]
@@ -168,7 +183,7 @@ WantedBy=timers.target
 ```
 
 ```sh
-systemctl --user daemon-reload && systemctl --user enable --now status-page-rebuild.timer
+systemctl --user daemon-reload && systemctl --user enable --now status-page-<name>-rebuild.timer
 ```
 
 If user timers are unavailable (`systemctl --user is-system-running` fails), use a crontab line
@@ -189,11 +204,17 @@ If user timers are unavailable (`systemctl --user is-system-running` fails), use
 
 ## Tear down
 
+Part of the job, done when the session or its work ends, not left for later:
+
 ```sh
-systemctl --user disable --now status-page-rebuild.timer
-rm ~/.config/systemd/user/status-page-rebuild.{service,timer}; systemctl --user daemon-reload
-docker rm -f status-page
+builder/teardown.sh <name> [--purge]
 ```
+
+It stops, disables and removes `status-page-<name>-rebuild.{timer,service}`, removes the container labelled
+`status-page=<name>` (or named `status-page-<name>`), drops the cron-fallback line, and reloads the user manager;
+it exits 1 if nothing was found. `--purge` also deletes the default `<work>` for `<name>`. Afterwards
+`systemctl --user list-unit-files | grep status-page` and `docker ps -a --filter label=status-page` show
+nothing for `<name>`. Add the teardown to the session's closing steps and to its handoff.
 
 ## Add a tab
 

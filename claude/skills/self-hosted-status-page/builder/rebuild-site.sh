@@ -13,6 +13,11 @@ set -euo pipefail
 BUILDER=${BUILDER:-$(dirname "$(readlink -f "$0")")}
 WORK_DIR=${WORK_DIR:-$SITE_DIR/..}
 LOG=$WORK_DIR/site-rebuild.log
+for d in "$DATA_DIR" "$SITE_DIR" "$WORK_DIR"; do
+  case "$(readlink -f "$d")" in
+    /tmp/claude-*) echo "refused: $d is under the session scratchpad; use a durable directory" >&2; exit 1 ;;
+  esac
+done
 exec 9>"$WORK_DIR/.rebuild.lock"
 flock -n 9 || exit 0
 log() { echo "$(date +%T) $*" >>"$LOG"; }
