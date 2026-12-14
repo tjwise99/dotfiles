@@ -28,15 +28,18 @@ same list.
 
 - **A requirement states one want and names no resources** (INCOSE *Guide to Writing Requirements*).
   One item per need is correct.
-- **A rationale is one or two sentences saying why the requirement exists** (INCOSE; NASA *Systems
-  Engineering Handbook*, NASA/SP-2016-6105 Rev 2, § 4.2 and Appendix C). It is a comment on the text, not an
+- **A rationale says why the requirement exists** — the attribute of INCOSE and the NASA *Systems
+  Engineering Handbook* (NASA/SP-2016-6105 Rev 2, § 4.2 and Appendix C) — **in one or two sentences**,
+  a cap this organisation sets rather than either source. It is a comment on the text, not an
   argument. Analysis and rejected alternatives live in a decision record the rationale points to.
   Chaining decisions with semicolons to fit two sentences is an argument in disguise: find or make
   the record.
 - **A verification item's text is a test case** in the sense of RTCA DO-178C — its conditions, inputs
-  and expected results, read here as given a precondition, apply a stimulus, observe a response. It names the input classes, every boundary its parent states a
-  figure for, and where the response is observed. It never names the procedure: the test's file, its
-  cases within a class, its parametrisation, or where the test gets its expected value. A
+  and expected results, read here as given a precondition, apply a stimulus, observe a response. It
+  names the input classes, every boundary its parent states a figure for, and where the response is
+  observed. It never names the test procedure, which DO-178C keeps apart from the case; where this
+  organisation draws that line, the procedure holds the test's file, its cases within a class, its
+  parametrisation, and where the test gets its expected value. A
   configurable value is stimulated at a value other than its default.
 - **A verification justification, where the tree carries one, is one or two sentences:** what the
   check settles and what it leaves unproven, claiming nothing the cited tests do not perform.

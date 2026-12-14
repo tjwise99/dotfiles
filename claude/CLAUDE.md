@@ -279,4 +279,8 @@ Account **`tjwise99`**. Use `gh` for all API work — it authenticates itself an
   decision as a decision, and tell delegates so in the brief.
 - **On environment problems, stop and ask.** Root-owned files, EACCES, blocked symlinks, processes
   dying on odd signals — one diagnostic to characterise it, then surface it with the specific fix and
-  wait. Don't chain retries or build workarounds; the user can usually fix it in one step.
+  wait. Don't chain retries or build workarounds; the user can usually fix it in one step. **Standing
+  exception: a repo's own gitignored virtualenv left stale by a toolchain change** (its interpreter
+  link pointing at a removed version) **is rebuilt without asking**, with the repo's documented
+  install recipe, removing the stale directory first where the recipe cannot build over it. Say that
+  it was rebuilt.
