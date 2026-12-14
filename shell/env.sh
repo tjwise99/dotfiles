@@ -36,14 +36,18 @@ __wise_path_prefer() {
   unset __wp_out __wp_rest __wp_dir
 }
 
-# Home Manager's session variables, which is what puts ~/.nix-profile/bin on
-# PATH at all — by way of the nix.sh it sources. Guarded on the file, so it
-# skips where standalone Home Manager has not run: the WSL box, and NixOS, where
-# the module form installs into /etc/profiles/per-user and the system already
-# carries that. The script guards itself against being sourced twice.
-if [ -f "${HOME}/.nix-profile/etc/profile.d/hm-session-vars.sh" ]; then
-  . "${HOME}/.nix-profile/etc/profile.d/hm-session-vars.sh"
-fi
+# Home Manager's session variables. Standalone Home Manager (the WSL box)
+# installs into ~/.nix-profile, and its script also puts ~/.nix-profile/bin on
+# PATH by way of the nix.sh it sources. The NixOS module installs into
+# /etc/profiles/per-user, whose bin NixOS puts on PATH but whose variables no
+# system file sources. The script guards itself against being sourced twice.
+for __hm_vars in "/etc/profiles/per-user/${USER:-${LOGNAME:-}}" "${HOME}/.nix-profile"; do
+  if [ -f "${__hm_vars}/etc/profile.d/hm-session-vars.sh" ]; then
+    . "${__hm_vars}/etc/profile.d/hm-session-vars.sh"
+    break
+  fi
+done
+unset __hm_vars
 
 # The front of PATH, most preferred first:
 #
