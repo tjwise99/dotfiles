@@ -22,7 +22,7 @@ EXPECTED_GLYPHS = {"config.jsonc": 42}
 
 RELOAD_SWAY = ["swaymsg", "reload"]
 RELOAD_SWAYNC = ["swaync-client", "--reload-css"]
-RELOAD_WAYBAR = ["systemctl", "--user", "--no-block", "reload", "waybar.service"]
+RELOAD_WAYBAR = ["systemctl", "--user", "--no-block", "try-reload-or-restart", "waybar.service"]
 # (template, output, reload command run once after all outputs are written)
 TARGETS = [
     ("swaync.css.tmpl", HOME / ".config/swaync/style.css", RELOAD_SWAYNC),
