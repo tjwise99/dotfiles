@@ -46,8 +46,9 @@ configs; a palette in Nix, which would need a switch for every colour edit.
 Each generated config carries a header saying so. Edits to them are lost on the next run. The
 command that reloads each consumer is in `TARGETS` in `render.py`.
 
-A reload that fails because its consumer is not running yet (the unit runs before waybar) is
-reported on stderr and ignored: the consumer reads the new files when it starts. A missing
+Waybar is reloaded only if it is running, since the unit runs before it starts. Any other reload
+that fails because its consumer is not running yet is reported on stderr and ignored: the consumer
+reads the new files when it starts. A missing
 greeter copy makes `render.py` exit nonzero after everything else is written.
 
 ## Changing the wallpaper
