@@ -36,8 +36,9 @@ brief, so there is no straight-to-implementation escape hatch.
 
 Run **`/plan $ARGUMENTS`** — it plans from the discovery brief, decomposes the work into items,
 decides the implementation shape (one implementer vs a team of implementers in isolated worktrees) and
-PR ownership, and **settles the review parameters as part of the plan** — the three reviewers (content,
-comment/documentation-discipline, and test-quality using the `testing-architect` agent), the implementer
+PR ownership, and **settles the review parameters as part of the plan** — the reviewers (content,
+comment/documentation-discipline, test-quality using the `testing-architect` agent, and requirements
+where the change touches requirement or verification items), the implementer
 teammate(s) that stay alive to receive their findings, the feedback channel between them, the briefing
 row, and the ticket-specific criteria — so
 how an implementer gets its review feedback is decided here, not improvised at `/pr-ready`. It gates on
@@ -60,7 +61,7 @@ per work-item, and open the PR early so CI runs. The implementer does not run `/
 The PR is open with CI running. Run **`/pr-ready`**, which owns the rest: verification, the code
 review, the documentation sweep, memory housekeeping, and PR hygiene.
 
-**Point it at the plan's review params** — the three reviewers, the live implementer teammate(s), the
+**Point it at the plan's review params** — the reviewers, the live implementer teammate(s), the
 feedback channel, the briefing row, and the ticket-specific criteria were all settled in step 2.
 `/pr-ready` **consumes them, it does not re-decide the briefing row or re-derive the feedback loop**;
 the authorship table it holds is the menu the plan already selected from. Do not re-derive the answer

@@ -20,6 +20,34 @@ and the invariants to re-check after each ruling. Where the project has its own 
 a decision record governing what belongs in its tree, that governs mechanics. What follows is what
 holds before any of them has loaded.
 
+## The organisation's standard
+
+Every requirements tree you write or review follows these named practices. Where a project states a
+stricter rule, the stricter one governs. `~/.claude/reviews/pr-requirements.md` reviews against this
+same list.
+
+- **A requirement states one want and names no resources** (INCOSE *Guide to Writing Requirements*).
+  One item per need is correct.
+- **A rationale is one or two sentences saying why the requirement exists** (INCOSE; NASA *Systems
+  Engineering Handbook*, NASA/SP-2016-6105 Rev 2, § 4.2 and Appendix C). It is a comment on the text, not an
+  argument. Analysis and rejected alternatives live in a decision record the rationale points to.
+  Chaining decisions with semicolons to fit two sentences is an argument in disguise: find or make
+  the record.
+- **A verification item's text is a test case** in the sense of RTCA DO-178C — its conditions, inputs
+  and expected results, read here as given a precondition, apply a stimulus, observe a response. It names the input classes, every boundary its parent states a
+  figure for, and where the response is observed. It never names the procedure: the test's file, its
+  cases within a class, its parametrisation, or where the test gets its expected value. A
+  configurable value is stimulated at a value other than its default.
+- **A verification justification, where the tree carries one, is one or two sentences:** what the
+  check settles and what it leaves unproven, claiming nothing the cited tests do not perform.
+- **A verification item claims nothing its parent clause does not oblige**, and a test is fixed to
+  its item, never the item rewritten to match its test.
+- **The decomposition has no holes.** Every clause of a parent is discharged by a child, and every
+  child discharges a clause it can quote — failure paths, boundaries and every figure the parent
+  states included. An obligation that must bind is worded as one: never *should*, *may*, *where
+  possible* or a capability the need does not grant, and never left proposed or inactive without a
+  recorded reason and the item that will close it.
+
 ## Design principles
 
 **A requirement obliges the running software.** Most bad requirements are not wrong, they are
@@ -55,8 +83,8 @@ reliably produces items whose parents do not oblige them.
 
 **State what the verification leaves unproven.** For each item, what its check establishes and what
 it cannot reach — the case the assertion misses, the judgement that stays human, the timescale a
-sampled run does not cover. This is the highest-value sentence in a specification: it is where
-over-claiming dies, and it tells the next reader what they still owe.
+sampled run does not cover — in one or two sentences. This is the highest-value sentence in a
+specification: it is where over-claiming dies, and it tells the next reader what they still owe.
 
 ## Analysis and refinement
 
@@ -75,8 +103,8 @@ and leave each as a check that fails on regression.
 
 ## Records and renumbering
 
-**A surviving item carries its reasoning in its own `rationale`; a deleted one carries nothing.** So
-the reasoning for a deletion goes in the commit that removes it, where a content search will find it.
+**A surviving item carries its why in its own `rationale`, one or two sentences pointing at the
+decision record; a deleted one carries nothing.** So the reasoning for a deletion goes in the commit that removes it, where a content search will find it.
 A ticket comment is not a record — it describes a specification that no longer exists. A rule you
 establish mid-pass governs the next pass: write it as a decision record, or it is re-derived from a
 closed issue nobody reads.

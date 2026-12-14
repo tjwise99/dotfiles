@@ -97,8 +97,9 @@ unneeded work enter.
   enough into `/pr-ready` to state three things, so the review loop is decided here and not improvised
   when the diff lands:
   - **The feedback path — who reviews, and how findings reach the implementer.** This is the one that
-    keeps getting skipped: name the **three reviewers** (a content reviewer, a comment/documentation-
-    discipline reviewer, and a test-quality reviewer using the `testing-architect` agent — `/pr-ready`
+    keeps getting skipped: name the **reviewers** (a content reviewer, a comment/documentation-
+    discipline reviewer, a test-quality reviewer using the `testing-architect` agent, and a
+    requirements reviewer wherever the diff touches requirement or verification items — `/pr-ready`
     §6 fixes this split, cite it rather than re-deriving it), name the **implementer teammate(s) that
     stay alive to receive their findings**, and state the **channel** — each reviewer takes findings
     *straight to the implementer* by `SendMessage`; they settle between themselves any mechanical or
@@ -123,9 +124,10 @@ unneeded work enter.
     its reviewer to distrust, and the plan only records the row. For the `/work-ticket` flow the row
     is already fixed: code is written by a subagent from a plan this thread wrote, and orchestrator
     mode runs the review as a reviewer–implementer team regardless —
-    so the row is `authorship: agent-from-lead-plan` and the three reviewers are fresh-context
+    so the row is `authorship: agent-from-lead-plan` and the reviewers are fresh-context
     teammates (e.g. two `independent-reviewer` teammates on the `pr-content` and `pr-docs-discipline`
-    mandates, plus a `testing-architect` teammate on `pr-test-quality`, spawned review-only, no edit
+    mandates, plus a `testing-architect` teammate on `pr-test-quality` and, where requirements change, a
+    `systems-requirements-engineer` teammate on `pr-requirements`, both spawned review-only, no edit
     tools), feeding the implementer teammate(s) `/implement` leaves running.
   - **The ticket-specific criteria** the review must verify — the checks particular to *this* change (a
     contract it must not break, an observable it must preserve, an edge case discovery surfaced), on top

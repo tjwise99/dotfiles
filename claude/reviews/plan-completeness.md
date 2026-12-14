@@ -49,7 +49,8 @@ two of you pull in opposite directions on purpose.
    documents that govern its area. Do not read it against the ticket alone.
 4. **Check the review params (`/plan` §3), not only implementer-facing holes.** The feedback path is
    an orchestration decision the implementer does not build, so the question above walks past a
-   half-specified one. Are all three reviewers named, the live implementer teammate(s) named, the
+   half-specified one. Are the reviewers named — the requirements reviewer too wherever the diff will touch
+   requirement or verification items — the live implementer teammate(s) named, the
    channel and the escalation boundary stated? Does every ticket-specific criterion cite an authority
    outside the plan, or is one a ruling restated?
 5. **Check the test design and the TDD pairing.** Where the ticket changes code, does the plan carry

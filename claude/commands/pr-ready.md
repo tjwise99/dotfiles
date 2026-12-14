@@ -11,7 +11,7 @@ decision.
 
 This command is **source-agnostic**: it runs the same way whether the human wrote the code, an agent
 wrote it in another context, or you wrote it yourself in this session. The review in step 6 always runs
-as three dedicated reviewers; what changes with authorship is only how they are briefed — see step 6.
+as dedicated reviewers on disjoint mandates; what changes with authorship is only how they are briefed — see step 6.
 
 **Discover the repo's conventions; don't assume them.** Before starting, skim `CONTRIBUTING.md`,
 `CLAUDE.md`, and any docs index (`docs/README.md`) for: the gate commands, the merge strategy, the
@@ -104,7 +104,7 @@ Once code and docs are final, review the **full diff** (`git diff origin/<base>.
 each against the real artifact with real data, not a fixture; hunt the class behind the instance;
 leave each as a check that fails on regression. Not a quota — a clean diff is clean.
 
-**Review runs as three separate reviewer agents, in every mode — never one combined pass, never a
+**Review runs as separate reviewer agents, in every mode — never one combined pass, never a
 review you hold only in your own head.** Comment/documentation discipline and test quality are each
 the first thing a correctness-focused read skims past, so each gets its own reviewer with its own
 mandate:
@@ -117,12 +117,16 @@ mandate:
   the same restriction `independent-reviewer` carries by design) — whether the diff's tests
   meaningfully verify behaviour rather than merely execute lines for coverage. Mandate:
   `~/.claude/reviews/pr-test-quality.md`.
+- A **requirements reviewer** (the `systems-requirements-engineer` agent, spawned review-only like
+  the test-quality reviewer), spawned **only when the diff adds, edits or deletes a requirement or
+  verification item** — whether each is written to the organisation's requirements standard and still
+  obliges what it did. Mandate: `~/.claude/reviews/pr-requirements.md`.
 
-All three read the same diff on disjoint mandates and report independently. Spawning three agents even
+All of them read the same diff on disjoint mandates and report independently. Spawning them even
 when you could read the diff yourself is deliberate: each lens is one that otherwise vanishes.
 
 **If the plan supplied review params** (the `/work-ticket` flow settles them in `/plan` §3) **use them,
-do not re-derive them — before you choose or spawn anything.** The plan already names the three
+do not re-derive them — before you choose or spawn anything.** The plan already names the
 reviewers, the implementer teammate(s) that stay alive to receive findings, the feedback channel, the
 briefing row, and the ticket-specific criteria; apply that. The criteria reach the reviewers in the
 plan they read, as a floor beneath each mandate — never restate them in a spawn prompt. Deriving your
@@ -132,9 +136,9 @@ own reviewer or loop here is exactly how the plan's pinned-down review loop gets
 whether or not orchestrator mode is on. Orchestrator mode (the `/work-ticket` flow leaves it on
 through this step) additionally gates `git diff …`, `Read`, and `Edit` on this thread; without it,
 nothing stops you sitting in the loop except this rule, so the rule is the same either way. The
-implementer(s) alive to receive findings are named teammates; spawn **all three reviewers** as
+implementer(s) alive to receive findings are named teammates; spawn **every reviewer above** as
 teammates too, each with the spawn prompt below — its mandate file and inputs,
-not your account of the work. You spawn nothing else and relay nothing during the loop. The test-quality teammate is spawned review-only (no edit tools), the
+not your account of the work. You spawn nothing else and relay nothing during the loop. The test-quality and requirements teammates are spawned review-only (no edit tools), the
 same restriction the `independent-reviewer` teammates carry by design. Each reviewer takes its
 findings **straight to the implementer** by `SendMessage`; they settle loop findings (below) between
 themselves and you neither sit in that loop nor re-dispatch fixes. What reaches **you** is only what is
@@ -224,7 +228,7 @@ Lean on CI for the gate exactly as in step 3 — the mandates tell each reviewer
 
 ### Applying findings
 
-All three reviewers' findings converge on the same diff; apply them the same way.
+Every reviewer's findings converge on the same diff; apply them the same way.
 
 **When the review runs as a team, fixes happen in the implementer teammate, not on this thread** —
 each reviewer sends its findings straight to the implementer, so you neither apply fixes nor relay

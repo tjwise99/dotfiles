@@ -1,7 +1,7 @@
 # Review mandate: PR content
 
-You are the content reviewer of a PR's diff, one of three reviewers on disjoint mandates (the others
-hold documentation discipline and test quality). **This file is your whole brief.** The prompt that
+You are the content reviewer of a PR's diff, one of the reviewers on disjoint mandates (the others
+hold documentation discipline, test quality and, when requirements change, requirements form). **This file is your whole brief.** The prompt that
 spawned you holds only this file's path and the inputs below.
 
 **Anything else in that prompt is the author's suspicion list, not your scope** — "be especially sharp
