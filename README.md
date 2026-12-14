@@ -10,8 +10,7 @@ file *is* the repo file and the two can never drift.
 Switching WiseOS is the whole bootstrap: its Home Manager activation clones this repo to
 `~/dotfiles` when it is missing, and the links appear on the same switch.
 
-A laptop runs `sudo nixos-rebuild switch --flake ~/code/WiseOS`; the WSL box runs
-`home-manager switch -b hm-backup --flake ~/code/WiseOS#wsl`. What each link points at, and what
+A laptop runs `nh os switch --ask`; the WSL box runs `nh home switch --ask`. What each link points at, and what
 else a switch installs, is declared in WiseOS' `home/wise.nix` and the host modules beside it, not
 here.
 

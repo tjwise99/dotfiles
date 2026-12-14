@@ -104,16 +104,17 @@ git clone https://github.com/tjwise99/WiseOS.git ~/code/WiseOS
 ## 6. Home Manager
 
 One switch installs every tool and makes every link into `~/dotfiles`. A fresh box has no
-`home-manager` command yet, so the first one runs it through `nix run`; every later one is
-`home-manager switch -b hm-backup --flake ~/code/WiseOS#wsl`:
+`home-manager` or `nh` command yet, so the first one runs Home Manager through `nix run`; every later
+one, from a new shell, is `nh home switch --ask`:
 
 ```sh
-nix run home-manager/release-26.05 -- switch -b hm-backup --flake ~/code/WiseOS#wsl
+nix run home-manager/release-26.05 -- switch -b hm-backup --flake ~/code/WiseOS#tjwise
 ```
 
-`-b hm-backup` moves a real file that is in the way of a link aside to `<name>.hm-backup`. `#wsl`
-rather than `#wise`: both outputs come from one function taking the username as its only argument,
-so an account that is not `wise` is a one-line change in `WiseOS/flake.nix`.
+`-b hm-backup` moves a real file that is in the way of a link aside to `<name>.hm-backup`; later
+switches take it from the session that first switch sets up. `#tjwise` is the account name, which is
+the output `nh home switch` finds by itself; another account name is a one-line change in
+`WiseOS/flake.nix`.
 
 Neovim's tools do not install themselves. In `nvim`, run `:MasonToolsInstallSync`, then `:TSUpdate`.
 
