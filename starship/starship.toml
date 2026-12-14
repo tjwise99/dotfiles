@@ -20,7 +20,7 @@ $jobs\
 $python\
 $username\
 $hostname\
-${env_var.RANGER_LEVEL}\
+${env_var.YAZI_LEVEL}\
 $nix_shell\
 $character"""
 
@@ -104,9 +104,9 @@ format = "[\ue0b2](fg:0)[ $user]($style)"
 [hostname]
 format = "[@$hostname ](fg:3 bg:0)"
 
-# Set inside a shell ranger spawned.
-[env_var.RANGER_LEVEL]
-format = "[\ue0b2](fg:0)[ ▲ ranger ](fg:3 bg:0)"
+# Set inside a shell yazi spawned.
+[env_var.YAZI_LEVEL]
+format = "[\ue0b2](fg:0)[ ▲ yazi ](fg:3 bg:0)"
 
 [nix_shell]
 format = "[\ue0b2](fg:4)[ $symbol$name ](fg:0 bg:4)"

@@ -30,7 +30,7 @@ alias dirsize='sudo du -hc . | sort -rh | head -20'
 # so on a host that has not finished a Home Manager switch it is absent, and an unguarded
 # alias would take `vim` down with it rather than falling back to the vim that is
 # there. EDITOR stays on vim deliberately — an alias reaches this shell only, so
-# pointing git, ranger and sudoedit at nvim is a separate decision from this one.
+# pointing git, yazi and sudoedit at nvim is a separate decision from this one.
 command -v nvim >/dev/null 2>&1 && alias vim='nvim'
 
 # zoxide takes over `cd` rather than adding a second `z` command. That is what
@@ -50,23 +50,9 @@ if command -v zoxide >/dev/null 2>&1 && [ "${CLAUDECODE:-}" != "1" ]; then
   eval "$(zoxide init --cmd cd zsh)"
 fi
 
-# Leave the shell in whatever directory ranger quit from. --choosedir writes the
-# final path to a temp file; `command` avoids recursing into this function.
-ranger() {
-  local tmp dest
-  tmp="$(mktemp -t ranger-cd.XXXXXX)" || return 1
-  command ranger --choosedir="${tmp}" -- "${@:-${PWD}}"
-  if [ -f "${tmp}" ]; then
-    dest="$(cat -- "${tmp}")"
-    if [ -n "${dest}" ] && [ -d "${dest}" ] && [ "${dest}" != "${PWD}" ]; then
-      cd -- "${dest}" || :
-    fi
-  fi
-  rm -f -- "${tmp}"
-}
-
-# The same for yazi: --cwd-file gets the directory it quit from (q; Q quits
-# without writing it).
+# Leave the shell in whatever directory yazi quit from. --cwd-file writes it to a
+# temp file on q (Q quits without writing); `command` avoids recursing into this
+# function.
 yazi() {
   local tmp dest
   tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return 1

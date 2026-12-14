@@ -98,7 +98,7 @@ different files for two different kinds of shell:
 | File | Read by | Holds |
 | --- | --- | --- |
 | `shell/env.sh` | `~/.zshenv` — **every** zsh — and `~/.profile` | mise PATH, askpass, `gh` auth, `EDITOR` |
-| `shell/interactive.sh` | `~/.zshrc` — interactive only | aliases, the `ranger` wrapper, sync health |
+| `shell/interactive.sh` | `~/.zshrc` — interactive only | aliases, the `yazi` wrapper, sync health |
 
 `~/.zshrc` is not read by `ssh host <command>` or by a zsh script, so environment placed there
 reaches neither: before `~/.zshenv` existed, `env -i zsh -c 'command -v rg'` found nothing, because

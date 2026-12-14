@@ -38,7 +38,7 @@ floating_modifier $mod normal
 
 bindsym $mod+shift+Return exec alacritty
 bindsym $mod+shift+b exec brave
-bindsym $mod+shift+f exec alacritty -e ranger
+bindsym $mod+shift+f exec alacritty -e yazi
 bindsym $mod+Shift+q kill
 
 bindsym $mod+space exec rofi -show drun

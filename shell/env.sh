@@ -118,8 +118,8 @@ fi
 
 # Resolved rather than hardcoded to /usr/bin/vim: the path differs per host, and
 # where vim is absent EDITOR is left as the system set it rather than pointed at
-# something that will not run. ranger's rifle opens text files with
-# ${VISUAL:-$EDITOR}, which is what makes this ranger's editor setting.
+# something that will not run. yazi opens text files with $EDITOR, which is
+# what makes this yazi's editor setting.
 if _vim="$(command -v vim 2>/dev/null)"; then
   export EDITOR="${_vim}" VISUAL="${_vim}"
 fi

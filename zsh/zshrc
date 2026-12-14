@@ -136,7 +136,7 @@ HISTSIZE=10000
 SAVEHIST=10000
 setopt appendhistory inc_append_history histignorealldups histignorespace
 
-# Aliases, the ranger wrapper and the sync health report. The environment —
+# Aliases, the yazi wrapper and the sync health report. The environment —
 # PATH, askpass, gh auth, EDITOR — is not here: ~/.zshenv has already sourced
 # shell/env.sh, for this shell and for the non-interactive ones that never read
 # this file.
