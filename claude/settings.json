@@ -200,7 +200,8 @@
   "feedbackDrafts": "off",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
     }
   },
   "promptSuggestionEnabled": false,
@@ -209,6 +210,7 @@
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
+  "autoCompactEnabled": true,
   "idleCompaction": false,
   "autoScrollEnabled": false,
   "teammateMode": "in-process",
