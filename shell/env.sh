@@ -41,7 +41,7 @@ __wise_path_prefer() {
 # PATH by way of the nix.sh it sources. The NixOS module installs into
 # /etc/profiles/per-user, whose bin NixOS puts on PATH but whose variables no
 # system file sources. The script guards itself against being sourced twice.
-for __hm_vars in "/etc/profiles/per-user/${USER:-${LOGNAME:-}}" "${HOME}/.nix-profile"; do
+for __hm_vars in "/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}" "${HOME}/.nix-profile"; do
   if [ -f "${__hm_vars}/etc/profile.d/hm-session-vars.sh" ]; then
     . "${__hm_vars}/etc/profile.d/hm-session-vars.sh"
     break
