@@ -25,7 +25,7 @@ reboot of the VM, not a shell restart. A host with no timer writes no failure
 marker either, so silence there would mean both "backed up fine" and "has never
 backed up".
 
-**A Nerd Font.** The prompt is powerlevel10k and draws with glyphs outside
+**A Nerd Font.** The prompt is starship and draws with glyphs outside
 normal Unicode. Without one the prompt renders as boxes. The font is installed
 on the *Windows* side — Ubuntu's font packages do nothing for Windows Terminal.
 Install JetBrainsMono Nerd Font from nerdfonts.com, then set it in Windows

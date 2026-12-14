@@ -1,0 +1,120 @@
+# One-line powerline prompt; the glyphs need a Nerd Font.
+#
+# Every segment draws its own separators, so a module can be added, dropped or
+# reordered without touching its neighbours. Colours are xterm-256 indices.
+# Glyphs are written as escapes because they sit in the Unicode private-use
+# area: \ue0b0 and \ue0b2 are the powerline arrows.
+#
+# vi visual and replace modes have no label: starship reports only normal mode
+# under zsh.
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+
+format = "$os$directory$git_branch$git_commit$git_state$git_status"
+right_format = """
+$status\
+$cmd_duration\
+$jobs\
+$python\
+$username\
+$hostname\
+${env_var.RANGER_LEVEL}\
+$nix_shell\
+$character"""
+
+[os]
+disabled = false
+format = "[ $symbol](fg:30 bg:7)"
+
+[os.symbols]
+NixOS = "\uf313 "
+Ubuntu = "\uf31b "
+Linux = "\uf17c "
+
+[directory]
+format = "[ $read_only$path ](fg:254 bg:30)[\ue0b0](fg:30)"
+read_only = "\uf023 "
+truncation_length = 0
+truncate_to_repo = false
+
+[git_branch]
+format = "[ $symbol$branch ](fg:0 bg:2)[\ue0b0](fg:2)"
+symbol = "\ue0a0 "
+
+# Detached HEAD only.
+[git_commit]
+tag_disabled = false
+tag_symbol = " #"
+format = "[ @$hash$tag ](fg:0 bg:2)[\ue0b0](fg:2)"
+
+# Mid-rebase, merge, cherry-pick or bisect.
+[git_state]
+format = "[ $state( $progress_current/$progress_total) ](fg:0 bg:1)[\ue0b0](fg:1)"
+
+[git_status]
+format = "([ $all_status$ahead_behind](fg:0 bg:3)[\ue0b0](fg:3))"
+conflicted = "~$count "
+ahead = "⇡$count "
+behind = "⇣$count "
+diverged = "⇡$ahead_count⇣$behind_count "
+untracked = "?$count "
+stashed = "*$count "
+modified = "!$count "
+staged = "+$count "
+renamed = "»$count "
+deleted = "✘$count "
+
+[status]
+disabled = false
+format = "$symbol"
+success_symbol = "[\ue0b2](fg:0)[ ✔ ](fg:2 bg:0)"
+symbol = "[\ue0b2](fg:1)[ $status ✘ ](fg:3 bg:1)"
+recognize_signal_code = false
+pipestatus = true
+pipestatus_separator = "[|](fg:7 bg:0)"
+success_style = "fg:2 bg:0"
+failure_style = "fg:1 bg:0"
+pipestatus_segment_format = "[$status]($style)"
+pipestatus_format = "[\ue0b2](fg:0)[ $pipestatus ](bg:0)"
+
+[cmd_duration]
+min_time = 3_000
+format = "[\ue0b2](fg:3)[ $duration \uf252 ](fg:0 bg:3)"
+
+[jobs]
+symbol = "\uf013"
+number_threshold = 2
+format = "[\ue0b2](fg:0)[ $symbol$number ](fg:6 bg:0)"
+
+# An active virtualenv only, not every directory holding a .py file.
+[python]
+detect_extensions = []
+detect_files = []
+format = "[\ue0b2](fg:4)[ $symbol$virtualenv ](fg:0 bg:4)"
+symbol = "\ue73c "
+
+# user@host over SSH or as root only; root in red.
+[username]
+style_user = "fg:3 bg:0"
+style_root = "fg:1 bg:0"
+format = "[\ue0b2](fg:0)[ $user]($style)"
+
+[hostname]
+format = "[@$hostname ](fg:3 bg:0)"
+
+# Set inside a shell ranger spawned.
+[env_var.RANGER_LEVEL]
+format = "[\ue0b2](fg:0)[ ▲ ranger ](fg:3 bg:0)"
+
+[nix_shell]
+format = "[\ue0b2](fg:4)[ $symbol$name ](fg:0 bg:4)"
+symbol = "\uf313 "
+
+# vi normal mode shows as a label; insert mode shows nothing.
+[character]
+format = "$symbol"
+success_symbol = ""
+error_symbol = ""
+vimcmd_symbol = "[\ue0b2](fg:2)[ NORMAL ](fg:0 bg:2)"

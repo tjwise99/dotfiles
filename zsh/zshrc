@@ -1,14 +1,14 @@
 # ~/.zshrc — interactive zsh. Deployed on every host.
 #
-# Plugins and prompt come from Home Manager's one path, ~/.local/share/zsh/plugins,
+# Plugins come from Home Manager's one path, ~/.local/share/zsh/plugins,
 # not /usr/share: Ubuntu names them differently and puts them elsewhere than
 # NixOS, so sourcing by distro path would make this file behave according to
 # which box it landed on. WiseOS' home/wise.nix pins the versions.
 
 # vi keymap. zsh would also reach it on its own, since it picks from EDITOR and
 # shell/env.sh sets that to vim — choosing it here is what makes the rest of
-# this file's bindings deliberate rather than a side effect. The vi_mode segment
-# in ~/.p10k.zsh reports which mode the line is in.
+# this file's bindings deliberate rather than a side effect. The prompt's NORMAL
+# label, from starship/starship.toml, reports which mode the line is in.
 #
 # Before every bindkey below, which it would otherwise reset.
 bindkey -v
@@ -33,9 +33,11 @@ zstyle ':completion:*' accept-exact '*(N)'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
 
-# ~/.p10k.zsh is the generated prompt config, tracked as zsh/p10k.zsh.
-source "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme"
-[[ -r "${HOME}/.p10k.zsh" ]] && source "${HOME}/.p10k.zsh"
+# The prompt reads ~/.config/starship.toml, tracked as starship/starship.toml.
+# Guarded like the nvim alias in shell/interactive.sh: starship arrives from Home
+# Manager, so a host that pulled this file before its switch keeps zsh's default
+# prompt rather than erroring on every shell.
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
 source "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
 source "${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh"
@@ -106,7 +108,7 @@ bindkey -M vicmd 'ys' add-surround
 bindkey -M visual 'S' add-surround
 
 # Block cursor in normal mode, beam in insert. Added as hooks rather than by
-# defining zle-line-init directly, which powerlevel10k also installs.
+# defining zle-keymap-select directly, which starship also installs.
 autoload -Uz add-zle-hook-widget
 _cursor_for_keymap() {
   case ${KEYMAP} in

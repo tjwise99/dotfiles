@@ -23,7 +23,7 @@ session.
 
 | Path | Contents |
 | --- | --- |
-| `shell/`, `zsh/`, `git/`, `gh/` | Shell and tool config |
+| `shell/`, `zsh/`, `starship/`, `git/`, `gh/` | Shell and tool config |
 | `nvim/` | NvChad-based Neovim config, vendored from upstream |
 | `claude/` | `CLAUDE.md`, agents, skills, commands |
 | `local/` | Gitignored. Keys and machine-specific config |
@@ -70,7 +70,7 @@ font belongs to the Windows terminal emulator, so it is not a package this repo 
 
 ## Shells
 
-zsh is the login shell on both hosts, and `zsh/zshrc` is deployed on both. It sources its prompt and
+zsh is the login shell on both hosts, and `zsh/zshrc` is deployed on both. It sources its
 plugins from `~/.local/share/zsh/plugins/`, which Home Manager fills from nixpkgs (WiseOS'
 `home/wise.nix`; `zsh-completions` is the site-functions directory), rather than from `/usr/share` —
 Ubuntu names them differently and puts them elsewhere than NixOS, and sourcing by distro path would
@@ -89,8 +89,8 @@ behave as they do in vim. Every binding for a named key is installed in `viins` 
 and insert mode keeps `^A ^E ^W ^U ^K ^R` and a working backspace, so no existing habit has to be
 unlearned before normal mode is worth reaching for. `KEYTIMEOUT=1` is what makes Escape respond
 immediately; the escape sequences that would otherwise be lost to it are bound explicitly rather
-than resolved by timing. The mode itself is reported by the `vi_mode` segment in `~/.p10k.zsh` and
-by the cursor, which is a block in normal mode and a beam in insert.
+than resolved by timing. The mode itself is reported by the prompt's `NORMAL` label and by the
+cursor, which is a block in normal mode and a beam in insert.
 
 The shell config is split by *when zsh reads it*, not by what it configures, because zsh reads two
 different files for two different kinds of shell:
