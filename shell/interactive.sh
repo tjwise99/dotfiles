@@ -65,6 +65,21 @@ ranger() {
   rm -f -- "${tmp}"
 }
 
+# The same for yazi: --cwd-file gets the directory it quit from (q; Q quits
+# without writing it).
+yazi() {
+  local tmp dest
+  tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return 1
+  command yazi "$@" --cwd-file="${tmp}"
+  if [ -f "${tmp}" ]; then
+    dest="$(cat -- "${tmp}")"
+    if [ -n "${dest}" ] && [ -d "${dest}" ] && [ "${dest}" != "${PWD}" ]; then
+      cd -- "${dest}" || :
+    fi
+  fi
+  rm -f -- "${tmp}"
+}
+
 # ------------------------------------------------------------ sync health --
 #
 # Two signals, because they fail differently. The marker means a run happened
