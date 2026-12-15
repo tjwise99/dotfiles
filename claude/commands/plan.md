@@ -99,7 +99,7 @@ unneeded work enter.
   - **The feedback path — who reviews, and how findings reach the implementer.** This is the one that
     keeps getting skipped: name the **reviewers** (a content reviewer, a comment/documentation-
     discipline reviewer, a test-quality reviewer using the `testing-architect` agent, and a
-    requirements reviewer wherever the diff touches requirement or verification items — `/pr-ready`
+    requirements reviewer, all four on every PR — `/pr-ready`
     §6 fixes this split, cite it rather than re-deriving it), name the **implementer teammate(s) that
     stay alive to receive their findings**, and state the **channel** — each reviewer takes findings
     *straight to the implementer* by `SendMessage`; they settle between themselves any mechanical or

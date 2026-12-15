@@ -118,9 +118,10 @@ mandate:
   meaningfully verify behaviour rather than merely execute lines for coverage. Mandate:
   `~/.claude/reviews/pr-test-quality.md`.
 - A **requirements reviewer** (the `systems-requirements-engineer` agent, spawned review-only like
-  the test-quality reviewer), spawned **only when the diff adds, edits or deletes a requirement or
-  verification item** — whether each is written to the organisation's requirements standard and still
-  obliges what it did. Mandate: `~/.claude/reviews/pr-requirements.md`.
+  the test-quality reviewer), spawned on **every** PR — whether each requirement or verification item
+  the diff adds, edits or deletes is written to the organisation's requirements standard and still
+  obliges what it did, and, where the diff touches none, whether it should have. Mandate:
+  `~/.claude/reviews/pr-requirements.md`.
 
 All of them read the same diff on disjoint mandates and report independently. Spawning them even
 when you could read the diff yourself is deliberate: each lens is one that otherwise vanishes.
