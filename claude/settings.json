@@ -78,7 +78,8 @@
     ],
     "deny": [
       "Bash(git -C * worktree add *)",
-      "Bash(git worktree add *)"
+      "Bash(git worktree add *)",
+      "AskUserQuestion"
     ],
     "defaultMode": "auto"
   },
