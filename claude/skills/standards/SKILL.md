@@ -14,8 +14,9 @@ description: >-
 # Standards quick reference
 
 What each standard is for, so a judgement can cite it by name and clause. Which standards a repo
-follows, and how far, is that repo's own statement (its requirements README, CONTRIBUTING, ADRs) and
-governs; this file never records it. Follow a standard's practice; never claim conformance.
+follows, and how far, is that repo's own statement (its requirements README, CONTRIBUTING, ADRs); this
+file never records it. Where a standard applies and a repo does not follow it, propose adopting it: a
+repo's gap is never a reason to skip a standard. Claim conformance only where it has been shown.
 
 ## Requirements
 - **ISO/IEC/IEEE 29148:2018** — characteristics of a requirement: necessary, appropriate, unambiguous,
