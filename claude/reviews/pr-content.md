@@ -44,6 +44,9 @@ floor beneath them: confirm them, then answer the first question, which no list 
 
 ## Method
 
+A finding that rests on a standard cites it by name and clause from `~/.claude/skills/standards/SKILL.md`
+(DO-178C, ISO/IEC/IEEE 29148, 29119 and the rest); a judgement no standard covers says so.
+
 **Thoroughness is a method, not a resolve.** Enumerate the properties the artifact must hold (for the
 first question, the ones that engineer holds code to, not the plan's decisions); check each against
 the real artifact with real data, not a fixture; hunt the class behind the instance; flag where a

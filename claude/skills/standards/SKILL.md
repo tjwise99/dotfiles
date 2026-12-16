@@ -1,85 +1,83 @@
 ---
 name: standards
 description: >-
-  Quick reference of the published standards and widely observed practices that ground engineering
-  judgement here: requirements writing (ISO/IEC/IEEE 29148, INCOSE GtWR, NASA SE Handbook), software
-  assurance and verification (DO-178C, DO-330, NPR 7150.2, ECSS), testing (29119, IEEE 1012, MC/DC),
-  partitioning and architecture (ARINC 653, C4, ADRs), flight coding standards (JSF AV C++, JPL, Power
-  of 10, MISRA), supply chain and process (SLSA, OpenSSF, SBOM, Conventional Commits, SemVer). Load
-  before writing or judging a requirement, a test or test design, an architecture or design decision, a
-  coding rule, a gate or a process rule, and whenever a choice could be settled by citing a standard.
+  Quick reference of published standards and widely observed practices to cite as the basis for
+  engineering judgement: requirements writing (ISO/IEC/IEEE 29148, INCOSE GtWR, NASA SE Handbook,
+  EARS), assurance and verification (DO-178C, DO-330, ARP4754B/4761A, NPR 7150.2, ECSS, IEEE 1012),
+  testing (29119, MC/DC, fuzzing), partitioning and architecture (ARINC 653, C4, ADRs, OpenAPI), coding
+  standards (JSF AV C++, JPL, Power of 10, MISRA), supply chain and release (SLSA, in-toto, Sigstore,
+  SBOM, VEX, OCI, SemVer, Conventional Commits, ISO 8601). Load before writing or judging a
+  requirement, a test or test design, an architecture or design decision, a coding rule, a gate or a
+  process rule.
 ---
 
 # Standards quick reference
 
-## How to use it
-- **Ground every engineering judgement in a named standard or widely observed practice, and cite it
-  by name and clause** (e.g. "DO-178C 6.4.2.2 robustness cases"). An agent's own preference is not a
-  basis.
-- **A repo's own adoption governs**: read its requirements README, CONTRIBUTING and ADRs first. A
-  stricter project rule wins over this list.
-- **Adopt a practice, never claim conformance.** Repos take a standard's practice (DO-178C's split of
-  test case from procedure) without certifying to it; say "follows", never "compliant".
-- **When nothing here settles it, research before inventing**: published standards, then widely
-  observed industry practice, then existing tooling. Prefer adopting a tool that automates writing,
-  checking or testing to the standard over a manual discipline or a hand-built checker; build only
-  what no tool covers, and record the trade study as an ADR.
-- Status: **adopted** (a repo follows it; where noted) or **reference** (cite for judgement, not
-  adopted as a rule).
+What each standard is for, so a judgement can cite it by name and clause. Which standards a repo
+follows, and how far, is that repo's own statement (its requirements README, CONTRIBUTING, ADRs) and
+governs; this file never records it. Follow a standard's practice; never claim conformance.
 
 ## Requirements
-| Standard | Cite it for | Status |
-|---|---|---|
-| ISO/IEC/IEEE 29148:2018 | Characteristics of a requirement (necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct, conforming) and of a set (complete, consistent, feasible, comprehensible, able to be validated). An item's text stands alone: complete and singular, naming no other item | adopted (WiseKiosk tree, wise-ci check-reqs) |
-| INCOSE *Guide to Writing Requirements* v4 (INCOSE-TP-2010-006-04, 2023) | Rules for writing a requirement statement; one want per item, no resources named; rationale as an attribute | adopted |
-| NASA *Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2, §4.2 and Appendix C | Rationale (why the requirement exists), decomposition, verification methods (test, analysis, inspection, demonstration) | adopted |
-| EARS (Easy Approach to Requirements Syntax, Mavin et al.) | Sentence templates for event-, state- and unwanted-behaviour requirements | reference |
-| ISO/IEC/IEEE 15288 | System life cycle processes; where requirements, V&V and integration sit | reference |
+- **ISO/IEC/IEEE 29148:2018** — characteristics of a requirement: necessary, appropriate, unambiguous,
+  complete, singular, feasible, verifiable, correct, conforming; of a set: complete, consistent,
+  feasible, comprehensible, able to be validated. *Complete* and *singular* mean an item's text stands
+  alone and states one thing.
+- **INCOSE *Guide to Writing Requirements*, v4 (INCOSE-TP-2010-006-04, 2023)** — rules for writing a
+  requirement statement and set; rationale as an attribute; quality characteristics traced to rules.
+- **NASA *Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2** — §4.2 technical requirements
+  definition; Appendix C how to write a good requirement, rationale included; verification by test,
+  analysis, inspection, demonstration.
+- **EARS (Easy Approach to Requirements Syntax, Mavin et al.)** — templates for ubiquitous,
+  event-driven, state-driven, unwanted-behaviour and optional-feature requirements.
+- **ISO/IEC/IEEE 15288** — system life-cycle processes: where requirements, V&V and integration sit.
 
-## Software assurance and verification
-| Standard | Cite it for | Status |
-|---|---|---|
-| RTCA DO-178C | Test case (conditions, inputs, expected results) versus test procedure; requirements-based testing with normal-range (6.4.2.1) and robustness (6.4.2.2) cases; requirements and structural coverage analysis (6.4.4); coverage by level: A statement + decision + MC/DC, B statement + decision, C statement | adopted for the test-case split (WiseKiosk requirements README); its objectives guide gate design; not conformance |
-| RTCA DO-330 | Tool qualification: when a tool's output is trusted without review, the tool needs the assurance the review would have given. Use it to judge whether a gate can replace a human check | reference |
-| RTCA DO-331 / DO-332 | Model-based development; object-oriented techniques | reference |
-| SAE ARP4754B (2023) / ARP4761A (2023) | System development assurance and safety assessment (FHA, FTA, FMEA) above software | reference |
-| NASA NPR 7150.2 (SWE requirements) and NASA-STD-8739.8 | Software engineering and assurance obligations, e.g. SWE-061 coding standards, SWE-185 secure coding | adopted (WiseGncDesign ADR 0008) |
-| ECSS-E-ST-40C / ECSS-Q-ST-80C | Space software engineering and product assurance, e.g. Q-ST-80C 6.3.4 coding standards, E-ST-40C 5.8.3.5 run-time error checks | adopted (WiseGncDesign ADR 0008) |
-| IEEE 1012 | V&V planning and independence; integrity levels | reference |
+## Assurance and verification
+- **RTCA DO-178C** — test case (conditions, inputs, expected results) distinct from test procedure;
+  requirements-based testing with normal-range (6.4.2.1) and robustness (6.4.2.2) cases; requirements
+  and structural coverage analysis (6.4.4); structural coverage by software level: A statement,
+  decision and MC/DC; B statement and decision; C statement.
+- **RTCA DO-330** — tool qualification: a tool whose output is trusted without review needs the
+  assurance that review would have given. The lens for when a gate may replace a human check.
+- **RTCA DO-331 / DO-332** — model-based development; object-oriented and related techniques.
+- **SAE ARP4754B / ARP4761A (both 2023)** — system development assurance; safety assessment (FHA, FTA,
+  FMEA) above software.
+- **NASA NPR 7150.2 and NASA-STD-8739.8** — software engineering and assurance requirements (e.g.
+  SWE-061 coding standards, SWE-135 static analysis, SWE-185 secure coding).
+- **ECSS-E-ST-40C / ECSS-Q-ST-80C** — space software engineering and product assurance (e.g.
+  E-ST-40C 5.8.3.5 run-time error analysis, Q-ST-80C 6.3.4 coding standards).
+- **IEEE 1012** — verification and validation: integrity levels, independence.
 
 ## Testing
-| Standard | Cite it for | Status |
-|---|---|---|
-| ISO/IEC/IEEE 29119 (Part 4: test techniques) | Equivalence partitioning, boundary value analysis, decision tables, state transition, MC/DC as named techniques for deriving cases | reference |
-| DO-178C structural coverage | MC/DC where a decision's conditions each must be shown to affect the outcome | reference; tooling: clang `-fcoverage-mcdc` + `llvm-cov show --show-mcdc` (LLVM 18+, up to 6 conditions per decision by default) |
+- **ISO/IEC/IEEE 29119 (Part 4: test techniques)** — equivalence partitioning, boundary value
+  analysis, decision tables, state transition, MC/DC: named techniques for deriving cases.
+- **MC/DC** — each condition in a decision shown to independently affect its outcome. Tooling: clang
+  `-fcoverage-mcdc` with `llvm-cov show --show-mcdc` (LLVM 18+).
+- **Fuzz testing** — coverage-guided input generation for parsers and boundaries (e.g. `go test
+  -fuzz`, libFuzzer); a test tier, not a replacement for requirements-based cases.
 
 ## Partitioning and architecture
-| Standard | Cite it for | Status |
-|---|---|---|
-| ARINC 653 (Part 1 APEX services, Part 3 conformity) | Space and time partitioning, the major frame and partition windows, sampling and queuing ports, health monitoring. The vocabulary for explaining flight-software structure; say where a framework (F´) differs | reference (the user's mental model) |
-| C4 model (Simon Brown) | Context, container, component views in its notation | adopted (LikeC4 in WiseKiosk) |
-| Architecture Decision Records (Nygard; MADR) | One decision per record, with rejected alternatives | adopted |
+- **ARINC 653** — Part 1 APEX services, Part 3 conformity tests; space and time partitioning, the
+  major frame and partition windows, sampling and queuing ports, health monitoring. The vocabulary for
+  explaining flight-software structure; say where a framework (e.g. F´) differs.
+- **C4 model (Simon Brown)** — context, container, component and code views in its notation.
+- **Architecture Decision Records (Nygard; MADR)** — one decision per record with the alternatives it
+  rejected.
+- **OpenAPI** — machine-readable HTTP boundary contracts and code generation from them.
 
-## Coding standards (flight C/C++)
-| Standard | Cite it for | Status |
-|---|---|---|
-| JSF AV C++ (2005) | C++ rules for safety-critical code (no exceptions, no multiple inheritance, casts) | adopted (WiseGncDesign ADR 0007) |
-| JPL Institutional Coding Standard for C | Fixed allocation, assertions, bounded loops | adopted (WiseGncDesign ADR 0007) |
-| NASA "Power of 10" (Holzmann) | Ten checkable rules for critical code | adopted (WiseGncDesign ADR 0007) |
-| MISRA C++:2023 | Checked by CodeQL, not adopted as the standard | reference |
-| OpenSSF Compiler Options Hardening Guide | Hardened compiler and linker flags | adopted (WiseGncDesign ADR 0007) |
+## Coding standards (C and C++)
+- **JSF AV C++ (2005)** — safety-critical C++: no exceptions (AV 208), restricted multiple inheritance
+  (AV 88), no C-style casts (AV 185).
+- **JPL Institutional Coding Standard for C (2009)** — fixed allocation, assertions, bounded loops.
+- **NASA "Power of 10" (Holzmann, 2006)** — ten checkable rules for critical code.
+- **MISRA C:2023 / MISRA C++:2023** — rule sets most static analyzers can check.
+- **OpenSSF Compiler Options Hardening Guide** — hardened compiler and linker flags.
+- A framework's own coding rules (e.g. F´'s) sit beside these.
 
-## Supply chain and process
-| Standard | Cite it for | Status |
-|---|---|---|
-| SLSA v1 | Build provenance and its attestation | adopted (WiseKiosk CI) |
-| OpenSSF Scorecard and best practices | Repository security posture | reference |
-| SBOM: SPDX, CycloneDX | Image and dependency inventory for CVE scanning | adopted (meta-wisekiosk ADR 0003) |
-| Conventional Commits | PR titles (squash-merge subjects) | adopted (org PROCESS, PROC-009) |
-| Semantic Versioning | Release tags `vX.Y.Z` | adopted (meta-wisekiosk) |
-
-## Tooling that automates compliance
-Doorstop (traceable requirements tree, review stamps), wise-ci `check-reqs` (29148 text rules,
-links, verification attributes), sphinx-needs (requirements in docs), LikeC4 (C4 as code), CodeQL
-(JSF/JPL/Power-of-10/MISRA queries), clang/llvm-cov (MC/DC), `sbom-cve-check` (SBOM CVE scan). Search
-for an existing tool before writing a checker.
+## Supply chain, release and process
+- **SLSA v1** — build provenance levels and the provenance predicate.
+- **in-toto attestations; Sigstore (cosign)** — signed statements about artifacts; keyless signing.
+- **SBOM: SPDX, CycloneDX; VEX** — component inventory and exploitability statements for CVE triage.
+- **OCI image spec annotations** (`org.opencontainers.image.*`) — standard image metadata.
+- **OpenSSF Scorecard** — repository security practices.
+- **Semantic Versioning; Conventional Commits; ISO 8601** — release numbering, commit and PR subjects,
+  dates and times.
