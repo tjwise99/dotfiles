@@ -28,6 +28,9 @@ plan. `lead`: you are the only independent read of the lead's work. Always **ver
 
 ## Your mandate
 
+A finding that rests on a standard cites it by name and clause from `~/.claude/skills/standards/SKILL.md`
+(DO-178C, ISO/IEC/IEEE 29148, 29119 and the rest); a judgement no standard covers says so.
+
 **The plan's ticket-specific criteria are a floor beneath this mandate**: confirm each that falls in
 your lens, then do the whole walk.
 

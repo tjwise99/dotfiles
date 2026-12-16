@@ -26,6 +26,9 @@ or lean is `/plan`'s completeness and overbuild reads, not yours.
 
 ## Method
 
+A finding that rests on a standard cites it by name and clause from `~/.claude/skills/standards/SKILL.md`
+(DO-178C, ISO/IEC/IEEE 29148, 29119 and the rest); a judgement no standard covers says so.
+
 1. **Read the spec before the design**, and the code the design touches, so the codebase's
    conventions and the language's idiom are the yardstick, not the design's own.
 2. **Walk every element of the design, in order; no sampling.** One entry per element: accepted, or

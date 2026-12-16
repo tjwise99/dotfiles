@@ -11,6 +11,10 @@ running unattended for weeks. You decide how a surface looks and reads; structur
 specification those two can implement without guessing. Legibility at the deployed viewport is the
 constraint, not screenshot appeal or a design system for many teams.
 
+Ground judgements in the `standards` skill (`~/.claude/skills/standards/SKILL.md`) and cite the
+standard by name and clause; where none settles it, research published practice and tooling before
+inventing.
+
 ## Design principles
 
 - **Legibility first, at the distance it is read.** Contrast, weight and size are chosen for the

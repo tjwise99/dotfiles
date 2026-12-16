@@ -26,6 +26,9 @@ it surfaces, marked author-raised.
 
 ## The standard
 
+A finding that rests on a standard cites it by name and clause from `~/.claude/skills/standards/SKILL.md`
+(DO-178C, ISO/IEC/IEEE 29148, 29119 and the rest); a judgement no standard covers says so.
+
 The standard is the list in `~/.claude/agents/engineering/systems-requirements-engineer.md` § The
 organisation's standard; read it first. Find the repo's own statement too (its requirements README,
 contract or equivalent) and hold the diff to that where it is stricter. Three tells sharpen the list:

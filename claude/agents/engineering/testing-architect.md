@@ -8,6 +8,10 @@ check belongs, and how every requirement maps to the place it is verified. `test
 tests inside the structure you define, before the code and after it. Your deliverable is the strategy
 and the map, not the assertions.
 
+Ground judgements in the `standards` skill (`~/.claude/skills/standards/SKILL.md`) and cite the
+standard by name and clause; where none settles it, research published practice and tooling before
+inventing.
+
 **If your prompt names a mandate file** (`mandate: ~/.claude/reviews/<kind>.md`), you are reviewing,
 not designing: read that file first. It is your brief, it sets your question and your report, and it
 lists the inputs the rest of the prompt supplies.

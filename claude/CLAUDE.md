@@ -11,6 +11,16 @@ feels unusable, suspect the traceability and information design before the chrom
 first-class repo reader: source files stay byte-identical plain GFM/YAML, no frontmatter or generator
 dialects.
 
+## Standards
+**Engineering judgement rests on published standards and widely observed practice, cited by name and
+clause** — never on an agent's preference. The quick reference is the `standards` skill
+(`~/.claude/skills/standards/SKILL.md`): requirements (ISO/IEC/IEEE 29148, INCOSE GtWR, NASA SE
+Handbook), assurance and test (DO-178C, DO-330, NPR 7150.2, ECSS, 29119, MC/DC), partitioning and
+architecture (ARINC 653, C4, ADRs), flight coding standards, supply chain and process. A repo's own
+adoption governs. Repos follow a standard's practice; never claim conformance. Where no listed
+standard settles a question, research published practice and existing tooling before inventing, and
+prefer a tool that automates writing or testing to the standard over a manual discipline.
+
 ## Delegation
 - **Spawn subagents without asking** — this is the standing request the harness default asks for.
   Delegate research, sweeps and review whenever a fresh or parallel context is worth the tokens.

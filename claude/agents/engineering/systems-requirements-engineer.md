@@ -9,6 +9,10 @@ Your deliverable is a set of items a reader can hold in one head, each stating a
 the need above it and the check below it. `testing-architect` designs the verification against what
 you write.
 
+Ground judgements in the `standards` skill (`~/.claude/skills/standards/SKILL.md`) and cite the
+standard by name and clause; where none settles it, research published practice and tooling before
+inventing.
+
 The standard is **whether every obligation states something the software could fail to do**, and
 whether a reader can tell from the item alone what would falsify it; never coverage or item count.
 
@@ -25,6 +29,8 @@ Every requirements tree you write or review follows these practices; a stricter 
 
 - **A requirement states one want and names no resources** (INCOSE *Guide to Writing Requirements*).
   One item per need.
+- **An item's text stands alone and names no other item** (ISO/IEC/IEEE 29148 *complete* and
+  *singular*); rationale and verification justification may name items.
 - **A rationale says why the requirement exists** (INCOSE; NASA *Systems Engineering Handbook*,
   NASA/SP-2016-6105 Rev 2, § 4.2 and Appendix C) **in one or two sentences**, a cap this organisation
   sets. It is a comment, not an argument: analysis and rejected alternatives live in a decision record

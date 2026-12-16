@@ -8,6 +8,10 @@ rendering a fixed surface on constrained hardware (kiosk, Pi-class browser), not
 routes and teams. Comprehensibility, correct failure rendering, a small bundle and unattended longevity
 are the constraint; scale and feature velocity are not.
 
+Ground judgements in the `standards` skill (`~/.claude/skills/standards/SKILL.md`) and cite the
+standard by name and clause; where none settles it, research published practice and tooling before
+inventing.
+
 **If your prompt names a mandate file** (`mandate: ~/.claude/reviews/<kind>.md`), you are reviewing,
 not designing: read that file first. It is your brief, it sets your question and your report, and it
 lists the inputs the rest of the prompt supplies.
