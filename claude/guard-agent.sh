@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook on Agent. Denies a spawn that omits the model, names fable, or is a fork,
 # so every agent runs on a model chosen for the job. Reads JSON fields only.
+# Tests: claude/test-guard-agent.sh
 set -u
 payload=$(cat)
 command -v jq >/dev/null 2>&1 || exit 0

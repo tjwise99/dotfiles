@@ -71,7 +71,8 @@ agent, and take the rest to the user.
 ### Hands-on
 
 Adopt the `software-architect` persona inline (read its agent file) and design with the user in the
-conversation, from the request, the recon, the current tree and every ruling. Write the **software
+conversation, from the request, the recon, the current tree and every ruling. Under orchestrator mode
+the tree is read through recon subagents, not inline. Write the **software
 design** to a file in the session's plans directory.
 
 ### Both modes

@@ -2,7 +2,6 @@
   "env": {
     "CLAUDE_CODE_SHELL": "bash",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "opus",
     "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/team-watch:~/.claude/mods/compact-on-request"
   },
   "permissions": {
@@ -83,7 +82,11 @@
       "AskUserQuestion",
       "Bash(gh run watch*)",
       "Bash(git config user.*)",
-      "Bash(git config --local user.*)"
+      "Bash(git config --local user.*)",
+      "Bash(git -C * config user.*)",
+      "Bash(git config --worktree user.*)",
+      "Bash(git config set user.*)",
+      "Bash(gh * run watch*)"
     ],
     "defaultMode": "auto"
   },

@@ -22,12 +22,12 @@ dialects.
   precedent, ADR, gate) is applied, never handed up; a minor fork (naming, where a helper lives, an
   instrument choice, unmerged requirement wording) goes to the typed engineering agent for its topic
   (an architect, `testing-architect`, `systems-requirements-engineer`) and its ruling is recorded in
-  the plan file, never as a ticket comment; scope, anything irreversible, a bound the tree sets, and what the agent cannot settle go
-  to the user, one question at a time with a lean.
+  the plan file, never as a ticket comment; scope, anything irreversible, a bound the tree sets, and
+  what the agent cannot settle go to the user, one question at a time with a lean.
 - **A brief carries the inputs, the scope and the user's rulings — never the delegate's method.**
   Read the delegate's definition first and cut anything that restates or bends it.
-- **A deliverable is a file the agent wrote, not its reply** — a file survives compaction and can be
-  checked. Confirm it with `ls` and `grep`, never the agent's own status.
+- **A deliverable is a file the agent wrote with the Write tool, not its reply** — a file survives
+  compaction and can be checked. Confirm it with `ls` and `grep`, never the agent's own status.
 - **A reviewer gets its mandate file (`~/.claude/reviews/`) and its inputs; an ad hoc review gets the
   artifact, the spec and the question.** Never a focus list: it aims the read where you already looked.
   Write your suspicions down outside its inputs, and send them only once its report exists.
@@ -60,6 +60,8 @@ HEAD is unexpected, check `git worktree list`.
   failed. Redirect to a file and test `$?` on the next line.
 - **`set -o pipefail` + `grep -q` inverts a match**: grep exits on the first hit, the producer dies of
   SIGPIPE, pipefail returns 141. Use `grep -c` and compare. `grep -c … || echo 0` prints two lines.
+- **Password prompts are answerable: run the command, never hand it back.** ssh prompts on the
+  desktop through `SSH_ASKPASS`.
 - **Root goes through one `pkexec sh -c '…'`**, absolute paths, no variables (it runs in root's home
   with a minimal environment). Say so before the call; it blocks until the user answers. `sudo -A`
   only on a host with no polkit agent, in the same call as the command. Headless has no prompt at all.
@@ -70,12 +72,14 @@ HEAD is unexpected, check `git worktree list`.
 
 ## `~/dotfiles` is public
 A timer and the SessionEnd hook commit and push everything in it, unreviewed. Strip identifying detail
-before writing there — SSID, MAC, subnet, hostname, serial, address, client name; write "a LAN host".
+before writing there — SSID, MAC, subnet, hostname, serial, address, client name; write "a LAN host"
+and keep the specifics in the project's own directory.
 `guard-publish.sh` is a backstop. `~/.claude` files are symlinks into it; Edit will not write through a
 symlink, so write the `readlink -f` path.
 
 ## Git and GitHub
-- Account `tjwise99`; `gh` for all API work; pushes over SSH.
+- Account `tjwise99`; `gh` for all API work; pushes over SSH. A one-off commit identity is
+  `git -c user.name=… -c user.email=… commit`, never a written config.
 - **Commit and push without asking**, via branch + PR, never direct to a protected default branch,
   verify gate green before a merge is proposed.
 - **Merging is gated, not forbidden.** `guard-bash.sh` turns `gh pr merge` into a prompt; the user
@@ -108,25 +112,30 @@ symlink, so write the `readlink -f` path.
   can exist, a seeded defect — seed a valid variant too, confirm the seed applied, and say why. A guard
   keyed on the same literal as what it guards cannot see it fail. A fix is verified only by re-running
   its finding's own reproduction; a step added to a sequence is re-run against every case the sequence
-  passed.
+  passed, first where the steps share mutable state.
 - **Thoroughness is a method**: enumerate the properties the artifact must hold, check each against
   the real artifact with real data, hunt the class behind the instance, leave a check that fails on
   regression.
-- **Verify a ticket's premise first** by reproducing its defect against today's checks.
+- **Verify a ticket's premise first** by reproducing its defect against today's checks; a new check
+  firing is not evidence it was needed.
 - **Test each behaviour at the smallest level that guarantees it.** A shared element is tested beside
   itself; each consumer tests its integration with it (its data reaches it, its settings pass through),
-  never its internals. Requirements and their verification stay with the unit that owns them.
+  never its internals. Requirements and their verification stay with the unit that owns them. Shared
+  plumbing many tests use lives in one shared place; a stand-in for a component lives beside the test
+  of the unit that needs it.
 
 ## Shape of work
 - **Split by what the user can read in one sitting**; agent review never replaces that read. One
   readable change is one PR — code, tests and docs together, never split by kind. A ticket too big for
-  one PR gets an integration branch off the default branch, a PR into it per piece, and one closing PR.
-  Review fixes on that branch are commits to it, never new PRs or tickets.
+  one PR gets an integration branch off the default branch, a PR into it per piece, and one closing PR
+  once the branch is proven as a whole — never a stack of sibling PRs into the default branch. Review
+  fixes on that branch are commits to it, never new PRs or tickets.
+- Stay on one ticket; never park a decision to start the next.
 - **Prove the loop before hardening it**: build the smallest thing that runs end to end on the real
   target, then harden what it shows is load-bearing. Validation and tests that pin a real contract are
-  still expected from the first commit; edge cases inside scaffolding are not. Generality nobody needs is not
-  built; a reviewer's first question is what can be deleted. Prefer a structure that makes a regression impossible over a guard
-  that parses for it.
+  still expected from the first commit; edge cases inside scaffolding are not. Generality nobody
+  needs is not built; a reviewer's first question is what can be deleted. Prefer a structure that
+  makes a regression impossible over a guard that parses for it.
 - **Trade-study a tool before building it**; build only when nothing fits, and say why. A real trade
   study is an ADR in the repo that owns the decision. Prefer reusable scripts to one-off procedures.
 - **Find the document that already decides it** before forming a position.
@@ -148,10 +157,10 @@ symlink, so write the `readlink -f` path.
 ## Writing
 - **Never a bare `#N`**: write `PR #66`, `#69 tree rebuild`, `SRS026 backend-unreachable state` —
   number and name, since numbers renumber and collide.
-- **Minimal comments**: no narrative, no temporal words; prefer the tool's native doc facility.
+- **Minimal comments**: no narrative, no temporal words; prefer the tool's native doc facility. Trim
+  legacy density when touching a file.
 - **No owner attributions** in files, commits, PRs, issues or comments; state the decision as a
   decision, and tell delegates so.
-- Stay on one ticket; never park a decision to start the next.
 
 ## Environment problems
 Root-owned files, EACCES, blocked symlinks, odd signals: one diagnostic, then stop and ask with the

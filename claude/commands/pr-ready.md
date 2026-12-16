@@ -43,7 +43,7 @@ Where CI runs the gate on every push, **CI is the proof**: push and read `gh pr 
 reproduce it locally or in a subagent.
 
 - **Push early**, so CI runs during the sweep and review. A red job: read its log, fix, push,
-  re-check. On ticketed work the teammate who lands a round's last fix runs the gate and pushes.
+  re-check. On ticketed work the teammate who lands a round's last fix pushes; the lead reads CI.
 - **Local runs are targeted only**: one changed unit test, a type-check on touched files, a lint of the
   diff, or a sanity pass before the first push. Never the whole gate.
 - **Never sign off on a local check known to diverge from CI** (a package CI installs in isolation
@@ -148,10 +148,11 @@ spawn nothing else and relay nothing.
   raising reviewer for a re-read.
 - **Forks.** Anything beyond the bound (an ambiguity, a design decision, a finding that questions a
   contract, a shared value, an abstraction or the plan) is never settled between teammates. Where the
-  specification is silent and no bound the tree states moves, it is a fork: **whoever hits it spawns a
-  fresh engineering agent**, typed for its topic and one that raised no finding, with the fork as
+  specification is silent and no bound the tree states moves, it is a fork: **the reviewer that raised the finding spawns
+  a fresh engineering agent**, typed for its topic and one that raised no finding, with the fork as
   stated, the ticket, the diff and the plan; it rules from the tree and tells the fixer and the raising
-  reviewer directly, and the ruling is recorded in the plan file per `/plan` §5. The text of a merged
+  reviewer directly, and the ruling is recorded in the plan file per `/plan` §5, or in the reviewer's report on a
+  one-off session. The text of a merged
   requirement or verification item never changes in the loop: a test that disagrees with one is fixed
   to it, and a case for changing the item goes in the readiness digest.
 - **A recurring class.** A finding whose class is likely to recur also names the tool that would catch

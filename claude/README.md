@@ -34,9 +34,9 @@ so a timer run and a session-end run never collide; the one that loses skips.
 | `deliverable-assign.sh` | SubagentStart | In orchestrator mode, tells each subagent the deliverable file it must write |
 | `deliverable-verify.sh` | SubagentStop | In orchestrator mode, blocks a subagent's stop until its deliverable is non-empty (one bounded retry) |
 
-A guard exits silently to allow, or prints a `permissionDecision` JSON envelope. `deny` is for a
-lossless, automatic remedy (`guard-read.sh` denies an oversized image because the model downscales and
-re-reads; the orchestrator gate denies a main-thread read because the fix is to delegate). `ask` is for
+A guard exits silently to allow, or prints a `permissionDecision` JSON envelope. `deny` stops an action
+the model must not take and names the way round (`guard-read.sh` on an oversized image: downscale and
+re-read, or ask the user for a smaller copy; the orchestrator gate on a main-thread read: delegate). `ask` is for
 a remedy that is a human judgement (`guard-publish.sh` on network-shaped detail, `guard-bash.sh` on a
 PR merge).
 
@@ -52,8 +52,7 @@ PR merge).
   mode is inert on a host with no `jq`.
 - `host-facts.sh` parses no hook input; it reads `~/.claude.json` with `jq` only when `jq` exists.
 
-**`guard-read.sh`** exists because image reads dominated context cost: across 107 sessions, 26 image
-reads were 54% of all tool-result tokens (a single wallpaper read cost 166k). It decides on canvas
+**`guard-read.sh`** exists because image reads dominate context cost. It decides on canvas
 size where `magick` can measure it and falls back to bytes (800000) only where it cannot. It must not
 check both: a downscaled PNG of a dense image stays large on disk, and the guard would reject its own
 remedy's output.
@@ -103,10 +102,12 @@ the model gets a reason and delegates.
 
 ## Agents
 
-`agents/` holds the typed engineering agents the commands spawn. Test work is split by phase:
+`agents/` holds the typed engineering agents the commands spawn. Tests and code have separate owners:
 `test-writer` owns every test, writing the failing tests before code and writing or repairing tests
 after it; `code-monkey` writes production code to make them pass and never writes or edits a test.
-`codebase-tutor` is archived on `archive/retired-2026-12`.
+`codebase-tutor` and the status-page skills (`self-hosted-status-page`, `job-scheduler`,
+`schedule-keeper`) are archived on branch `archive/retired-2026-12`; restore with
+`git checkout archive/retired-2026-12 -- <path>`.
 
 ## Mods
 
@@ -129,10 +130,8 @@ disables it; a running session picks up the change after a restart.
 `reviews/` holds one brief per review a command runs: design-first's design-quality read, `/plan`'s
 completeness and overbuild reads, and `/pr-ready`'s content, documentation-discipline, test-quality
 and requirements reviewers. The reviewer reads its own
-mandate; the lead's spawn prompt carries only the mandate path and input paths. A lead-written brief
-steers the review toward the lead's own suspicions, which the review then waves through, and an
-instruction not to steer cannot fix that; taking the brief out of the author's hands does. The author's
-suspicions are sent only once the blind report exists.
+mandate; the lead's spawn prompt carries only the mandate path and input paths. The author's suspicions
+are sent only once the blind report exists.
 
 The bar lives in a mandate file rather than an agent definition so any agent can hold it
 (`testing-architect` runs the test-quality mandate). `independent-reviewer` treats a focus list in any

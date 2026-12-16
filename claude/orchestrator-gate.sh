@@ -3,7 +3,7 @@
 # PreToolUse hook for Grep|Glob. Defines orchestrator_gate: while a session is in orchestrator
 # mode, deny main-thread tool calls that pull file/diff/tree CONTENT into the orchestrating
 # context, so the only way to look at or change a file is to send a subagent. deny, not ask:
-# the human is never prompted; the model gets a reason and redirects, like guard-read.sh's gate.
+# the user is never prompted; the model gets a reason and redirects, like guard-read.sh's gate.
 #
 # Layered: when the overlay does not fire, control returns to the sourcing guard so its own
 # check still runs, main thread and subagent alike. The overlay never fires in a subagent
@@ -41,7 +41,7 @@ orchestrator_deliverable_path() { printf '%s/%s/%s.md' "$ORCH_DELIVERABLES" "$1"
 
 _orch_deny() {
     local tool="$1" reason
-    reason="Orchestrator mode is ON: ${tool} on the main thread is gated to keep the orchestrating context lean. Delegate CODEBASE work to a subagent — recon reads/greps freely, edits run in an Agent — and have it write findings under ${SCRATCH_PREFIX} then return <=10 lines. The orchestrator may read agent deliverables under ${ORCH_DELIVERABLES}, read/write ${SCRATCH_PREFIX}, and Read artifact files the Artifact tool saved (~/.claude/projects/<project>/<session>/tool-results/artifact-<name>.html, one path component per placeholder) inline. Do NOT spawn a subagent whose only job is a write you were just denied — that launders the gate and pulls the content back through a fresh context for nothing. If this is your OWN plan or notes, write it under ${SCRATCH_PREFIX} or ~/.claude/plans/ yourself — both are exempt — or record the plan via ExitPlanMode and gh issue comment. To work inline, the human runs /orchestrate off."
+    reason="Orchestrator mode is ON: ${tool} on the main thread is gated to keep the orchestrating context lean. Delegate CODEBASE work to a subagent — recon reads/greps freely, edits run in an Agent — and have it write findings under ${SCRATCH_PREFIX} then return <=10 lines. The orchestrator may read agent deliverables under ${ORCH_DELIVERABLES}, read/write ${SCRATCH_PREFIX}, Read agent definitions under ~/.claude/agents/, and Read artifact files the Artifact tool saved (~/.claude/projects/<project>/<session>/tool-results/artifact-<name>.html, one path component per placeholder) inline. Do NOT spawn a subagent whose only job is a write you were just denied — that launders the gate and pulls the content back through a fresh context for nothing. If this is your OWN plan or notes, write it under ${SCRATCH_PREFIX} or ~/.claude/plans/ yourself — both are exempt — or record the plan via ExitPlanMode and gh issue comment. To work inline, the user runs /orchestrate off."
     printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":%s}}\n' \
         "$(printf '%s' "$reason" | jq -R -s '.')"
     exit 0
@@ -56,6 +56,11 @@ _orch_is_plans() { case "$1" in "$HOME/.claude/plans/"*) return 0 ;; *) return 1
 # (~/.claude/projects/<project>/<session>/tool-results/artifact-<id>-<n>-<hash>.html): the tool
 # requires the file be Read in full before it counts the artifact as viewed, and the content is
 # the artifact the orchestrator is reading, not codebase churn. Read only, never a write target.
+# Agent definitions, Read only: design-first adopts a persona from its file on the main thread.
+_orch_is_agent_def_read() {
+    [[ $1 =~ ^("$HOME"/\.claude/agents/|"$HOME"/dotfiles/claude/agents/)[^/]+(/[^/]+)?\.md$ ]] && [[ $1 != *..* ]]
+}
+
 _orch_is_artifact_read() {
     [[ $1 =~ ^"$HOME"/\.claude/projects/[^/.][^/]*/[^/.][^/]*/tool-results/artifact-[^/]+\.html$ ]] && [[ $1 != *..* ]]
 }
@@ -220,6 +225,7 @@ orchestrator_gate() {
             fp=$(printf '%s' "$payload" | jq -r '.tool_input.file_path // empty' 2>/dev/null)
             _orch_is_exempt_path "$fp" && return 0
             _orch_is_artifact_read "$fp" && return 0
+            _orch_is_agent_def_read "$fp" && return 0
             _orch_deny "Read" ;;
         Edit|Write|NotebookEdit)
             fp=$(printf '%s' "$payload" | jq -r '.tool_input.file_path // .tool_input.notebook_path // empty' 2>/dev/null)

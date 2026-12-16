@@ -70,8 +70,8 @@ surface goes to `code-monkey` alone.
   changes a test goes to `test-writer`, which hands any resulting rework to `code-monkey`; a finding
   needing only code, comment or doc rework goes straight to `code-monkey`. Within the peer bound (the
   fix changes no interface, contract, shared value, abstraction or plan decision) the fixer settles it
-  with the raising reviewer and returns the fix for a re-read; anything beyond the bound escalates
-  (§4). Findings never pass through the lead.
+  with the raising reviewer and returns the fix for a re-read; a fork beyond the bound is ruled by the engineering agent the
+  raising reviewer spawns (`/pr-ready` Forks); anything else escalates (§4). Findings never pass through the lead.
 
 ## 4. Escalate, never invent
 

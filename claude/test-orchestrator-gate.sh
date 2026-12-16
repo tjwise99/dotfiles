@@ -27,6 +27,11 @@ expect deny Write "$(jq -cn --arg p "$mem" '{file_path:$p,content:"x"}')"
 expect deny Edit  "$(jq -cn --arg p "$mem" '{file_path:$p}')"
 expect deny Grep  "$(jq -cn --arg p "$home/.claude/projects/-proj/memory" '{pattern:"x",path:$p}')"
 expect pass Read  "$(jq -cn --arg p "$home/.claude/plans/p.md" '{file_path:$p}')"
+ag="$home/.claude/agents/engineering/software-architect.md"
+expect pass Read  "$(jq -cn --arg p "$ag" '{file_path:$p}')"
+expect pass Read  "$(jq -cn --arg p "$home/dotfiles/claude/agents/x.md" '{file_path:$p}')"
+expect deny Write "$(jq -cn --arg p "$ag" '{file_path:$p,content:"x"}')"
+expect deny Read  "$(jq -cn --arg p "$home/.claude/agents/../projects/-proj/memory/note.md" '{file_path:$p}')"
 expect pass Write "$(jq -cn --arg p "$home/.claude/deliverables/s/a.md" '{file_path:$p}')"
 expect pass Write '{"file_path":"/tmp/claude-1000/x.md"}'
 expect deny Write '{"file_path":"/home/x/repo/file.md"}'

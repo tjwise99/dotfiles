@@ -4,8 +4,8 @@
 # of all tool-result context ever, averaging ~84k tokens each against ~273 for
 # every other kind of call. One of them cost 166k tokens in a single result.
 #
-# Denies rather than asks, because the remedy is automatic and lossless: the
-# model downscales and re-reads without involving anyone. 1568px is the long
+# Denies rather than asks: with magick the model downscales and re-reads on its
+# own; without it, it asks the user for a smaller copy. 1568px is the long
 # edge beyond which the vision encoder gains nothing, so shrinking to it throws
 # away cost, not detail.
 set -u

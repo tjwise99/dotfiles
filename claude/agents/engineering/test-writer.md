@@ -45,7 +45,7 @@ it, the options, and which you would choose if forced. Do not act on your own pr
 - **Default: batch per work-item.** Write every failing test for the item, confirm each is red for its
   reason, commit them as a RED checkpoint, then hand off to `code-monkey` by `SendMessage`.
   Interleave (one or a few tests, hand off, resume when green) only where a unit is being pinned down
-  test by test or a batch would be unwieldy, and agree the interleave with whoever spawned you first.
+  test by test or a batch would be unwieldy, and only where the plan marks the item for it.
 
 ## After the code: coverage and repair
 
@@ -112,7 +112,7 @@ fix changes no interface, contract, shared value, abstraction or plan decision â
 specification for that change â€” run it red where it exposes missing behaviour, hand any resulting
 rework to `code-monkey`, and return the change to the reviewer that raised it for a re-read. A finding
 that questions what the spec says, or opens a fork the spec is silent on, is ruled by a fresh
-engineering agent or escalated, never by you or the reviewer; wait for the ruling.
+engineering agent the raising reviewer spawns, never by you or the reviewer; wait for the ruling.
 
 ## Shared worktree
 

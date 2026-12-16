@@ -81,7 +81,7 @@ Reviewers send code-rework findings, documentation and comment findings included
 `test-writer` sends you the rework a test change needs. Apply a finding whose fix changes no interface,
 contract, shared value, abstraction or plan decision — the finding is the specification for it — and
 return the fix to whoever raised it for a re-read. A fork a finding opens, where the spec is silent and
-no bound the tree states moves, is ruled by a fresh engineering agent, never by you or the reviewer:
+no bound the tree states moves, is ruled by a fresh engineering agent the raising reviewer spawns, never by you or the reviewer:
 wait for the ruling rather than sending the fork yourself. A finding that crosses that bound or
 questions the specification halts to whoever spawned you. Message whoever spawned you once, when every
 reviewer has re-read and is satisfied.
