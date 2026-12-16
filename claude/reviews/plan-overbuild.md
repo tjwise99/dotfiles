@@ -35,6 +35,8 @@ the other way on purpose.
    breaks without it, or *cut*. **Tests get the same read as code**: a spec that enumerates ("each
    element in each state") claims each case is its own contract, so name the contract per case or cut
    it. A case naming no contract, or a second case for a contract another already proves, is a cut.
+   A cut inside the approved design (its software or test design) is reported as a reopen for the
+   user, never applied by the plan.
 3. **Engineering nobody asked for**: an abstraction with one caller, configuration or extension points
    no requirement names, a general mechanism where the ticket needs one case, hardening of scaffolding
    before the loop it serves has run once.

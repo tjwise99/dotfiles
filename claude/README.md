@@ -126,8 +126,9 @@ disables it; a running session picks up the change after a restart.
 
 ## Review mandates
 
-`reviews/` holds one brief per review a command runs: `/plan`'s completeness and overbuild reads and
-`/pr-ready`'s content, documentation-discipline and test-quality reviewers. The reviewer reads its own
+`reviews/` holds one brief per review a command runs: design-first's design-quality read, `/plan`'s
+completeness and overbuild reads, and `/pr-ready`'s content, documentation-discipline, test-quality
+and requirements reviewers. The reviewer reads its own
 mandate; the lead's spawn prompt carries only the mandate path and input paths. A lead-written brief
 steers the review toward the lead's own suspicions, which the review then waves through, and an
 instruction not to steer cannot fix that; taking the brief out of the author's hands does. The author's
