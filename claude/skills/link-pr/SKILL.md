@@ -11,28 +11,18 @@ description: >-
 
 # Link a PR to its ticket
 
-**`Closes #N` in a PR body writes the Development-field record only when the base is the default
-branch.** A sub-issue's PR targets its integration branch, so on every such PR the keyword writes
-nothing while the body still reads as though it did.
-
-That is what makes the failure expensive rather than obvious: the body looks right, and a process
-gate that checks the PR's linked issue fails anyway. **Such a gate reads GitHub's recorded state**,
-so no wording in the body will satisfy it. The requirement itself is the repo's — its
-`CONTRIBUTING.md` or process ADR; this skill is the mechanism.
-
-**This skill is advisory.** Nothing forces its use; the gate refuses the merge later, so an unlinked
-PR is not lost, only expensive.
+`Closes #N` in a PR body writes the Development-field record only when the base is the default
+branch. A sub-issue's PR targets its integration branch, so the keyword writes nothing there while the
+body still reads as though it did. A process gate reads GitHub's recorded state, so no body wording
+satisfies it. The requirement is the repo's (its `CONTRIBUTING.md` or process ADR); this skill is the
+mechanism, and it is advisory: an unlinked PR is refused at merge, not lost.
 
 ## Writing the record
 
-There is a web UI for this — the **Development** panel on the pull request — and **no `gh`
-subcommand**: nothing under `gh pr` writes it. `gh issue develop` is the near miss and is a different
-thing, managing an issue's linked *branches* rather than a PR's closing reference, so it leaves the
-gate exactly as red as it found it.
-
-From a session without a browser the record is written with a GraphQL mutation, which takes **node
-ids**, not numbers. Run from inside the repo, with `n` the issue number and `p` the PR number. In a
-fork checkout `gh repo view` follows `gh repo set-default`, so check it names the repo the PR is on:
+No `gh pr` subcommand writes it (`gh issue develop` manages an issue's linked branches, not a PR's
+closing reference). Without a browser, write it with a GraphQL mutation, which takes node ids. Run
+inside the repo, `n` the issue number, `p` the PR number. In a fork checkout `gh repo view` follows
+`gh repo set-default`: check it names the repo the PR is on.
 
 ```sh
 n=<issue>; p=<pr>
@@ -51,15 +41,12 @@ else
 fi
 ```
 
-A failed lookup leaves the error JSON in the variable rather than an empty string, so the guard tests
-the node-id prefix, not emptiness.
+A failed lookup leaves error JSON in the variable, not an empty string, so the guard tests the
+node-id prefix. For a ticket in another repository, run the issue lookup with `-f o=<owner> -f r=<name>`
+for that repository in place of `"${repo[@]}"`.
 
-For a ticket filed in another repository, run the issue lookup with `-f o=<owner> -f r=<name>` for
-that repository in place of `"${repo[@]}"`.
-
-**Read it back rather than trusting the exit code** — the mutation returns a null
-`clientMutationId` on success, so a call that worked and a call that did nothing print the same
-thing:
+**Read it back; the exit code proves nothing.** The mutation returns a null `clientMutationId` on
+success, so a working call and a no-op print the same:
 
 ```sh
 gh api graphql "${repo[@]}" -F p=$p \
@@ -67,15 +54,10 @@ gh api graphql "${repo[@]}" -F p=$p \
   --jq '.data.repository.pullRequest.closingIssuesReferences.nodes'
 ```
 
-The ticket's number in that list is the whole of what the gate wants.
+The ticket's number in that list is what the gate wants. To undo a wrong link, use
+`removeCloseIssueReferences`, same input shape.
 
-Undoing it is `removeCloseIssueReferences`, same input shape — the pair to reach for when a PR was
-linked to the wrong ticket.
-
-## When the mutation looks made up
-
-It is not in `gh`'s help and both names are easy to doubt. They come from the live schema, and the
-query that read them is how to check again if either is ever renamed:
+If the mutation names look made up, check the live schema:
 
 ```sh
 gh api graphql -f query='{__type(name:"Mutation"){fields{name}}}' --jq '.data.__type.fields[].name' \
@@ -84,6 +66,6 @@ gh api graphql -f query='{__type(name:"Mutation"){fields{name}}}' --jq '.data.__
 
 ## Project-specific obligations
 
-Linking is one of several things a PR on a gated repo owes — branch shape, ticket labels and parent,
-title format. Those are the repo's own `CONTRIBUTING.md`'s. Where a repo carries its own `link-pr`
-skill, use that one there — it knows the repo's gate and docs.
+A PR on a gated repo owes more than the link (branch shape, ticket labels and parent, title format);
+those are the repo's `CONTRIBUTING.md`. Where a repo carries its own `link-pr` skill, use that one
+there.
