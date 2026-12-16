@@ -34,7 +34,7 @@ emit() {
         "$(printf '%s' "$1" | jq -R -s '.')"
 }
 # Portable epoch — no GNU-only `date -d`. If even `date +%s` fails, write nothing rather than a
-# marker with no valid expiry (the gate treats an unparseable expiry as expired anyway). (S1)
+# marker with no valid expiry (the gate treats an unparseable expiry as expired anyway).
 turn_on() {
     local n; n=$(date +%s 2>/dev/null)
     case "$n" in ''|*[!0-9]*) return 0 ;; esac
