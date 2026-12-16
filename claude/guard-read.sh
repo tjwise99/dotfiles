@@ -51,7 +51,12 @@ elif [ "$bytes" -le 800000 ]; then
 fi
 
 small="/tmp/claude-1000/downscaled-$(basename "${path%.*}").jpg"
-reason="$(basename "$path") is $((bytes/1024))KB, long edge ${edge}px. Images this size have cost ~150k tokens each on this machine. Downscale first — the vision encoder gains nothing past 1568px, so this loses no detail: magick '$path' -resize '1568x1568>' -quality 85 '$small' && read '$small' instead."
+if command -v magick >/dev/null 2>&1; then
+    remedy="Downscale first (the vision encoder gains nothing past 1568px): magick '$path' -resize '1568x1568>' -quality 85 '$small' && read '$small' instead."
+else
+    remedy="magick is not installed here. Do not read this file: ask the user for a copy at most 1568px on the long edge, or work from a description or a crop the user supplies."
+fi
+reason="$(basename "$path") is $((bytes/1024))KB, long edge ${edge}px. Images this size have cost ~150k tokens each. $remedy"
 
 printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":%s}}\n' \
     "$(printf '%s' "$reason" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))' 2>/dev/null || printf '"Image too large to read directly; downscale to 1568px first."')"

@@ -80,6 +80,11 @@ else
     say "gitleaks pre-commit: NOT ARMED — nothing scans staged credentials"
 fi
 
+email_scope=$(git config --show-scope --get user.email 2>/dev/null | cut -f1)
+case "$email_scope" in
+    local|worktree) say "git user.email: set by a repo-local config (scope ${email_scope}), overriding the global identity" ;;
+esac
+
 esc=${out//\\/\\\\}
 esc=${esc//\"/\\\"}
 esc=${esc//$'\n'/\\n}
