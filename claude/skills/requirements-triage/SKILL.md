@@ -128,7 +128,8 @@ way of establishing it. Split them, so the requirement stops pre-deciding verifi
 Every candidate lands on exactly one; nothing is "cleaned up".
 
 1. **Keep:** a distinct want no other item states.
-2. **Merge:** its obligation folds into another as a clause. Name the target and give the resulting text.
+2. **Merge:** its obligation folds into another as a clause. Name the target and give the resulting text,
+   which is still one *shall* statement; where it would carry two obligations, make it a child instead.
 3. **Demote:** it states a *shall* an implementer codes, or a check a tool runs; it moves down a tier.
 4. **Demote to a check:** a convention a machine decides. The requirement dies; its verification item
    survives, re-parented to whichever requirement obliges checks to run. The check still runs and
