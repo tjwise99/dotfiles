@@ -18,7 +18,7 @@ import tomllib
 
 HOME = pathlib.Path.home()
 THEME = HOME / ".config/theme"
-EXPECTED_GLYPHS = {"config.jsonc": 43}
+EXPECTED_GLYPHS = {"config.jsonc": 42}
 
 RELOAD_SWAY = ["swaymsg", "reload"]
 RELOAD_SWAYNC = ["swaync-client", "--reload-css"]
