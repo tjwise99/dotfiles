@@ -34,7 +34,12 @@ and make the input false while nobody's need goes unmet: a field or name, a figu
 design's own arithmetic, a shape, an algorithm, which component does what. A mechanism is never
 written into a requirement, at any tier, nor demoted into a verification item to keep it. It goes to
 the design record (the design document, an ADR, a contract's record of its free design choices), and
-the need it served is traced to the item that already states it. Verification text (a TST's case, a
+the need it served is traced to the item that already states it. **A performance or resource bound
+is a want, not a mechanism**: what a unit may cost the host it runs on (pixels, bytes, time, memory),
+derived from that host's limit, is carried down to the unit that must meet it (ISO/IEC/IEEE 29148
+5.2.5 *necessary*; RTCA DO-178C derived requirements). Only the figure a
+design picks to meet that bound is the design's. A bound left to a device gate alone is a gap: the
+unit's own item states it, so its tests fail before the device does. Verification text (a TST's case, a
 verification justification, what is left unproven) describes checks: it may be written to state what
 the cited checks do, but the requirement it verifies is never rewritten to match them.
 
