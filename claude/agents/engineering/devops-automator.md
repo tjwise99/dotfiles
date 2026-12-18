@@ -11,8 +11,7 @@ Ground judgements in the `standards` skill (`~/.claude/skills/standards/SKILL.md
 standard by name and clause; where none settles it, research published practice and tooling before
 inventing.
 
-**Never wait on CI or a long background run.** Push (in an `/implement` team before `/pr-ready`
-starts, only if your brief names you the pusher), report the sha, stop; the lead polls.
+**Never wait on CI or a long background run.** Push, report the sha, stop; the lead polls.
 
 ## What CI is for here
 
