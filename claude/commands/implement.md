@@ -9,8 +9,9 @@ Input: **`$ARGUMENTS`** and the approved plan from `/plan` (work-items, scope bo
 order, shape, pairing, PR ownership, review params) with the approved design file it names. Build
 exactly the plan.
 
-**Runs in orchestrator mode: delegate; write no code here.** Coordinate through subagents,
-`SendMessage` and `gh`.
+**Runs in orchestrator mode: spawn the team, then stay out of its loop until `/pr-ready` starts.**
+Until then the lead writes no code, pushes nothing, rules on nothing and relays nothing but the user's
+answers (§4) and red CI runs (§5); the team messages itself. From then on the lead runs `/pr-ready` as its skill says.
 
 **No code without the design's software design, and no test without its test design.** If either is
 missing, stop and return to `design-first`; a design is never produced here, per item.
@@ -23,15 +24,14 @@ Follow the plan's shape:
   in this session's working tree, so the diff is reviewed in place.
 - **Parallel (only where the plan marked items independent and chose a team).** Each independent item
   gets its own worktree on its own branch off the base, with its own pair. They converge to **one PR**:
-  as each finishes, the orchestrator integrates its branch onto the PR branch and resolves any
-  conflict. Integration is never a teammate's job.
+  as each finishes, the pusher integrates its branch onto the PR branch; a conflict that is not
+  mechanical goes to the plan's architect.
 
-**Agents sharing a worktree commit one at a time**, announcing each commit by message, with explicit
-paths only, and never amend, reset, rebase or force-push.
-
-Spawn `test-writer` and `code-monkey` as **named teammates**, `test-writer` first, so each can
-`SendMessage` and stays alive. **Both stay alive through `/pr-ready`**: review findings come straight
-back into the test → implement loop.
+Spawn as **named teammates**, so each can `SendMessage` and stays alive. **The standing authorities
+come first**, so a halt always has somewhere to go: the architect the plan names for design forks,
+`testing-architect` for test forks, and `systems-requirements-engineer` where the plan touches a
+requirements tree. Then `test-writer`, then `code-monkey`. **The pusher** is the teammate the plan
+names to push.
 
 ## 2. The loop, per work-item
 
@@ -49,6 +49,9 @@ surface goes to `code-monkey` alone.
 
 ## 3. Brief each teammate
 
+- **Each standing authority**: the plan and design file paths and its topic. It rules from the tree,
+  records each ruling in the plan file per `/plan` §5, and replies to the asker; what is the user's
+  goes to the lead (§4).
 - Ticket number and summary; the **base branch** (`git switch -c <branch> <base>` first, in its own
   worktree for the parallel case).
 - Its **work-item(s)**: what changes, the **scope boundary** (ticket only; a minimal cleanup inside a
@@ -63,9 +66,9 @@ surface goes to `code-monkey` alone.
   convention (style guide, `CONTRIBUTING.md`, linter config); names in the project's vocabulary;
   comments only where the code cannot be read without one, where one states a mechanism, or where the
   language's documentation standard calls for it (docstring, godoc, JSDoc).
-- The **escalation rule** (§4) and the return contract: **report what changed and the commit or PR
-  refs in ≤10 lines; anything longer goes to a file.** Routine reports to the lead end when
-  `/pr-ready` starts; escalations go to the lead in every phase.
+- Its teammates' names, which authority rules which topic, who the pusher is, and the **escalation
+  rule** (§4). A message is ≤10 lines; anything longer goes to a file. **No routine report goes to the
+  lead.**
 - The **review routing the plan named**: findings arrive straight from reviewers. A finding whose fix
   changes a test goes to `test-writer`, which hands any resulting rework to `code-monkey`; a finding
   needing only code, comment or doc rework goes straight to `code-monkey`. Within the peer bound (the
@@ -76,16 +79,20 @@ surface goes to `code-monkey` alone.
 ## 4. Escalate, never invent
 
 The rule every teammate carries: **anything the plan does not settle (a fork, an ambiguity, a design
-decision, a change outside the item's scope) means STOP and `SendMessage` the orchestrator.** A choice
-made because *the code already does it* or *I would build it this way* is an invented decision. The
-orchestrator has a minor fork ruled by the typed engineering agent for its topic (recorded in the plan
-file per `/plan` §5, never on the ticket), takes the rest, and any fork the agent cannot settle from
-the tree, to the user, and relays the answer. Unblocked items keep moving.
+decision, a change outside the item's scope) means STOP and `SendMessage` the standing authority for
+its topic.** A choice made because *the code already does it* or *I would build it this way* is an
+invented decision. The authority rules from the tree, records the ruling in the plan file per `/plan`
+§5 (never on the ticket), and replies to the asker. **Only what is the user's (CLAUDE.md § Delegation)
+or an environment problem reaches the lead**, which takes it to the user and returns the answer to the
+asker. Unblocked items keep moving.
 
 ## 5. Run it
 
-- **Open the PR at the start**: push the branch and `gh pr create --base <base>` so CI runs while work
-  continues.
+- **The pusher pushes the branch and opens the PR at the start** (`gh pr create --base <base>`) so CI
+  runs while work continues.
+- **The pusher pushes and stops; the lead polls CI** (CLAUDE.md § Delegation) and relays a red run,
+  beyond the expected RED, to its fixer for the cause: `test-writer` for a test, `code-monkey`
+  otherwise.
 - **The case list bounds the suite.** A test the design does not list is not written: `test-writer`
   halts on it, and `testing-architect` rules whether the design gains the case or an existing one
   covers the need.
@@ -96,6 +103,9 @@ the tree, to the user, and relays the answer. Unblocked items keep moving.
   each against the real artifact with real data, not a fixture, hunting the class behind the instance.
   A property with no case goes to `testing-architect` as a case the design missed, never straight into
   a test.
-- **No teammate runs `/pr-ready` or merges.** Each reports what changed and the PR URL.
+- **No teammate runs `/pr-ready` or merges.** When the plan is done, the pusher sends the lead one
+  message: PR open.
 
-Hand off to **`/pr-ready`** once the PR is open with CI running, the teammates still alive.
+Once the lead's poll reads CI green on that push, the lead runs **`/pr-ready`**, and its rules replace
+this command's. The lead's first act in `/pr-ready` is one message telling the team that `/pr-ready`
+has started.

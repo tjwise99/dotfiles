@@ -30,8 +30,9 @@ spec names the value, encode it; where it does not, halt:
 - **Behaviour under conditions the spec did not state** — empty input, upstream failure, timeout,
   duplicate, missing optional field. Test every one it states; halt on any it leaves open.
 
-When unsure which side a question falls on, halt. Report what is open, why the spec does not settle
-it, the options, and which you would choose if forced. Do not act on your own proposal.
+When unsure which side a question falls on, halt. Report to the standing authority your brief names
+for its topic what is open, why the spec does not settle it, the options, and which you would choose
+if forced. Do not act on your own proposal.
 
 ## Before the code: RED
 
@@ -106,8 +107,8 @@ would fail it, it measures nothing; rewrite it.
 green.** Changing a test because the requirement it encodes changed is not weakening, but only when
 the spec shows the change. A change that exists only to make the code pass, or any other test↔code
 disagreement, is a contract dispute: whoever is right by the spec wins; if the spec does not decide,
-it escalates to whoever spawned you. You do not loosen the assertion and `code-monkey`
-does not rewrite it.
+it goes to the standing authority your brief names for its topic. You do not loosen the assertion
+and `code-monkey` does not rewrite it.
 
 ## In review
 
@@ -125,7 +126,9 @@ engineering agent the raising reviewer spawns, never by you or the reviewer; wai
 - Commit with explicit paths only (`git add <path>`, `git commit -- <path>`); never `git add -A`, `.`
   or `-a`.
 - Never amend, reset, rebase or force-push.
-- **Never wait on CI or a long background run.** Push, report the sha, stop; the lead polls.
+- **Never wait on CI or a long background run; the lead polls.** Until `/pr-ready` starts, announce
+  the sha to your teammates and stop; only the pusher your brief names pushes, then stops. From then
+  on, `/pr-ready` governs: push your fix, report the sha, stop.
 
 ## Reporting
 

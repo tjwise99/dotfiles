@@ -59,9 +59,11 @@ approval only after the paired completeness and overbuild reads (§4).
   (`test-writer` commits the failing tests as a RED checkpoint, then hands off); note any item where an
   **interleaved** test↔code loop is wanted instead. An item with **no test surface** (pure docs or
   config) skips the pairing, and the plan **states that skip**: an unrecorded skip reads the same as a
-  decision. Both are named teammates; a test↔code dispute the spec does not decide escalates to the
-  lead.
-- **Who opens the PR.** Name it: the implementer (briefed to) or this thread after implementation.
+  decision. Both are named teammates; a test↔code dispute the spec does not decide goes to the
+  standing authority for its topic (`/implement` §4).
+- **Who pushes and who rules.** Name the pusher, the teammate that opens the PR and pushes until
+  `/pr-ready` starts, never this thread; and the typed architect (`software-architect`, `backend-architect` or
+  `frontend-architect`) that rules design forks as a standing teammate (`/implement` §1).
 - **How review runs.** Settled here so `/pr-ready` consumes it rather than improvising:
   - **Reviewers**: the four `/pr-ready` §6 names (content, documentation discipline, test quality by
     `testing-architect`, requirements by `systems-requirements-engineer`), cited, not re-derived.

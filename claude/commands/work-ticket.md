@@ -52,7 +52,7 @@ They do not run `/pr-ready` or merge.
 
 ## 5. Hand off to /pr-ready
 
-With the PR open and CI running, run **`/pr-ready`**: verification, the documentation sweep, the
+With the PR open and CI green, the lead runs **`/pr-ready`**: verification, the documentation sweep, the
 review panel and PR hygiene. **It consumes the review parameters `/plan` settled** (reviewers, live
 test-writer and code-monkey teammates, routing, briefing row, ticket-specific criteria); never
 re-derive them here. Relay its verdict.
