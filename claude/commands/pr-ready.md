@@ -151,8 +151,9 @@ spawn nothing else and relay nothing.
   specification is silent and no bound the tree states moves, it is a fork: **the reviewer that raised the finding spawns
   a fresh engineering agent**, typed for its topic and one that raised no finding, with the fork as
   stated, the ticket, the diff and the plan; it rules from the tree and tells the fixer and the raising
-  reviewer directly, and the ruling is recorded in the plan file per `/plan` §5, or in the reviewer's report on a
-  one-off session. The text of a merged
+  reviewer directly, and the ruling is recorded in the plan file per `/plan` §5, or in the reviewer's
+  report on a one-off session. A standards breach is ruled only on how it is fixed, never whether;
+  only the user may waive one. The text of a merged
   requirement or verification item never changes in the loop: a test that disagrees with one is fixed
   to it, and a case for changing the item goes in the readiness digest.
 - **A recurring class.** A finding whose class is likely to recur also names the tool that would catch

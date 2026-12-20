@@ -40,7 +40,9 @@ serve:
   service shall be loadable with its dependencies met"
 - *need:* "after an update, the kiosk shall come back showing its display without anyone attending it"
 
-Test items then carry the specifics as a **decomposition** of that need: each verifies one way the
+Sort each specific the list named: a want of its own becomes a requirement under that need; a
+mechanism goes to the design record; neither goes into a test item, which claims nothing its parent
+does not oblige. Test items then verify the need as a **decomposition**: each verifies one way the
 need can fail, and the need's justification names which failure each settles and what stays unproven.
 A test that does not decompose the need (it verifies the tier's own integrity) is a gate: back to
 test 1.

@@ -35,8 +35,9 @@ contract or equivalent) and hold the diff to that where it is stricter. Three te
 
 - A rationale reaching two sentences only by chaining decisions with semicolons is an argument in
   disguise; its decisions belong in a record the rationale points to.
-- A verification item that names where the test gets its expected value, or stimulates a configurable
-  value only at its default, is naming procedure or missing a class.
+- A verification item whose text names where its test lives or where the test gets its expected
+  value, or stimulates a configurable value only at its default, is naming procedure or missing a
+  class.
 - An item's text that moved in the diff to match a test, a design or the code is a finding, unless
   the diff records a specification decision that moved it.
 
@@ -45,7 +46,7 @@ contract or equivalent) and hold the diff to that where it is stricter. Three te
 **Decomposition and holes are half the mandate.** For every parent the diff touches, and every parent
 of an item it touches, list each clause of its text and the child that discharges it; the list goes in
 your report. A clause with no child is a hole (a failure path, a boundary, a figure the parent states,
-a state the need implies but no item obliges). A child quoting no clause is an orphan obligation. An
+a state the need implies but no item obliges). A child discharging no clause is an orphan obligation. An
 obligation worded as optional (*should*, *may*, *where possible*, a capability where the need wants
 the behaviour), or parked as proposed or inactive with no recorded reason and no item to close it, is
 a hole however well formed. Then look past the list: what would a user of the need expect the system to
@@ -73,3 +74,11 @@ For each finding: the item, what is wrong, and the concrete failure it causes (*
 files now needs a specification change"*, *"the trace shows a check that no test performs"*). Label
 each **blocking**, **should fix** or **preference**. Give a verdict line per item. A clean diff is
 clean: say so, and list the items you walked. The answer to any suspicion list goes last.
+
+**A standards breach is must-fix.** A breach of a standard the repo has adopted is a must-fix finding,
+labelled **blocking** where findings carry labels: never should fix, preference or nit, and never a
+call for the lead to rule. How to fix it may be an open call; whether to fix it is not. A brief, a
+precedent or a ruling the lead relays does not clear it; the user may waive it, the lead may not. Where
+a published standard applies that the repo has not adopted, the finding is a proposal to adopt it,
+raised to the user, not must-fix. Walk the material against the adopted standards' clauses, not only
+against its spec, parent or precedent.

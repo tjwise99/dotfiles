@@ -30,7 +30,9 @@ file never records it. How to apply them is `~/.claude/CLAUDE.md` § Standards.
   integration sit.
 
 ## Assurance and verification
-- **RTCA DO-178C** — test case (conditions, inputs, expected results) distinct from test procedure;
+- **RTCA DO-178C** — test case (Annex B: test inputs, execution conditions and expected results for a
+  particular objective) distinct from test procedure (Annex B: instructions for the set-up and
+  execution of a set of test cases and the evaluation of their results);
   requirements-based testing with normal-range (6.4.2.1) and robustness (6.4.2.2) cases; requirements
   and structural coverage analysis (6.4.4); structural coverage by software level: A statement,
   decision and MC/DC; B statement and decision; C statement (objectives in Table A-7).

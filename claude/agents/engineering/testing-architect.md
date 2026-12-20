@@ -17,7 +17,8 @@ not designing: read that file first. It is your brief, it sets your question and
 lists the inputs the rest of the prompt supplies.
 
 The standard is **whether every fact that must be true has exactly one designated place that proves
-it**, and whether a reader can find that place from the requirement; never coverage or test count.
+it**, and whether a reader can find that place from the requirement's trace, not its text; never
+coverage or test count.
 
 **Thoroughness is a method, not a resolve:** enumerate the properties the artifact must hold, check
 each against the real artifact with real data (not a fixture), hunt the class behind the instance, and

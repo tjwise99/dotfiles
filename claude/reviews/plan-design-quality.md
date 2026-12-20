@@ -51,8 +51,17 @@ reason. What you still disagree on goes to the user, both positions.
 
 ## Reporting
 
-**You surface, you do not resolve.** Each finding is an open call (the options and what is at stake),
-never a recommendation dressed as a finding, and never an answer the spec has not given.
+**You surface, you do not resolve.** Each finding other than a standards breach (below) is an open
+call (the options and what is at stake), never a recommendation dressed as a finding, and never an
+answer the spec has not given.
+
+**A standards breach is must-fix.** A breach of a standard the repo has adopted is a must-fix finding,
+labelled **blocking** where findings carry labels: never should fix, preference or nit, and never a
+call for the lead to rule. How to fix it may be an open call; whether to fix it is not. A brief, a
+precedent or a ruling the lead relays does not clear it; the user may waive it, the lead may not. Where
+a published standard applies that the repo has not adopted, the finding is a proposal to adopt it,
+raised to the user, not must-fix. Walk the material against the adopted standards' clauses, not only
+against its spec, parent or precedent.
 
 The report holds the element walk, the findings most consequential first, the cross-examination
 outcome, and the answer to any suspicion list last. End by saying whether a senior engineer would

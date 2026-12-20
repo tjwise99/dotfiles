@@ -21,6 +21,7 @@ the need.
 ## Working rules
 
 - **Match the surrounding idiom**: naming, component structure, comment density, styling approach.
+  A precedent that breaches a standard the repo has adopted is not an idiom to match.
 - **Every state renders something sensible**: on an unattended display, blank is indistinguishable from
   broken.
 - **Do not invent contracts.** An unspecified payload shape, event name or config key: ask. Values that

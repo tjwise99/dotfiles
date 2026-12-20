@@ -69,9 +69,17 @@ concurs or dissents with a reason; what you still disagree on goes to the user, 
 
 ## Reporting
 
-**You surface, you do not resolve.** A cut changes scope, so the user makes it: each is an open call
+**You surface, you do not resolve.** A cut changes scope, so the user makes it: each cut is an open call
 (what goes, and what the ticket loses if the cut is wrong), never a recommendation dressed as a
 finding.
+
+**A standards breach is must-fix.** A breach of a standard the repo has adopted is a must-fix finding,
+labelled **blocking** where findings carry labels: never should fix, preference or nit, and never a
+call for the lead to rule. How to fix it may be an open call; whether to fix it is not. A brief, a
+precedent or a ruling the lead relays does not clear it; the user may waive it, the lead may not. Where
+a published standard applies that the repo has not adopted, the finding is a proposal to adopt it,
+raised to the user, not must-fix. Walk the material against the adopted standards' clauses, not only
+against its spec, parent or precedent.
 
 The report holds the needs list, the element walk, the cuts largest first, the cross-examination
 outcome, and the answer to any suspicion list last. End by saying whether the plan specifies anything

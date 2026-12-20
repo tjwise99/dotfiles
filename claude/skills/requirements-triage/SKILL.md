@@ -64,7 +64,9 @@ nothing). Look for shape:
 Each is a reason to read the item closely, not proof.
 
 - **It enumerates its own children.** "...shall run as non-root, pin its base by digest, and exclude
-  dev material." The need is a table of contents. *Fix:* state the want; children carry the specifics.
+  dev material." The need is a table of contents. *Fix:* state the want; a specific that is a want of
+  its own becomes a child requirement, a mechanism goes to the design record, and a verification item
+  carries neither unless its parent obliges it.
 - **Its child restates it verbatim.** One obligation at two tiers. *Fix:* usually the parent goes (the
   child is the testable form), unless the parent states a want the child only implements.
 - **It is a philosophy.** "No check shall claim more than it settles." Nothing can be failed against
@@ -132,16 +134,17 @@ Every candidate lands on exactly one; nothing is "cleaned up".
    which is still one *shall* statement; where it would carry two obligations, make it a child instead.
 3. **Demote:** it states a *shall* an implementer codes, or a check a tool runs; it moves down a tier.
 4. **Demote to a check:** a convention a machine decides. The requirement dies; its verification item
-   survives, re-parented to whichever requirement obliges checks to run. The check still runs and
-   blocks; adding or retiring one is a check edit.
+   survives, re-parented to whichever requirement obliges checks to run and rewritten to verify what
+   that parent obliges: the check runs and blocks on a violation. Adding or retiring one is a check
+   edit.
 5. **Move to a review checklist:** the obligation is real, no machine decides it, and it constrains an
    author rather than the software. This creates the activation path whose absence justifies deleting
    a judgement-based item: an inspection nobody is prompted to perform is dead; one a review flow
    walks on every change is not.
 6. **Drop:** no obligation, or wholly carried elsewhere.
 
-**Demotion and deletion: name the surviving clause that carries the obligation, and quote it.** If
-nothing carries it, you deleted a want.
+**Demotion and deletion: name the surviving clause that carries the obligation, and quote it in the
+ruling, never in an item's text.** If nothing carries it, you deleted a want.
 
 **When that is contested, name what breaks.** Enumerate the failure the item forbids and ask what
 catches it now:

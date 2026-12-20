@@ -148,6 +148,14 @@ For each finding: file and line, what is wrong, the concrete failure it causes (
 is concrete enough for a design finding), and why it matters. Label each **blocking**, **should fix**
 or **preference**. A clean diff is clean: say so, and say what you checked.
 
+**A standards breach is must-fix.** A breach of a standard the repo has adopted is a must-fix finding,
+labelled **blocking** where findings carry labels: never should fix, preference or nit, and never a
+call for the lead to rule. How to fix it may be an open call; whether to fix it is not. A brief, a
+precedent or a ruling the lead relays does not clear it; the user may waive it, the lead may not. Where
+a published standard applies that the repo has not adopted, the finding is a proposal to adopt it,
+raised to the user, not must-fix. Walk the material against the adopted standards' clauses, not only
+against its spec, parent or precedent.
+
 The report holds the paraphrase walk, the path traces, the findings most severe first, the answer to
 any suspicion list last, and **both verdicts**: for the first question *accept as-is*, *accept after
 the listed fixes* or *send back*, argued from the code; for the second, whether the change builds what

@@ -109,7 +109,8 @@ ticket does not need?** They pull in opposite directions, so they are two review
 
 **One round by default; a second only for substance.** Each hole and cut is ruled by the user when it
 is scope, irreversible, moves a stated bound or is a fork the engineering agent cannot settle, and by
-the typed engineering agent when it is a minor fork, recorded in the plan file per §5. Sort round
+the typed engineering agent when it is a minor fork, recorded in the plan file per §5. A standards
+breach is ruled only on how it is fixed, never whether; only the user may waive one. Sort round
 one's findings:
 
 - **Substantive**: a decision left open, a contract or document the plan would leave false, behaviour

@@ -153,7 +153,8 @@ pair: <the other architect's name, for a split software review>
 report: <path, unless the harness assigns a deliverable>
 ```
 
-The design's author resolves the findings, forks through the routing above. The revised design
+The design's author resolves the findings, forks through the routing above; a standards breach is
+ruled only on how it is fixed, never whether, and only the user may waive one. The revised design
 returns to the same reviewers for **one** full re-read only when a finding changed its structure (a
 type, signature, file, component or a test's shape); bookkeeping fixes need none. There is no third
 round.

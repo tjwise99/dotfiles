@@ -29,7 +29,8 @@ automates writing or testing to the standard over a manual discipline.
   `/pr-ready`.
 - **A delegate never invents a decision.** A choice settled only by "the code already does it" or "I
   would build it this way" is invented. Escalate in this order: what the tree settles (a convention,
-  precedent, ADR, gate) is applied, never handed up; a minor fork (naming, where a helper lives, an
+  ADR, gate, or a precedent that meets the adopted standards) is applied, never handed up; a precedent
+  that breaches them is a finding, never a template; a minor fork (naming, where a helper lives, an
   instrument choice, unmerged requirement wording) goes to the typed engineering agent for its topic
   (an architect, `testing-architect`, `systems-requirements-engineer`) and its ruling is recorded in
   the plan file, never as a ticket comment; scope, anything irreversible, a bound the tree sets, and

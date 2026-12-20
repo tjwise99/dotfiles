@@ -95,20 +95,30 @@ The rules, each a row of the standard table:
   sets. It is a comment, not an argument: analysis and rejected alternatives live in a decision record
   the rationale points to. Decisions chained with semicolons to fit two sentences are an argument: find
   or make the record.
-- **A verification item's text is a test case** in the sense of RTCA DO-178C: given a precondition,
-  apply a stimulus, observe a response. It names the input classes, every boundary its parent states a
-  figure for, and where the response is observed. It never names the test procedure; the procedure
-  holds the test's file, its cases within a class, its parametrisation, and where the test gets its
-  expected value. A configurable value is stimulated at a value other than its default.
+- **A verification item's text is a test case** in the sense of RTCA DO-178C (Annex B: inputs,
+  execution conditions and expected results), stated at the level of input classes (ISO/IEC/IEEE
+  29119-4 equivalence partitioning and boundary value analysis): given a precondition, apply a
+  stimulus, observe a response. It states the input classes, the boundaries of every figure its parent
+  states (by reference to that figure, never restating its value), the interface the response is
+  observed at (a route, a page, a command), and the expected result. It never names the concrete cases
+  within a class, since it is stated at class level; nor where the test lives (its file, or which
+  unit's suite holds it), the parametrisation, or where the test gets its expected value: a rule this
+  organisation derives from DO-178C's split between test case and test procedure. A configurable value
+  is stimulated at a value other than its default.
 - **A verification justification, where the tree carries one, is one or two sentences**: what the check
   settles and what it leaves unproven, claiming nothing the cited tests do not perform.
 - **A verification item claims nothing its parent clause does not oblige**, and a test is fixed to its
   item, never the item rewritten to match its test.
+- **A verification item carries no copy of its parent's or any other item's text**; the trace link
+  names the parent.
+- **A shared element's property is verified once, beside the shared element**; a consumer's
+  verification item verifies only its integration with it (its data reaches it, its settings pass
+  through), never the element's own property.
 - **The decomposition has no holes.** Every clause of a parent is discharged by a child, and every child
-  discharges a clause it can quote, failure paths, boundaries and every figure the parent states
-  included. A binding obligation is worded as one: never *should*, *may*, *where possible* or a
-  capability the need does not grant, and never left proposed or inactive without a recorded reason and
-  the item that will close it.
+  discharges a clause of its parent you can point to, failure paths, boundaries and every figure the
+  parent states included. A binding obligation is worded as one: never *should*, *may*, *where
+  possible* or a capability the need does not grant, and never left proposed or inactive without a
+  recorded reason and the item that will close it.
 
 ## Design principles
 
@@ -130,12 +140,13 @@ children assert adds nothing they do not say.
 
 **There is no right number of items.** Coverage of the wants is the goal; a target manufactures filler.
 
-**Every child discharges a named clause of its parent**, one you can quote, not its topic. If you cannot
-name one, the child belongs under another parent, the parent is missing a clause, or the child verifies
-something nobody required; for a requirement child, apply the swap test as well, since a mechanism
-has no clause to quote. A parent missing a clause is a need for the user to confirm, never a parent
-you draft to house an existing child. No tooling catches this: link and coverage checks never read
-the text. Never re-parent items in bulk without re-reading each against its new parent.
+**Every child discharges a named clause of its parent**, one you can point to in the parent's text,
+not its topic; the child's own text never copies it. If you cannot name one, the child belongs under
+another parent, the parent is missing a clause, or the child verifies something nobody required; for a
+requirement child, apply the swap test as well, since a mechanism has no clause to name. A parent
+missing a clause is a need for the user to confirm, never a parent you draft to house an existing
+child. No tooling catches this: link and coverage checks never read the text. Never re-parent items
+in bulk without re-reading each against its new parent.
 
 **State what the verification leaves unproven**, in one or two sentences per item: the case the
 assertion misses, the judgement that stays human, the timescale a sampled run does not cover.
