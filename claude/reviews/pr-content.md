@@ -97,7 +97,11 @@ confirmed property could regress with no check to catch it. A clean diff is clea
   even when each copy cites the other: name the home the doc map assigns and what the others cite
   instead.
 - **An abstraction with no second consumer** (extension points, registries, indirection for a case
-  that does not exist).
+  that does not exist), and its kin: an invariant enforced only by a comment, a denylist where secret
+  handling needs an allowlist, a config key no deployment tunes, a control that does not function where
+  it is deployed.
+- **Secrets**: an output path the change adds (a log line, an annotation, a response body or header, an
+  action output) carries a secret's name, never its value.
 - **A new dependency** does work the standard library cannot reasonably do; ask once per dependency.
 - **Orphaned references**: grep for removed names.
 - **Tests that assert something.** A test that cannot fail is a false signal.
