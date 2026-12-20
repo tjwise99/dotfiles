@@ -37,11 +37,12 @@ run that clears it is the one meant to report it. Never run `doorstop review all
 - In a git repo, every save of an item `git add`s it: `add`, `link`, `unlink`, `review`, `clear` and
   validation's stamping and reformatting. After any of them, or a gate run, read `git status`,
   `git diff` and `git diff --staged`.
-- To undo an unwanted stamp, never discard an author's edits. Restore a path with
+- To undo an unwanted stamp, never discard an author's edits. Doorstop staged the whole file, so
+  judge what changed with `git diff HEAD <path>`. Restore a path with
   `git restore --source=HEAD --staged --worktree <path>` only when its sole change is Doorstop's
-  stamps. Where the path also holds edits of your own or anyone else's, revert just the stamp lines
-  (`git restore -p`, or by hand). Never use `git checkout -- <path>` for this: it restores from the
-  index, which Doorstop has already written to.
+  stamps. Where it also holds edits of your own or anyone else's, revert just the stamp hunks with
+  `git restore -p --source=HEAD --staged --worktree <path>`, or by hand and restage. A plain
+  `git restore -p` or `git checkout -- <path>` restores from the index, which already holds the stamp.
 
 ## Adding an item
 
@@ -106,7 +107,7 @@ the record of one that fell. Retiring is a text edit to `active: false` in the r
   under the strict or error-all flags); a verification item is an obligation, not a test function.
 - Its text is already the obligation its test will be held to.
 
-**Activation** is the flip to `active: true` that keeps it there, plus whatever the repo adds then,
+**Activation** is flipping `active: true` and leaving it, plus whatever the repo adds then,
 commonly a `references` entry and dropping a pending prefix. `references` and `text` are inside the
 fingerprint, so those edits unreview the item and make its children's links suspect: `review` it after
 the last edit, and `clear` each child after reading it. Re-read the item in full first, never by a
@@ -145,9 +146,10 @@ for uid, it in items.items():
 
 Re-run requirements-triage § Phase 4's invariants, plus two Doorstop's own links cannot show:
 
-- No active normative item is left childless (an inactive child satisfies the check).
+- No active normative item outside the leaf tier is left childless (an inactive child satisfies the
+  check).
 - Every stamp the change moved was restamped after a read, and no other stamp moved.
 
 Doorstop has no renumber command: a UID is a filename, and a rename rewrites nothing in prose fields,
 so identifiers in text, rationale and justification dangle or re-point. The map is
-requirements-triage § The traps. In a triage pass a re-parented item needs `review`, not `clear` alone.
+requirements-triage § The traps.
