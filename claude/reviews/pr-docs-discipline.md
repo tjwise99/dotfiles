@@ -57,8 +57,11 @@ Check for:
   read each claim covering what it touches, and check it holds. A claim the change makes false is a
   finding though the file is not in the diff (a contract saying "neither value is derived" when the
   change derives one).
-- **No point-in-time numbers** (coverage, test or file counts); document the mechanism that
-  re-derives them.
+- **No point-in-time numbers** (coverage, test or file counts), and no count, roster or absolute about
+  the tree that nothing compares to it; document the mechanism that re-derives them. The test is who
+  falsifies the claim: one that ordinary work elsewhere breaks (adding a module, merging a decision
+  record) is the finding, since nobody doing that work opens the document it made wrong. Where a count
+  is the point, name the commit it was taken at.
 - **No owner attributions** in the diff, its commit messages or the PR body ("owner ruling", "(owner,
   date)", "per the owner", quoted remarks). A decision is stated as a decision.
 - **No temporal phrasing** ("now", "currently", "no longer", "previously", "recently"); state the

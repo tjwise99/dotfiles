@@ -186,6 +186,12 @@
             "command": "\"$HOME\"/dotfiles/claude/host-facts.sh",
             "timeout": 15,
             "statusMessage": "Resolving host facts"
+          },
+          {
+            "type": "command",
+            "command": "\"$HOME\"/dotfiles/claude/wiseware-process.sh",
+            "timeout": 10,
+            "statusMessage": "Loading WisewareOrg PROCESS.md"
           }
         ]
       }

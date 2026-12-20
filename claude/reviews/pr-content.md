@@ -74,11 +74,24 @@ confirmed property could regress with no check to catch it. A clean diff is clea
 **Standing checks**, in service of the questions, none a substitute for them:
 
 - **Correctness** against the stated intent.
-- **Scope discipline**: nothing beyond the ticket, no drive-by refactors.
+- **Scope discipline**: nothing beyond the ticket, no drive-by refactors. A defect the change
+  introduced is fixed in the change; a defect found in merged work is a ticketed fix, filed by number
+  and name, never folded in.
 - **Idiom**: the language's wins over local habit unless the project hard-documents the convention
   (style guide, `CONTRIBUTING.md`, linter config).
 - **Shared-contract consistency**: a value that must agree across a boundary is defined once or tested
   for agreement, never kept in sync by a comment.
+- **Second enforcer**: a rule a decision record allocates to one place gains no second place enforcing
+  it. Two enforcers drift, and the divergence surfaces as one accepting what the other rejects.
+- **Unjudged input**: what a check the change touches does with input outside the set it recognises.
+  Skipping is the language's default and always wrong for a gate: the check shrinks its own population,
+  then reports success over what is left.
+- **Narrowed guards**: where a check is narrowed so it stops rejecting legal input, is the narrowing
+  reachable by the defect the check exists to catch? An exemption is the first place a bypass gets
+  spelled.
+- **Untested premises**: where the change accommodates a reason a document gives (a constraint it
+  records, a limitation it accepts), that reason was tested against the tree, not only read. A stated
+  reason that no longer holds is how a workaround gets written for a problem nobody has.
 - **One home per fact.** List each fact the diff states (a rule, a figure, a worked example, a
   residual) with every place it appears, in the diff and the tree. A fact in two places is a finding
   even when each copy cites the other: name the home the doc map assigns and what the others cite
