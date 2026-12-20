@@ -14,7 +14,8 @@ description: >-
 # Design first
 
 Input: the request in the user's words, or the ticket; inside `/work-ticket`, also the `/discover`
-brief.
+brief, whose open-decisions list is this skill's to resolve: each is routed as below, user-level
+forks to the user one at a time with a lean, minor forks to the typed engineering agent.
 
 **Design comes before the plan, and the ticket before code.** A request to change how something is
 shaped is design work from its first message, and its output is an approved design. A ticket or plan
@@ -23,7 +24,8 @@ is written *from* that design, never in place of it.
 **Every decision that is the user's is asked the moment it surfaces**: scope, anything irreversible,
 a bound the tree already sets, whatever the engineering agent cannot settle from the tree. One
 question, its honest pros and cons in prose, a lean; then wait. A decision is never filed in a
-document, a list of open questions or a page. Nothing that depends on an unanswered decision is
+document, a list of open questions or a page; the discovery brief's open list is what this skill asks
+from, not where a decision is parked. Nothing that depends on an unanswered decision is
 designed or built. When unsure whether a fork is minor, it is not.
 
 **A minor fork** (naming, where a helper lives, a wording) goes to the typed engineering agent for its
@@ -48,10 +50,11 @@ is too complex to follow in chat, and say so when you do. A structural question 
 
 ## 2. Take stock
 
-Inside `/work-ticket`, the discovery brief is the stock-take. On its own, fan out read-only recon as
-`/discover` §2 does, one typed agent per slice, each writing its findings to a file: what exists, who
-calls what, where things duplicate or conflict, which documents already decide something, and what
-each piece costs. This is input to the design, never a findings dump or question list for the user.
+Inside `/work-ticket`, the discovery brief is the stock-take, its open decisions the design's questions.
+On its own, fan out read-only recon as `/discover` §2 does, one typed agent per slice, each writing its
+findings to a file: what exists, who calls what, where things duplicate or conflict, which documents
+already decide something, and what each piece costs. This is input to the design, never a findings dump
+or question list for the user.
 
 ## 3. Design it
 

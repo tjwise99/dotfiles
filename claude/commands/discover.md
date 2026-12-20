@@ -69,7 +69,7 @@ several deliverables whole, delegate it. Produce:
 - **An open-decisions list**: every ambiguity, missing spec, scope boundary or fork, each as options
   and their tradeoff, never a recommendation dressed as a finding. Mark each **minor fork** (the spec
   is silent and no stated bound moves) or **for the user** (scope, anything irreversible, a bound the
-  tree already sets).
+  tree already sets), for `design-first` to route.
 
 A decision two slices raise is one decision.
 
@@ -78,17 +78,17 @@ a tool, a safety net) is never a decision to drop it: it goes on the list for th
 "settled", even when the target looks complete without it. Downstream readers treat "settled" as
 settled.
 
-## 4. Escalate, then stop
+## 4. Escalate a failed premise, then stop
 
 **A failed premise is the headline.** Bring it to the user first, as its own call: the ticket appears
 unnecessary because *X*; close it, rescope it, or show why the premise still holds. Nothing further
 runs.
 
-Otherwise, each minor fork goes to the typed engineering agent for its topic, which rules it; the
-ruling is recorded in the discovery brief and carried into the plan file. The rest, and any fork the
-agent cannot settle from the tree, go **to the user**, one question at a time with a lean. Then stop.
-Every downstream step inherits the rule: **anything not settled by an answered decision is
-escalated, never invented.**
+**A failed premise is the only question discovery puts to the user.** Every other open decision, minor
+fork and user-level fork alike, goes into the brief as open, with its options and tradeoffs: none is
+asked, ruled or sent to an engineering agent here. `design-first` resolves them. Then stop. Every
+downstream step inherits the rule: **anything not settled by an answered decision is escalated,
+never invented.**
 
-The deliverable is the surface map, the premise verdicts and the answered decisions: the brief
+The deliverable is the surface map, the premise verdicts and the open-decisions list: the brief
 `design-first` and `/plan` consume.

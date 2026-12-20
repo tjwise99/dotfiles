@@ -5,9 +5,9 @@ argument-hint: <issue-number | task description>  (run /discover and design-firs
 
 # Plan
 
-Input: **`$ARGUMENTS`**, the `/discover` brief (surface map, premise verdicts, answered decisions) and
-the **approved design file** from `design-first`. Plan from them; do not re-run discovery and do not
-design.
+Input: **`$ARGUMENTS`**, the `/discover` brief (surface map, premise verdicts, open decisions) and the
+**approved design file** from `design-first`, which holds their rulings. Plan from them; do not re-run
+discovery and do not design.
 
 **The plan is a contract**: it fixes scope, so the implementers build exactly this and escalate
 anything outside it. Runs in orchestrator mode: delegate any reading still needed. The plan goes to

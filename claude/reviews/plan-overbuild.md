@@ -12,8 +12,8 @@ with a reason, and add any finding it surfaces, marked author-raised.
 ## Inputs
 
 - `ticket:` — the issue (`gh issue view`) or the task text.
-- `discovery:` — path to the `/discover` brief: surface map, premise verdicts, the user's answered
-  decisions.
+- `discovery:` — path to the `/discover` brief: surface map, premise verdicts, open decisions
+  (resolved in the design file).
 - `design:` — path to the approved design file; its test design holds the case list.
 - `plan:` — path to the drafted plan.
 - `pair:` — the completeness reviewer you cross-examine with.

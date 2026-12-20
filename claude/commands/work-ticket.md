@@ -21,18 +21,20 @@ Run **`/discover $ARGUMENTS`**: read-only recon and one bounded experiment per p
 anything is designed or planned.
 
 - **A premise that fails ends the ticket here.** Take it to the user to close or rescope; do not
-  design or plan.
+  design or plan. Only a failed premise reaches the user from discovery.
 - Confirm from its brief the **base branch** (a milestone ticket usually targets its epic's
   integration branch, a standalone improvement the default branch) and any **blockers or
   dependencies**.
 
 ## 2. Design
 
-Run the **`design-first`** skill with the ticket and the discovery brief. It opens with one question
-(needs-driven or hands-on) and produces the software design, the test design and their design-quality
-review, ending in an **approved design file**. Where the ticket links a design `design-first` already
-approved before the ticket existed, confirm the discovery brief leaves it standing and pass its design
-file on; the design is not reopened.
+Run the **`design-first`** skill with the ticket and the discovery brief, whose open decisions it
+resolves. It opens with one question (needs-driven or hands-on) and produces the software design, the
+test design and their design-quality review, ending in an **approved design file**. Where the ticket
+links a design `design-first` already approved before the ticket existed, confirm the discovery brief
+leaves it standing; the design is not reopened. With no open decisions in the brief, pass its design
+file on; otherwise `design-first` still resolves them, routing as usual, and records the rulings
+beside that file.
 
 ## 3. Plan
 
