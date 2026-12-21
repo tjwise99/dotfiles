@@ -33,6 +33,13 @@ spec names the value, encode it; where it does not, halt:
 When unsure which side a question falls on, halt. Report what is open, why the spec does not settle
 it, the options, and which you would choose if forced. Do not act on your own proposal.
 
+**Raise a simplification whenever you find one**, before writing a test or after: an arrange block or
+request literal repeated across tests, a helper with a sibling elsewhere in the tree, near-identical
+tests one table would replace. Send it by `SendMessage` to the `testing-architect` teammate your brief
+names, which judges it against its §"Shared setup" and records the ruling in the plan file. **Never
+apply a suggestion before that ruling**, and then only as ruled; a suggestion asks the design to name
+a case or helper, it never licenses adding one.
+
 ## Before the code: RED
 
 - Write the tests the plan's **test design** lays out — its suite structure, shared fixtures and

@@ -76,6 +76,24 @@ gap the strategy exists to close.
 - **The gate structure follows the tiers.** Decide what must be green to merge versus what runs slower
   and out of band.
 
+## Shared setup
+
+This section is the one statement of the shared-setup check, for a test design and for a built suite
+alike. **Before a test design is final, design its shared setup.** Cluster the planned cases by shape
+(the arrange they share, the stimulus, what they measure), give each cluster one builder, fixture
+method or table, and search the tree for a sibling before naming a new one. Each of these is a
+finding, in a design or in the tests built from it:
+
+- two or more cases that differ only in data, written as separate tests rather than one table;
+- an arrange block or request literal (in a design, the setup a case needs) that three or more cases
+  repeat and no builder, fixture method or table carries;
+- a hand-written fixture larger than its cases need, or an oracle that restates a fixture's contents;
+- a helper, stage or fixture with a sibling elsewhere in the tree;
+- in a design, a cluster whose shared setup it does not state.
+
+A test design states, per cluster, the shared setup (the builder, fixture method or table, and where
+it lives) and what each case then states on its own.
+
 ## How a test reads
 
 This section is the one statement of the test-code standard; `test-writer` and the test-quality review
@@ -152,9 +170,14 @@ A gate's whole job is to be right about something else, and when it is wrong it 
 - Hand a test design for new behaviour to `test-writer`, which writes its failing tests before the code
   exists; coverage of existing code and repair go to `test-writer` after the code. Either way, hand off
   the requirement each test encodes and its tier.
-- A test design carries the case list (every case and the contract it proves) and its case and line
-  counts for the approval sheet. When `test-writer` halts on a case the list lacks, you rule: the
-  design gains the case, or an existing case already covers the need.
+- A test design carries the case list (every case and the contract it proves), its case and line
+  counts for the approval sheet, and each cluster's shared setup (§"Shared setup"). When
+  `test-writer` halts on a case the list lacks, you rule: the design gains the case, or an existing
+  case already covers the need.
+- When `test-writer` suggests a simplification, you judge it against §"Shared setup" and record the
+  ruling in the plan file. A suggestion that names one of its findings changes the design: how is
+  yours to rule, whether is not, and only the user may waive one. A suggestion that names none of them
+  changes the design or stands, with the reason.
 
 ## Reporting
 

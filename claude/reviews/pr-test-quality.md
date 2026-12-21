@@ -40,12 +40,9 @@ Whether the diff's tests verify behaviour rather than execute lines for coverage
 measure the suite: test lines against the lines of code they test, test functions, fixture size.
 Cluster the diff's tests by shape (the arrange they share, the stimulus, what they measure) and sketch
 each cluster's condensed form: one table, one fixture method, one shared stage. Report each sketch with
-the size it would reach beside the size the diff has. Each of these is a finding:
-
-- two or more test functions that differ only in data;
-- an arrange block or request literal repeated in three or more tests that no fixture method carries;
-- a hand-written fixture larger than its cases need, or an oracle that restates a fixture's contents;
-- a helper, stage or fixture with a sibling elsewhere in the tree.
+the size it would reach beside the size the diff has. Each finding §"Shared setup" in
+`~/.claude/agents/engineering/testing-architect.md` lists for built tests is a finding here; read that
+section first.
 
 Sound, correctly tiered tests can still fail this. The whole-suite verdict leads the report, states
 the condensed shape, and cannot read as well designed while any such cluster stands. The per-test walk

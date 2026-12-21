@@ -90,8 +90,9 @@ design** to a file in the session's plans directory.
 - **The test design** is written by a spawned `testing-architect` against the settled software
   design's interfaces, including any merged verification items it discharges, which the design
   serves, never the reverse. It lays out the suite structure, shared fixtures and helpers, table shapes,
-  the smallest level each behaviour is tested at, and **the case list: every test case, each naming the
-  contract it proves**. The case list is the whole suite; a test not on it is not written. One design
+  the smallest level each behaviour is tested at, **each cluster's shared setup, designed to §"Shared
+  setup" in `testing-architect.md`**, and **the case list: every test case, each naming the contract
+  it proves**. The case list is the whole suite; a test not on it is not written. One design
   for the whole suite.
 
 ## 4. The user's design preferences
@@ -153,8 +154,9 @@ pair: <the other architect's name, for a split software review>
 report: <path, unless the harness assigns a deliverable>
 ```
 
-The design's author resolves the findings, forks through the routing above; a standards breach is
-ruled only on how it is fixed, never whether, and only the user may waive one. The revised design
+The design's author resolves the findings, forks through the routing above; a standards breach or a
+shared-setup defect in the test design (§"Shared setup" in `testing-architect.md`) is ruled only on
+how it is fixed, never whether, and only the user may waive one. The revised design
 returns to the same reviewers for **one** full re-read only when a finding changed its structure (a
 type, signature, file, component or a test's shape); bookkeeping fixes need none. There is no third
 round.

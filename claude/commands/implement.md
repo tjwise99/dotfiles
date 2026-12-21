@@ -32,8 +32,9 @@ with explicit paths only, and never amend, reset, rebase or force-push.
 Spawn as **named teammates**, so each can `SendMessage` and stays alive; they stay alive through
 `/pr-ready`, where review findings come straight back into the test → implement loop. **The standing
 authorities come first**, so a halt always has somewhere to go: the architect the plan names for design
-forks, `testing-architect` for test forks, and `systems-requirements-engineer` where the plan touches a
-requirements tree. Then `test-writer`, then `code-monkey`.
+forks, `testing-architect` for test forks and simplification suggestions, and
+`systems-requirements-engineer` where the plan touches a requirements tree. Then `test-writer`, then
+`code-monkey`.
 
 ## 2. The loop, per work-item
 
