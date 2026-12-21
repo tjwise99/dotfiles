@@ -135,9 +135,11 @@ symlink, so write the `readlink -f` path.
 - **Test each behaviour at the smallest level that guarantees it.** A shared production element is
   tested beside itself; each consumer tests its integration with it (its data reaches it, its settings
   pass through), never its internals. Test plumbing gets no permanent tests (§"Test plumbing" in
-  `~/.claude/agents/engineering/testing-architect.md`). Requirements and their verification stay with
-  the unit that owns them. Shared plumbing many tests use lives in one shared place; a mock of a
-  component lives beside the test of the unit that needs it.
+  `~/.claude/agents/engineering/testing-architect.md`). A requirement lives with the consumer that
+  needs it and its test beside the code that implements it; a consumer's verification item cites the
+  shared code's test and its own wiring test, never a re-proof (§"Where requirements and tests live"
+  in `~/.claude/agents/engineering/testing-architect.md`). Shared plumbing many tests use lives in one
+  shared place; a mock of a component lives beside the test of the unit that needs it.
 
 ## Shape of work
 - **Split by what the user can read in one sitting**; agent review never replaces that read. One

@@ -28,8 +28,10 @@ Name the subject of every item and check. Exactly three answers:
   never as a requirement item and never as a test of test code (§"Test plumbing" in
   `~/.claude/agents/engineering/testing-architect.md`).
 
-Strike anything that is not the unit's. A wrong-subject check can stay as instrumentation (recorded,
-never asserted) or as a gate.
+Strike anything that is not the unit's. A need a consumer has for behaviour shared code implements
+stays the consumer's; its test lives beside the shared code (§"Where requirements and tests live" in
+`~/.claude/agents/engineering/testing-architect.md`). A wrong-subject check can stay as
+instrumentation (recorded, never asserted) or as a gate.
 
 ## 2. Is it a want, or a list in different clothes?
 

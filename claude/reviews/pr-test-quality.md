@@ -103,7 +103,9 @@ Check for:
 - **Each behaviour is tested at the smallest level that guarantees it.** A shared production element
   is tested against itself, beside it; each consumer tests its integration with it, never its
   internals. Those consumer tests are not duplicates: they fail when someone changes a shared default.
-  Requirements, and the verification citing them, stay with the unit that owns them.
+  Where a requirement, its test and its verification item live is set by §"Where requirements and
+  tests live" in `~/.claude/agents/engineering/testing-architect.md`: a consumer test re-proving a
+  property shared code implements is a finding.
 - **Tests read the way § "How a test reads" in `~/.claude/agents/engineering/testing-architect.md`
   sets out.** Read that section first and walk each added or changed test against every item in it.
   Judge human readability, not line count. Code a diff moved verbatim is no exemption.

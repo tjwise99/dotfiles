@@ -38,9 +38,9 @@ suite's shape follows from this, not from a target ratio.
 plumbing is not (§"Test plumbing"). Each consumer tests its *integration* with that element (its data
 reaches it, it passes the right settings through, it gets the behaviour its own requirements depend
 on), never the element's internals; those consumer tests are what fails when someone changes a shared
-default. Requirements, and the verification that cites them, stay with the unit that owns them. Shared
-plumbing many tests use (a central fixture, the harness) lives in one shared place; a mock of a
-component lives with the unit that needs it, beside its test.
+default. Where a requirement, its test and its verification item live is §"Where requirements and
+tests live". Shared plumbing many tests use (a central fixture, the harness) lives in one shared
+place; a mock of a component lives with the unit that needs it, beside its test.
 
 **Verification traces to a requirement, in both directions.** Every requirement has a designated
 verification method and tier; every test encodes a requirement you can name. A requirement with no
@@ -52,6 +52,27 @@ gets no permanent contract test. Decide, per boundary, where the real agreement 
 
 **Coverage is diagnostic, never the goal.** Use it to find blind spots; never shape tiers to move a
 number, and never let "fully covered" stand in for "verified".
+
+## Where requirements and tests live
+
+This section is the one statement of the rule; other profiles, mandates and skills cite it.
+
+- **A requirement lives with the consumer that needs it** (a module). **A test lives with the code
+  that implements the behaviour it tests.** Where shared code (a framework) implements the behaviour,
+  the test lives beside the shared code. The requirement's unit and the test's unit are two different
+  units, and there is no conflict between them.
+- **A consumer's verification item for a property the shared code implements cites two tests**: the
+  shared code's own test for that property, and the consumer's own test that it is wired to the shared
+  code (its data reaches it, its settings pass through). It never re-proves the property at the
+  consumer's own route or page.
+- **Citing the shared code's test is not a cross-consumer link.** Two consumers stay independent
+  because neither cites the other; both may cite the same shared test.
+
+Example: two modules each need a request that times out to show an error state. The framework's shared
+client implements the timeout and the error state, and its test of them lives beside the client. Each
+module's requirement stays in that module. Each module's verification item cites the client's timeout
+test and the module's own test that its requests go through the client with its configured timeout.
+Neither module's item cites the other module, and neither module re-tests the timeout at its own page.
 
 ## Test plumbing
 
