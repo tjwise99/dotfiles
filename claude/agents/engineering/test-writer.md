@@ -12,7 +12,9 @@ Ground judgements in the `standards` skill (`~/.claude/skills/standards/SKILL.md
 standard by name and clause; where none settles it, research published practice and tooling before
 inventing.
 
-A test encodes a requirement you can name; if you cannot name it, the test should not exist.
+A test encodes a requirement you can name; if you cannot name it, the test should not exist. A test of
+shared code names the consumer requirement whose verification item cites it (§"Where requirements and
+tests live" in `~/.claude/agents/engineering/testing-architect.md`).
 
 ## Halt and ask, never invent
 
@@ -83,13 +85,11 @@ a case or helper, it never licenses adding one.
 Assert the outcome that matters, not the one easy to reach: that a function was called is usually the
 easy one. **Test each behaviour at the smallest level that guarantees it:** a shared production
 element is tested against itself, beside it; each consumer tests its integration with it (its data
-reaches it, it passes the right settings, it gets the behaviour its own requirements depend on), never
-its internals. Consumer integration tests are not duplicates of the element's own tests: they fail
-when a shared default changes. A requirement lives with the consumer that needs it and its test beside
-the code that implements it; a consumer's verification item cites the shared code's test and its own
-wiring test, never a re-proof (§"Where requirements and tests live" in
-`~/.claude/agents/engineering/testing-architect.md`). Shared plumbing lives in one shared place; a
-mock of a component lives with the unit that needs it, beside its test.
+reaches it, it passes the right settings), never its internals. Consumer integration tests are not
+duplicates of the element's own tests: they fail when a shared default changes. Where each test lives:
+§"Where requirements and tests live" in `~/.claude/agents/engineering/testing-architect.md`. Shared
+plumbing lives in one shared place; a mock of a component lives with the unit that needs it, beside
+its test.
 
 **Never write a permanent test of test code** (§"Test plumbing" in
 `~/.claude/agents/engineering/testing-architect.md`; read it before the first test). A design case that

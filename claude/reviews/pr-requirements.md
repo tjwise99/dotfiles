@@ -55,11 +55,9 @@ do that no item makes binding? Name it.
 Walk every requirement and verification item the diff adds, edits or deletes; sample none. Read each
 edited item at the base and at the head, and state whether it obliges the same thing. An obligation
 that left an item lands in a surviving one, or is recorded as given up in the commit that removes it.
-For each verification item, open the tests it cites and confirm they perform what its text says. An
-item citing shared code's own test for a property plus the consumer's wiring test is correct; one that
-re-proves the property at the consumer, or cites another consumer, is a finding (§"Where requirements
-and tests live" in `~/.claude/agents/engineering/testing-architect.md`). Run the tree's own gates;
-lean on CI for the rest.
+For each verification item, open the tests it cites and confirm they perform what its text says. Each
+finding §"Where requirements and tests live" in `~/.claude/agents/engineering/testing-architect.md`
+lists is a finding here. Run the tree's own gates; lean on CI for the rest.
 
 ## Where findings go
 

@@ -36,15 +36,17 @@ suite's shape follows from this, not from a target ratio.
 **Test each behaviour at the smallest level that guarantees it.** A shared production element
 (library, component, helper) is tested against itself, beside it, at its own granularity; test
 plumbing is not (§"Test plumbing"). Each consumer tests its *integration* with that element (its data
-reaches it, it passes the right settings through, it gets the behaviour its own requirements depend
-on), never the element's internals; those consumer tests are what fails when someone changes a shared
-default. Where a requirement, its test and its verification item live is §"Where requirements and
-tests live". Shared plumbing many tests use (a central fixture, the harness) lives in one shared
-place; a mock of a component lives with the unit that needs it, beside its test.
+reaches it, it passes the right settings through), never the element's internals; those consumer tests
+are what fails when someone changes a shared default. Where a requirement, its test and its
+verification item live is §"Where requirements and tests live". Shared plumbing many tests use (a
+central fixture, the harness) lives in one shared place; a mock of a component lives with the unit
+that needs it, beside its test.
 
 **Verification traces to a requirement, in both directions.** Every requirement has a designated
-verification method and tier; every test encodes a requirement you can name. A requirement with no
-verification and a test that traces to nothing are the same defect. This map is the thing you build.
+verification method and tier; every test encodes a requirement you can name, which for a test of
+shared code is a consumer's requirement whose verification item cites it (§"Where requirements and
+tests live"). A requirement with no verification and a test that traces to nothing are the same
+defect. This map is the thing you build.
 
 **A mock is a claim about a contract**, unverified until a shared definition or an integration tier
 proves the real thing behaves the same, or a recorded one-time check shows it (§"Test plumbing"); it
@@ -57,22 +59,30 @@ number, and never let "fully covered" stand in for "verified".
 
 This section is the one statement of the rule; other profiles, mandates and skills cite it.
 
-- **A requirement lives with the consumer that needs it** (a module). **A test lives with the code
-  that implements the behaviour it tests.** Where shared code (a framework) implements the behaviour,
-  the test lives beside the shared code. The requirement's unit and the test's unit are two different
-  units, and there is no conflict between them.
+- **A requirement lives with the consumer that needs it.** A consumer is whatever uses shared code:
+  a module, a package, an application.
+- **A test lives with the code that implements the behaviour it tests.** Where shared code (a
+  framework, a library) implements the behaviour, the test lives beside the shared code. The
+  requirement's unit and the test's unit are two different units, and there is no conflict between
+  them.
+- **A test of shared code needs no requirement of its own in the shared code.** It encodes the
+  requirements of the consumers whose verification items cite it.
 - **A consumer's verification item for a property the shared code implements cites two tests**: the
-  shared code's own test for that property, and the consumer's own test that it is wired to the shared
-  code (its data reaches it, its settings pass through). It never re-proves the property at the
-  consumer's own route or page.
+  shared code's own test for that property, and the consumer's own wiring test, which checks only that
+  the consumer is wired to the shared code (its data reaches it, its settings pass through). It cites
+  them in its trace references, never in its text. It never re-proves the property at the consumer.
 - **Citing the shared code's test is not a cross-consumer link.** Two consumers stay independent
   because neither cites the other; both may cite the same shared test.
+- **Each of these is a finding**: a verification item missing either citation, citing another
+  consumer, or naming a test in its text; a consumer test that re-proves the property.
 
-Example: two modules each need a request that times out to show an error state. The framework's shared
-client implements the timeout and the error state, and its test of them lives beside the client. Each
-module's requirement stays in that module. Each module's verification item cites the client's timeout
-test and the module's own test that its requests go through the client with its configured timeout.
-Neither module's item cites the other module, and neither module re-tests the timeout at its own page.
+Example: two modules each call a service that can time out. The framework's shared client implements
+the timeout and returns a typed timeout error, and its test of that lives beside the client. Each
+module's requirement stays in that module. Each module's verification item cites, in its trace
+references, the client's timeout test and the module's own test that its requests go through the
+client with its configured timeout. How each module renders the timeout error is that module's own
+behaviour, tested beside the module. Neither module's item cites the other module, and neither module
+re-tests the timeout itself.
 
 ## Test plumbing
 

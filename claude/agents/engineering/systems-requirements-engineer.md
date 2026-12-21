@@ -111,11 +111,9 @@ The rules, each a row of the standard table:
   item, never the item rewritten to match its test.
 - **A verification item carries no copy of its parent's or any other item's text**; the trace link
   names the parent.
-- **A property shared code implements is tested once, beside the shared code**, while the requirement
-  for it stays with the consumer that needs it. The consumer's verification item cites the shared
-  code's test and the consumer's own wiring test (its data reaches it, its settings pass through),
-  never a re-proof at the consumer, and never another consumer (§"Where requirements and tests live"
-  in `~/.claude/agents/engineering/testing-architect.md`).
+- **Where a requirement, its test and its verification item live**, and which tests the item cites, is
+  §"Where requirements and tests live" in `~/.claude/agents/engineering/testing-architect.md`; read it
+  before writing an item for a property shared code implements.
 - **The decomposition has no holes.** Every clause of a parent is discharged by a child, and every child
   discharges a clause of its parent you can point to, failure paths, boundaries and every figure the
   parent states included. A binding obligation is worded as one: never *should*, *may*, *where

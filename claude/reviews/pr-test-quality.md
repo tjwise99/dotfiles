@@ -94,18 +94,17 @@ Check for:
   configuration or a mock, in its own test file, never through one consumer. A consumer's suite tests
   only that consumer: a consumer test re-asserting the machinery's *internals* moves to the
   machinery's tests, generalised, or is deleted if already covered; one proving its *integration* (its
-  data reaches the machinery, its settings pass through, it gets the behaviour its requirements depend
-  on) stays. Plumbing many tests use (harness, registry, generic helpers) lives in one shared conftest
-  or helper; a mock or fixture for one element lives beside that element and its spec. A
-  shared fixture holds plumbing or data generated from the system's own contract, never one
-  component's literal values; two files using the same data does not make it shared. Shared tests
-  range over everything the contract declares, so the next component is covered without a new fixture.
+  data reaches the machinery, its settings pass through) stays. Plumbing many tests use (harness,
+  registry, generic helpers) lives in one shared conftest or helper; a mock or fixture for one element
+  lives beside that element and its spec. A shared fixture holds plumbing or data generated from the
+  system's own contract, never one component's literal values; two files using the same data does not
+  make it shared. Shared tests range over everything the contract declares, so the next component is
+  covered without a new fixture.
 - **Each behaviour is tested at the smallest level that guarantees it.** A shared production element
   is tested against itself, beside it; each consumer tests its integration with it, never its
   internals. Those consumer tests are not duplicates: they fail when someone changes a shared default.
-  Where a requirement, its test and its verification item live is set by §"Where requirements and
-  tests live" in `~/.claude/agents/engineering/testing-architect.md`: a consumer test re-proving a
-  property shared code implements is a finding.
+  Each finding §"Where requirements and tests live" in
+  `~/.claude/agents/engineering/testing-architect.md` lists is a finding here.
 - **Tests read the way § "How a test reads" in `~/.claude/agents/engineering/testing-architect.md`
   sets out.** Read that section first and walk each added or changed test against every item in it.
   Judge human readability, not line count. Code a diff moved verbatim is no exemption.
