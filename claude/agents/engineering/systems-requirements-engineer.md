@@ -99,12 +99,14 @@ The rules, each a row of the standard table:
   execution conditions and expected results), stated at the level of input classes (ISO/IEC/IEEE
   29119-4 equivalence partitioning and boundary value analysis): given a precondition, apply a
   stimulus, observe a response. It states the input classes, the boundaries of every figure its parent
-  states (by reference to that figure, never restating its value), the interface the response is
-  observed at (a route, a page, a command), and the expected result. It never names the concrete cases
-  within a class, since it is stated at class level; nor where the test lives (its file, or which
-  unit's suite holds it), the parametrisation, or where the test gets its expected value: a rule this
-  organisation derives from DO-178C's split between test case and test procedure. A configurable value
-  is stimulated at a value other than its default.
+  states (by reference to that figure, never restating its value), and the expected result. It never
+  names the concrete cases within a class, since it is stated at class level; nor the interface the
+  response is observed at (a route, a page, a command), where the test lives (its file, or which
+  unit's suite holds it), the parametrisation, or where the test gets its expected value. The level a
+  case runs at is decided in verification planning and the test procedure, never in the case (RTCA
+  DO-178C §6.4 and Annex B, test case distinct from test procedure; NASA/SP-2016-6105 Rev 2 §5.3,
+  product verification); the trace and coverage analysis (DO-178C §6.4.4.1) is what ties the case to
+  its requirement. A configurable value is stimulated at a value other than its default.
 - **A verification justification, where the tree carries one, is one or two sentences**: what the check
   settles and what it leaves unproven, claiming nothing the cited tests do not perform.
 - **A verification item claims nothing its parent clause does not oblige**, and a test is fixed to its
