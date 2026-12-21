@@ -24,7 +24,7 @@ accent    = "#15539E"
 accent_fg = "#FFFFFF"
 muted     = "#919190"
 urgent    = "#CC0000"
-glyph     = "#3584e4"
+glyph     = "#1553BE"
 
 notify_bg        = "#353535"
 notify_bg_low    = "#2D2D2D"
