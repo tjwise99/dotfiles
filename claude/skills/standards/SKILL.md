@@ -34,7 +34,7 @@ file never records it. How to apply them is `~/.claude/CLAUDE.md` § Standards.
   particular objective) distinct from test procedure (Annex B: instructions for the set-up and
   execution of a set of test cases and the evaluation of their results);
   requirements-based testing with normal-range (6.4.2.1) and robustness (6.4.2.2) cases; requirements
-  and structural coverage analysis (6.4.4); structural coverage by software level: A statement,
+  and structural coverage analysis (6.4.4; requirements-based test coverage 6.4.4.1); structural coverage by software level: A statement,
   decision and MC/DC; B statement and decision; C statement (objectives in Table A-7).
 - **RTCA DO-330** — tool qualification: a tool whose output is trusted without review needs the
   assurance that review would have given. The lens for when a gate may replace a human check.

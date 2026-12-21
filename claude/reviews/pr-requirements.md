@@ -35,8 +35,8 @@ contract or equivalent) and hold the diff to that where it is stricter. Three te
 
 - A rationale reaching two sentences only by chaining decisions with semicolons is an argument in
   disguise; its decisions belong in a record the rationale points to.
-- A verification item whose text names where its test lives or where the test gets its expected
-  value, or stimulates a configurable value only at its default, is naming procedure or missing a
+- A verification item whose text names where its test lives, the interface its response is
+  observed at, or where the test gets its expected value, or stimulates a configurable value only at its default, is naming procedure or missing a
   class.
 - An item's text that moved in the diff to match a test, a design or the code is a finding, unless
   the diff records a specification decision that moved it.
