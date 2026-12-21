@@ -110,9 +110,9 @@ ticket does not need?** They pull in opposite directions, so they are two review
 **One round by default; a second only for substance.** Each hole and cut is ruled by the user when it
 is scope, irreversible, moves a stated bound or is a fork the engineering agent cannot settle, and by
 the typed engineering agent when it is a minor fork, recorded in the plan file per §5. A standards
-breach or a shared-setup defect is ruled only on how it is fixed, never whether; only the user may
-waive one. A shared-setup defect is never a minor fork: it reopens the test design, which goes back
-to `design-first` for its author. Sort round one's findings:
+breach, a shared-setup defect or a test of test code is ruled only on how it is fixed, never whether;
+only the user may waive one. A shared-setup defect or a test of test code is never a minor fork: it
+reopens the test design, which goes back to `design-first` for its author. Sort round one's findings:
 
 - **Substantive**: a decision left open, a contract or document the plan would leave false, behaviour
   added or cut, scope moved. The revised plan goes back to **both** reviewers for **one** full re-read:

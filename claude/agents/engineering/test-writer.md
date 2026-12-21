@@ -81,13 +81,18 @@ a case or helper, it never licenses adding one.
 5. Everything else (after the code only).
 
 Assert the outcome that matters, not the one easy to reach: that a function was called is usually the
-easy one. **Test each behaviour at the smallest level that guarantees it:** a shared element is tested
-against itself, beside it; each consumer tests its integration with it (its data reaches it, it passes
-the right settings, it gets the behaviour its own requirements depend on), never its internals.
-Consumer integration tests are not duplicates of the element's own tests: they fail when a shared
-default changes. Requirements, and the verification that cites them, stay with the unit that owns
-them. Shared plumbing lives in one shared place; a stand-in for a component lives with the unit that
-needs it, beside its test.
+easy one. **Test each behaviour at the smallest level that guarantees it:** a shared production element
+is tested against itself, beside it; each consumer tests its integration with it (its data reaches it,
+it passes the right settings, it gets the behaviour its own requirements depend on), never its
+internals. Consumer integration tests are not duplicates of the element's own tests: they fail when a
+shared default changes. Requirements, and the verification that cites them, stay with the unit that
+owns them. Shared plumbing lives in one shared place; a mock of a component lives with the unit
+that needs it, beside its test.
+
+**Never write a permanent test of test code** (§"Test plumbing" in
+`~/.claude/agents/engineering/testing-architect.md`; read it before the first test). A design case that
+is one is not written: halt and send it to `testing-architect`. Plumbing you build gets the recorded
+one-time run that section sets out.
 
 For every test, answer before finishing it: *what wrong implementation would make this pass?* If none
 would fail it, it measures nothing; rewrite it.

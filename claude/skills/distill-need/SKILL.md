@@ -24,8 +24,9 @@ Name the subject of every item and check. Exactly three answers:
   constants, bundle attributes. These belong to the application's tier; never write them into the
   unit's tree, even reworded as a need ("the display says it is degraded" is the application's).
 - **The verification tier itself.** Proving a check can fail, tying a tested artefact to a shipped
-  one, refusing the wrong board, making the suite run what it should. These live as a gate, guard or
-  self-test, never as a requirement item.
+  one, refusing the wrong board, making the suite run what it should. These live as a gate or guard,
+  never as a requirement item and never as a test of test code (§"Test plumbing" in
+  `~/.claude/agents/engineering/testing-architect.md`).
 
 Strike anything that is not the unit's. A wrong-subject check can stay as instrumentation (recorded,
 never asserted) or as a gate.

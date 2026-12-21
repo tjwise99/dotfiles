@@ -154,12 +154,12 @@ pair: <the other architect's name, for a split software review>
 report: <path, unless the harness assigns a deliverable>
 ```
 
-The design's author resolves the findings, forks through the routing above; a standards breach or a
-shared-setup defect in the test design (§"Shared setup" in `testing-architect.md`) is ruled only on
-how it is fixed, never whether, and only the user may waive one. The revised design
-returns to the same reviewers for **one** full re-read only when a finding changed its structure (a
-type, signature, file, component or a test's shape); bookkeeping fixes need none. There is no third
-round.
+The design's author resolves the findings, forks through the routing above; a standards breach, a
+shared-setup defect or a test of test code in the test design (§"Shared setup" and §"Test plumbing" in
+`testing-architect.md`) is ruled only on how it is fixed, never whether, and only the user may waive
+one. The revised design returns to the same reviewers for **one** full re-read only when a finding
+changed its structure (a type, signature, file, component or a test's shape); bookkeeping fixes need
+none. There is no third round.
 
 ## 7. Approve and hand off
 

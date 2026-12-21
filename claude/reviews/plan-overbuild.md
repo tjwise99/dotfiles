@@ -41,14 +41,16 @@ the other way on purpose.
    no requirement names, a general mechanism where the ticket needs one case, hardening of scaffolding
    before the loop it serves has run once.
 4. **Tests that prove the same thing twice**: one contract pinned several ways (unit, integration and
-   snapshot of one behaviour; a case per input variant where one settles it), tests of the tooling
-   rather than the change, tests of behaviour no contract names. One proof per contract, able to fail
-   on the wrong behaviour. Each of these is its own contract, not a repeat: a changed boundary or
-   failure path, the real-thing check backing a test double, and the defect and valid-variant cases
-   that prove a check can fail. **Setup written more than once** is its own finding: walk the test
-   design's clusters against §"Shared setup" in `~/.claude/agents/engineering/testing-architect.md`;
-   each finding it lists for a design is a reopen of the test design, labelled **blocking**
-   (only the user may waive it), not a cut: it changes the suite's shape, never its scope.
+   snapshot of one behaviour; a case per input variant where one settles it), tests of behaviour no
+   contract names. One proof per contract, able to fail on the wrong behaviour. A changed boundary or
+   failure path is its own contract, not a repeat, and so are a gate's defect and valid-variant cases
+   where the product is itself a gate. **A test of test code** (§"Test plumbing" in
+   `~/.claude/agents/engineering/testing-architect.md`) is labelled **blocking** (only the user may
+   waive it), not a cut: its fix is deletion. **Setup written more than once** is its own finding:
+   walk the test design's clusters against §"Shared setup" in
+   `~/.claude/agents/engineering/testing-architect.md`; each finding it lists for a design is a reopen
+   of the test design, labelled **blocking** (only the user may waive it), not a cut: it changes the
+   suite's shape, never its scope.
 5. **An authority licenses the what, not the how.** The ticket, a contract in the tree or a decision
    the user answered protects what an item must *do*, never how it is built: a configurable timeout
    does not license a layered config loader.

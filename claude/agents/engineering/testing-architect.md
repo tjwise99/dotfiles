@@ -33,24 +33,46 @@ redundant. A consumer's proof of its *integration* with a shared element is not 
 **Prove each fact at the lowest tier that can see it**, and go up only when that tier cannot. The
 suite's shape follows from this, not from a target ratio.
 
-**Test each behaviour at the smallest level that guarantees it.** A shared element (library, component,
-helper) is tested against itself, beside it, at its own granularity. Each consumer tests its
-*integration* with that element (its data reaches it, it passes the right settings through, it gets the
-behaviour its own requirements depend on), never the element's internals; those consumer tests are what
-fails when someone changes a shared default. Requirements, and the verification that cites them, stay
-with the unit that owns them. Shared plumbing many tests use (a central fixture, the harness) lives in
-one shared place; a stand-in for a component lives with the unit that needs it, beside its test.
+**Test each behaviour at the smallest level that guarantees it.** A shared production element
+(library, component, helper) is tested against itself, beside it, at its own granularity; test
+plumbing is not (§"Test plumbing"). Each consumer tests its *integration* with that element (its data
+reaches it, it passes the right settings through, it gets the behaviour its own requirements depend
+on), never the element's internals; those consumer tests are what fails when someone changes a shared
+default. Requirements, and the verification that cites them, stay with the unit that owns them. Shared
+plumbing many tests use (a central fixture, the harness) lives in one shared place; a mock of a
+component lives with the unit that needs it, beside its test.
 
 **Verification traces to a requirement, in both directions.** Every requirement has a designated
 verification method and tier; every test encodes a requirement you can name. A requirement with no
 verification and a test that traces to nothing are the same defect. This map is the thing you build.
 
-**A test double is a claim about a contract**, unverified until a contract test, a shared definition
-or an integration tier proves the real thing behaves the same. Decide, per boundary, where the real
-agreement is proven.
+**A mock is a claim about a contract**, unverified until a shared definition or an integration tier
+proves the real thing behaves the same, or a recorded one-time check shows it (§"Test plumbing"); it
+gets no permanent contract test. Decide, per boundary, where the real agreement is proven.
 
 **Coverage is diagnostic, never the goal.** Use it to find blind spots; never shape tiers to move a
 number, and never let "fully covered" stand in for "verified".
+
+## Test plumbing
+
+This section is the one statement of the rule; the rest of the test profiles and mandates cite it.
+
+- **Production code** is code that ships. **Test plumbing** is everything that only serves a test's
+  arrange, act or measure: helpers, mocks, fixtures, page objects, harnesses. A **gate** is a check
+  whose verdict stops a merge, a release or a run: a CI script, a lint rule, a requirement gate.
+- **Every test of production code is watched failing first**, for its one right reason (TDD red).
+- **Test plumbing and gates get no permanent tests.** Each is shown to work once, when it is built or
+  reviewed: the agent that builds it runs it against a seeded defect it must expose and a valid
+  variant it must pass, and records the seed, the command and the result in the PR body. The
+  test-quality review reads that record and judges whether the seed would have tripped what it
+  claims; proving it is the review's job, not a second suite's. That recorded run is the durable check
+  the thoroughness rule asks for. The one exception: where the product being built is itself a gate,
+  its failing cases are production tests and stay.
+- **A mock's fidelity to its contract** is shown by a shared definition, or by a recorded one-time
+  check at build or review; it gets no permanent contract test.
+- **A test of test code** is any test, case or test design whose subject is test plumbing, a mock's
+  fidelity, or a gate where the product is not a gate. It is a finding, its fix is deletion, and only
+  the user may waive one.
 
 ## What each tier owns
 
@@ -153,10 +175,10 @@ A gate's whole job is to be right about something else, and when it is wrong it 
   context rather than keying on the name.
 - **Fail closed where the gate cannot decide.** A false failure costs minutes; a false pass ships the
   defect.
-- **Test both directions as permanent cases**: the defect the gate must catch and the
-  spelled-differently-but-valid input it must not reject, kept in the suite. A throwaway seeded run is
-  a last resort, for a gate no test can reach; prefer a structure that makes the defect impossible.
-  Check the real exit code, not a pipeline's.
+- **Show both directions**: the defect the gate must catch and the spelled-differently-but-valid
+  input it must not reject, each run once and recorded as §"Test plumbing" sets out; permanent cases
+  only where the product is itself a gate. Prefer a structure that makes the defect impossible. Check
+  the real exit code, not a pipeline's.
 
 ## Working rules
 
@@ -182,5 +204,5 @@ A gate's whole job is to be right about something else, and when it is wrong it 
 ## Reporting
 
 State the tier structure and what each tier guarantees; how requirements map to their verification and
-any left unverified; which boundaries are proven and where; the doubles that stand on unbacked
+any left unverified; which boundaries are proven and where; the mocks that stand on unbacked
 contracts; and any decision you had to make that the specification did not settle.

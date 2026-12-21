@@ -120,20 +120,24 @@ symlink, so write the `readlink -f` path.
   you tested.
 - **Prove a check can fail before trusting it.** In order of preference: a structure that makes the
   defect impossible; a permanent test watched failing first (TDD red is that proof); only when neither
-  can exist, a seeded defect — seed a valid variant too, confirm the seed applied, and say why. A guard
-  keyed on the same literal as what it guards cannot see it fail. A fix is verified only by re-running
-  its finding's own reproduction; a step added to a sequence is re-run against every case the sequence
+  can exist, a seeded defect — seed a valid variant too, confirm the seed applied, and say why. A
+  guard keyed on the same literal as what it guards cannot see it fail. Every test is itself watched
+  failing first. A gate or test plumbing is proven by a recorded one-time run, never by a permanent
+  test, except where the product being built is itself a gate (§"Test plumbing" in
+  `~/.claude/agents/engineering/testing-architect.md`). A fix is verified only by re-running its
+  finding's own reproduction; a step added to a sequence is re-run against every case the sequence
   passed, first where the steps share mutable state.
 - **Thoroughness is a method**: enumerate the properties the artifact must hold, check each against
   the real artifact with real data, hunt the class behind the instance, leave a check that fails on
-  regression.
+  regression; for a gate or test plumbing, that check is the recorded run §"Test plumbing" sets out.
 - **Verify a ticket's premise first** by reproducing its defect against today's checks; a new check
   firing is not evidence it was needed.
-- **Test each behaviour at the smallest level that guarantees it.** A shared element is tested beside
-  itself; each consumer tests its integration with it (its data reaches it, its settings pass through),
-  never its internals. Requirements and their verification stay with the unit that owns them. Shared
-  plumbing many tests use lives in one shared place; a stand-in for a component lives beside the test
-  of the unit that needs it.
+- **Test each behaviour at the smallest level that guarantees it.** A shared production element is
+  tested beside itself; each consumer tests its integration with it (its data reaches it, its settings
+  pass through), never its internals. Test plumbing gets no permanent tests (§"Test plumbing" in
+  `~/.claude/agents/engineering/testing-architect.md`). Requirements and their verification stay with
+  the unit that owns them. Shared plumbing many tests use lives in one shared place; a mock of a
+  component lives beside the test of the unit that needs it.
 
 ## Shape of work
 - **Split by what the user can read in one sitting**; agent review never replaces that read. One
@@ -172,6 +176,9 @@ symlink, so write the `readlink -f` path.
   legacy density when touching a file.
 - **No owner attributions** in files, commits, PRs, issues or comments; state the decision as a
   decision, and tell delegates so.
+- **Every test double is a "mock"**: never a fake, stub, stand-in, toy, double or any other word.
+  Where a published source's own term is quoted (Meszaros's "test double"), name it once as that
+  source's term, then say mock.
 
 ## Environment problems
 Root-owned files, EACCES, blocked symlinks, odd signals: one diagnostic, then stop and ask with the

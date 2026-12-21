@@ -72,8 +72,9 @@ Check for:
 - **Defensive or error-handling code deleted to make a diff coverable**, rather than reached by a test.
 - **Boundary and failure paths**: a changed boundary or failure path (empty input, timeout, malformed
   data) has a test able to fail on the wrong behaviour.
-- **Test doubles stand on a backed contract**: a mock's behaviour is proven to match the real thing
-  somewhere, or the diff adds an unbacked assumption.
+- **Mocks stand on a backed contract**: a mock's behaviour is shown to match the real thing by
+  a shared definition, an integration tier or the recorded one-time check of §"Test plumbing", never
+  a permanent contract test; otherwise the diff adds an unbacked assumption.
 - **The suite matches its design**, where the test design carries a case list (plus any case an
   earlier round's report added): a test not on it is a finding, and so is a listed case with no test.
   A case this review adds is listed in your report as an addition to the case list.
@@ -82,23 +83,27 @@ Check for:
 - **Only behaviour the repo owns is tested.** A third-party library's, service's, tool's or the OS's
   behaviour is never a finding to cover, and a test asserting it is a finding to delete; the repo's
   tests pin what it asks of the dependency.
-- **A stand-in for a third-party service or tool where the real one can run is a defect**: no new fake
-  layer, injected fake or stub where the real thing runs in the test environment.
-- **Each test sits at the level of what it tests.** A test of shared machinery (a framework, library,
-  generator, host, I/O edge) is written against that machinery, over its real configuration or a toy,
-  in its own test file, never through one consumer. A consumer's suite tests only that consumer: a
-  consumer test re-asserting the machinery's *internals* moves to the machinery's tests, generalised,
-  or is deleted if already covered; one proving its *integration* (its data reaches the machinery, its
-  settings pass through, it gets the behaviour its requirements depend on) stays. Plumbing many tests
-  use (harness, registry, generic helpers) lives in one shared conftest or helper; a mock or fixture
-  standing in for one element lives beside that element and its spec. A shared fixture holds plumbing
-  or data generated from the system's own contract, never one component's literal values; two files
-  using the same data does not make it shared. Shared tests range over everything the contract
-  declares, so the next component is covered without a new fixture.
-- **Each behaviour is tested at the smallest level that guarantees it.** A shared element is tested
-  against itself, beside it; each consumer tests its integration with it, never its internals. Those
-  consumer tests are not duplicates: they fail when someone changes a shared default. Requirements, and
-  the verification citing them, stay with the unit that owns them.
+- **A mock of a third-party service or tool where the real one can run is a defect**: no new mock
+  layer or injected mock where the real thing runs in the test environment.
+- **No permanent test of test code.** Each test of test code §"Test plumbing" in
+  `~/.claude/agents/engineering/testing-architect.md` names is a **blocking** finding to delete. For
+  plumbing, a mock or a gate the diff adds, check that the recorded one-time run that section asks for
+  exists and that its seed would have tripped what it claims; a missing record is a finding.
+- **Each test sits at the level of what it tests.** A test of shared production machinery (a
+  framework, library, generator, host, I/O edge) is written against that machinery, over its real
+  configuration or a mock, in its own test file, never through one consumer. A consumer's suite tests
+  only that consumer: a consumer test re-asserting the machinery's *internals* moves to the
+  machinery's tests, generalised, or is deleted if already covered; one proving its *integration* (its
+  data reaches the machinery, its settings pass through, it gets the behaviour its requirements depend
+  on) stays. Plumbing many tests use (harness, registry, generic helpers) lives in one shared conftest
+  or helper; a mock or fixture for one element lives beside that element and its spec. A
+  shared fixture holds plumbing or data generated from the system's own contract, never one
+  component's literal values; two files using the same data does not make it shared. Shared tests
+  range over everything the contract declares, so the next component is covered without a new fixture.
+- **Each behaviour is tested at the smallest level that guarantees it.** A shared production element
+  is tested against itself, beside it; each consumer tests its integration with it, never its
+  internals. Those consumer tests are not duplicates: they fail when someone changes a shared default.
+  Requirements, and the verification citing them, stay with the unit that owns them.
 - **Tests read the way § "How a test reads" in `~/.claude/agents/engineering/testing-architect.md`
   sets out.** Read that section first and walk each added or changed test against every item in it.
   Judge human readability, not line count. Code a diff moved verbatim is no exemption.

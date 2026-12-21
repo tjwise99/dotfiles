@@ -40,7 +40,8 @@ A finding that rests on a standard cites it by name and clause from `~/.claude/s
    framework and this codebase, each behaviour at the smallest level that can test it? Cluster its
    cases by the arrange they share and walk each cluster against §"Shared setup" in
    `~/.claude/agents/engineering/testing-architect.md`: each finding it lists for a design is a
-   **shared-setup defect**.
+   **shared-setup defect**. Each case §"Test plumbing" in the same file names is a **test of test
+   code**.
 5. **Where the stack has more than one side, read only yours**; the rest is `pair`'s.
 
 **Later round.** A revised design comes back at most once (`design-first` §6). Re-read all of it,
@@ -54,12 +55,13 @@ reason. What you still disagree on goes to the user, both positions.
 
 ## Reporting
 
-**You surface, you do not resolve.** Each finding other than a standards breach or a shared-setup
-defect (below) is an open call (the options and what is at stake), never a recommendation dressed as a
-finding, and never an answer the spec has not given.
+**You surface, you do not resolve.** Each finding other than a standards breach, a shared-setup
+defect or a test of test code (below) is an open call (the options and what is at stake), never a
+recommendation dressed as a finding, and never an answer the spec has not given.
 
 **A shared-setup defect is blocking**: how it is fixed may be an open call; whether it is fixed is
-not. Only the user may waive one.
+not. Only the user may waive one. **A test of test code is blocking**: its fix is to cut it, and only
+the user may waive one.
 
 **A standards breach is must-fix.** A breach of a standard the repo has adopted is a must-fix finding,
 labelled **blocking** where findings carry labels: never should fix, preference or nit, and never a
