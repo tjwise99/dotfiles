@@ -90,7 +90,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -226,6 +226,9 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
+      "autoCompactWindow": 500000
+    },
+    "claude-fable-5-2": {
       "autoCompactWindow": 500000
     }
   },
