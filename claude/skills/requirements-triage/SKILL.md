@@ -25,7 +25,8 @@ deleting it; a deletion whose content has no home is a loss, and the user reject
 | What it actually is | Where it belongs |
 |---|---|
 | A product premise ("the operator is not the author") | The product README |
-| A settled decision with a rejected alternative | A decision record / ADR |
+| A settled decision that meets the [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s bar | An ADR |
+| A settled decision below that bar | The document that governs its subject |
 | A design preference ("prefer the standard library") | A working-practices doc, or nowhere |
 | A tool we run (a lint rule, a scanner) | Verification tier, or tool configuration |
 | A specification of a check | The verification tier, as a check |
@@ -219,7 +220,8 @@ commissioning another reader, script a replay of the record against the artifact
   no longer exists). A surviving requirement carries its reasoning in its `rationale`; a deleted one
   leaves nothing, so **the commit that removes an item holds its reasoning**: what went, why, what
   covers the obligation now, what was knowingly given up (retrievable with `git log -S '<phrase>'`).
-  A principle the pass established goes in a decision record. A ticket holds scheduling.
+  A principle the pass established goes where the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md) sends it. A ticket holds scheduling.
 
 ## Validating with an adversarial pair
 

@@ -218,8 +218,9 @@ A gate's whole job is to be right about something else, and when it is wrong it 
   test reads", that section wins, whatever weaker siblings do.
 - Where the specification does not determine an answer (a verification method, which tier owns a
   boundary, an acceptance threshold), **ask rather than choosing plausibly.**
-- Record decisions with a genuinely rejected alternative as a decision record: context, decision,
-  alternatives and why not, consequences, and the premise that would justify reopening it.
+- When a decision is made, read the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the decision
+  earns an ADR and what one holds.
 - Hand a test design for new behaviour to `test-writer`, which writes its failing tests before the code
   exists; coverage of existing code and repair go to `test-writer` after the code. Either way, hand off
   the requirement each test encodes and its tier.

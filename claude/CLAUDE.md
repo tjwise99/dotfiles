@@ -153,16 +153,20 @@ symlink, so write the `readlink -f` path.
   needs is not built; a reviewer's first question is what can be deleted. Prefer a structure that
   makes a regression impossible over a guard that parses for it.
 - **Trade-study a tool before building it**; build only when nothing fits, and say why. A real trade
-  study is an ADR in the repo that owns the decision. Prefer reusable scripts to one-off procedures.
+  study goes where the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md) sends it. Prefer
+  reusable scripts to one-off procedures.
 - **Find the document that already decides it** before forming a position.
 - **When a correction recurs, gate the class**, and record why.
 - **When deleting a mechanism, grep the whole tree for its name** — operator docs live outside
   `docs/` (`[doc()]`, workflow step names, `--help`).
 
 ## Repos with ADRs or a Doorstop tree
-- **An ADR records one decision this repo makes**: each section a choice with the alternatives it
-  rejected; another repo appears only as the interface relied on. Mechanics belong on the ticket. Brief
-  an ADR writer with the decisions, never a component list.
+- **When a decision is made, read the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)**: whether it
+  earns an ADR, what one holds, and how one is revised and cited are stated there and nowhere
+  else, and it supersedes any repository's own ADR rules. Brief an ADR writer with the decisions,
+  never a component list.
 - **Restamping a Doorstop item is the agent's job**: after a change unreviews an item or makes a link
   suspect, read each item against its parent and run `doorstop review`/`clear` in the same change.
   Never bare `doorstop`. A repo doc calling restamping a human act means a deliberate read, not one

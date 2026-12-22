@@ -3,9 +3,9 @@ name: standards
 description: >-
   Quick reference of published standards and widely observed practices to cite, by name and clause,
   as the basis for engineering judgement: requirements, assurance and verification, testing,
-  partitioning and architecture, interfaces, coding standards, supply chain and release. Load before
-  writing or judging a requirement, a test or test design, an architecture or design decision, a
-  coding rule, a gate or a process rule.
+  partitioning and architecture, interfaces, documentation, coding standards, supply chain and
+  release. Load before writing or judging a requirement, a test or test design, an architecture or
+  design decision, a document set, a coding rule, a gate or a process rule.
 ---
 
 # Standards quick reference
@@ -62,9 +62,26 @@ file never records it. How to apply them is `~/.claude/CLAUDE.md` § Standards.
 - **C4 model (Simon Brown)** — context, container, component and code views in its notation.
 - **Architecture Decision Records (Nygard; MADR)** — one decision per record with the alternatives it
   rejected.
+- **Decision analysis: NASA *Systems Engineering Handbook*, NASA/SP-2016-6105 Rev 2, §6.8; ISO/IEC/IEEE
+  15288:2023 §6.3.3 (Decision management process)** — when a decision warrants formal analysis, and
+  its steps: criteria set before evaluating, the alternatives, the evaluation method (§6.8.1.2.3's
+  list; qualitative evaluation and engineering judgement allowed, scaled to the decision), the
+  evaluation, the selection with its rationale, and a report of all of it. The basis for judging a
+  trade study and the record it leaves.
 - **OpenAPI 3.1** — machine-readable HTTP boundary contracts and code generation from them.
 - **JSON Schema 2020-12** — the schema dialect OpenAPI 3.1 uses; configuration and message validation.
 - **RFC 9457 (obsoletes RFC 7807)** — problem details: a standard HTTP error body.
+
+## Documentation
+- **ISO/IEC/IEEE 15289:2019** — content of life-cycle information items: which information the
+  15288:2015 and 12207:2017 processes produce, typed as description, plan, policy, procedure, record,
+  report, request or specification. 5.1: an item may be split across documents, combined with others,
+  or included by reference, so it frames which information must exist, never one file per item or one
+  home per fact. 5.2: a conformance claim is made against tailored processes, and the organization or
+  project documents its tailoring. The publisher previews show clauses 1–5.2; the full/tailored
+  conformance types (5.3), the type contents (clauses 7, 9) and the process mappings (clause 8) are
+  paywalled, so cite it as guidance unless the text has been read. Maps to the 2015 edition of 15288,
+  not 2023.
 
 ## Coding standards (C and C++)
 - **ISO/IEC 14882 (C++) and ISO/IEC 9899 (C)** — the language standards the rule sets below restrict.

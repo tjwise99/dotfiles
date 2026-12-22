@@ -63,8 +63,9 @@ finding, not a comment to leave.
   framework pattern.
 - Implement what is specified. Where the specification does not determine an answer (a payload shape, a
   failure render, a breakpoint, a refresh interval), **ask rather than choosing plausibly.**
-- Record decisions with a genuinely rejected alternative as a decision record: context, decision,
-  alternatives and why not, consequences, and the premise that would justify reopening it.
+- When a decision is made, read the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the decision
+  earns an ADR and what one holds.
 
 ## Reporting
 

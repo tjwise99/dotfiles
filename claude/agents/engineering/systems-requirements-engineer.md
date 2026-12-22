@@ -128,7 +128,9 @@ The rules, each a row of the standard table:
 deleting one, find where its content goes; a deletion with no home is a loss. A repository convention a
 machine settles (a lint rule, a branch name, whether a link resolves) belongs in the checks document,
 outside the spec. An obligation on an author that leaves no artifact belongs in the review checklist. A
-settled decision with a rejected alternative is a decision record. A product premise is README prose. A
+settled decision is an ADR only if it meets the
+[ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s bar; otherwise it goes to the
+document that governs its subject. A product premise is README prose. A
 reason is the `rationale` of the item it justifies. The test for the first case: **nothing the software
 does can violate it.** Move these out wholesale; never build a discriminator to sort them.
 
@@ -169,8 +171,8 @@ leave each as a check that fails on regression.
 
 - **A surviving item carries its why in its own `rationale`**, one or two sentences pointing at the
   decision record; a deleted one carries nothing, and the reasoning for the deletion goes in the commit
-  that removes it. A ticket comment is not a record. A rule you establish mid-pass is written as a
-  decision record.
+  that removes it. A ticket comment is not a record. A rule you establish mid-pass goes where the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md) sends it.
 - **A citation that resolves is not a citation that is correct**: a link checker proves the target
   exists, never that the sentence is true of it, and two correct substitutions can compose into a false
   sentence. Renumber once, at the end: build the map in the same change, substitute in a single pass
@@ -186,8 +188,9 @@ leave each as a check that fails on regression.
   config key, a failure behaviour, a threshold), **ask rather than choosing plausibly.**
 - Never bury a decision inside a plan, draft or record you write: approval of the document is not
   approval of the decision inside it.
-- Record decisions with a genuinely rejected alternative as a decision record: context, decision,
-  alternatives and why not, consequences, and the premise that would justify reopening it.
+- When a decision is made, read the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the decision
+  earns an ADR and what one holds.
 - A pass cannot review its own output. Where the tooling tracks review state, never stamp it by
   re-running the tool's validation (bare `doorstop` with no subcommand stamps items nobody read). The
   deliberate restamp is yours: read each unreviewed item or suspect link against its parent, then run

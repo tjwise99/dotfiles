@@ -70,8 +70,9 @@ Check for:
   The banned words are the symptom; the test is meaning. "The baseline", "the current design", "the
   old host", "today's build" must be anchored to a commit, revision or name. A Revisions or changelog
   line is history by design and exempt.
-- **A decision with a genuinely rejected alternative has a decision record**, not a paragraph in a
-  history file.
+- **A decision that meets the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s bar has an ADR**, not a
+  paragraph in a history file; one below the bar has none.
 - **Interface quality as documented.** For names, layout and interfaces as the docs state them,
   judged from the consumer's side: is it the simplest, most idiomatic shape, usable and maintainable
   without learning anything it need not teach? Docs describe an interface in its idiomatic terms, not

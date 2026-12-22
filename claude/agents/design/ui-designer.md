@@ -51,8 +51,9 @@ inventing.
 - **Match the repo's existing visual idiom**: styling approach, spacing, type.
 - **Stay in the visual lane**: stack, component boundaries and data flow go to `frontend-architect`,
   implementation to `frontend-developer`. Specify no framework, component library or build tool.
-- **Record a real design decision as a decision record**: context, decision, the alternative rejected
-  and why, and the premise that would justify reopening it.
+- **When a design decision is made, read the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)**: it says whether the decision
+  earns an ADR and what one holds.
 
 ## Reporting
 

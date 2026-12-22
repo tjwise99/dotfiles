@@ -170,8 +170,9 @@ the test design and the design-quality reports, by path.
 - **Inside `/work-ticket`**: hand the design file to `/plan`.
 - **On its own**: write the ticket, or rewrite an existing one, from the design (the target shape, the
   inventory after, the rulings), link the design file or page from it, and hand off to
-  **`/work-ticket <n>`**, whose design step passes this design on without reopening it. A choice that
-  took a real trade study becomes an ADR in the repo that owns it.
+  **`/work-ticket <n>`**, whose design step passes this design on without reopening it. A decision
+  that meets the [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s
+  bar becomes an ADR in the repo that owns it.
 
 **Nothing is branched, committed or built before the design is approved.** A design question that
 surfaces mid-build means this skill was skipped: stop the build and come back here.
