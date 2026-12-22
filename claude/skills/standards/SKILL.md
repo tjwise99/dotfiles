@@ -56,19 +56,21 @@ file never records it. How to apply them is `~/.claude/CLAUDE.md` § Standards.
 - **IEEE 1012-2016** — verification and validation: integrity levels, independence.
 
 ## Quality assurance
-- **RTCA DO-178C §8 (Software quality assurance process)** — §8.1 objectives and Annex A Table A-9:
-  plans and standards developed, reviewed and consistent; processes comply with the plans; processes
-  comply with the standards; transition criteria satisfied; conformity review conducted. §8.3
+- **RTCA DO-178C §8 (Software quality assurance process)** — §8.1 objectives and Annex A Table A-9,
+  five objectives as secondary sources give them: plans and standards developed, reviewed and
+  consistent; processes comply with the plans; processes comply with the standards; transition
+  criteria satisfied; conformity review conducted. §11.5 the software quality assurance plan. §8.3
   conformity review: what ships is what was planned, reviewed and baselined. §3.3 transition criteria
   between processes. §7.2.3 problem reporting, tracking and corrective action; §11.17 problem reports;
   §11.20 the accomplishment summary carries every open problem report with its justification. The
   lettered §8.1 list and Table A-9's per-level independence marks have not been read; cite the
   clause, not a letter.
-- **IEEE 730-2014 (Software quality assurance processes)** — 5.4 product assurance (products conform
-  to requirements, plans to contracts and standards); 5.5 process assurance (processes and
-  environments conform, and are adequate to produce conforming software); 5.3.6 independence:
-  technical, managerial and financial, with authority to see a problem resolved. Superseded by IEEE
-  730-2026, whose clause numbers have not been read.
+- **IEEE 730-2014 (Software quality assurance processes)** — 5.3.1 establish the SQA processes;
+  5.3.3 document SQA planning; 5.4 product assurance (products conform to requirements, plans to
+  contracts and standards); 5.5 process assurance (processes and environments conform, and are
+  adequate to produce conforming software); 5.3.6 independence: technical, managerial and financial,
+  with authority to see a problem resolved. Superseded by IEEE 730-2026, whose clause numbers have
+  not been read.
 - **ISO/IEC/IEEE 12207:2017 §6.3.8; ISO/IEC/IEEE 15288:2023 §6.3.8** — the quality assurance process
   in the life-cycle process sets.
 - **ISO/IEC 25010:2023 (SQuaRE product quality model)** — nine characteristics: functional
