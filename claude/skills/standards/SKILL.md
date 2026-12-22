@@ -3,9 +3,10 @@ name: standards
 description: >-
   Quick reference of published standards and widely observed practices to cite, by name and clause,
   as the basis for engineering judgement: requirements, assurance and verification, testing,
-  partitioning and architecture, interfaces, documentation, coding standards, supply chain and
-  release. Load before writing or judging a requirement, a test or test design, an architecture or
-  design decision, a document set, a coding rule, a gate or a process rule.
+  partitioning and architecture, interfaces, documentation, coding standards, quality assurance,
+  supply chain and release. Load before writing or judging a requirement, a test or test design, an
+  architecture or design decision, a document set, a coding rule, a gate, a process rule, a quality
+  plan or a release.
 ---
 
 # Standards quick reference
@@ -36,16 +37,50 @@ file never records it. How to apply them is `~/.claude/CLAUDE.md` § Standards.
   requirements-based testing with normal-range (6.4.2.1) and robustness (6.4.2.2) cases; requirements
   and structural coverage analysis (6.4.4; requirements-based test coverage 6.4.4.1); structural coverage by software level: A statement,
   decision and MC/DC; B statement and decision; C statement (objectives in Table A-7).
-- **RTCA DO-330** — tool qualification: a tool whose output is trusted without review needs the
-  assurance that review would have given. The lens for when a gate may replace a human check.
+- **RTCA DO-330; DO-178C §12.2** — tool qualification: a tool whose output is trusted without review
+  needs the assurance that review would have given. The lens for when a gate may replace a human
+  check. DO-178C §12.2.2 Table 12-1 sets the qualification level from software level and criterion:
+  criterion 3, a tool that within its intended use could fail to detect an error; criterion 2, such a
+  tool whose output also justifies eliminating or reducing other verification, or development that
+  could affect the software; criterion 1, a tool whose output is part of the software.
 - **RTCA DO-331 / DO-332** — model-based development; object-oriented and related techniques.
 - **SAE ARP4754B / ARP4761A (both 2023)** — system development assurance; safety assessment (FHA, FTA,
   FMEA) above software.
-- **NASA NPR 7150.2 and NASA-STD-8739.8** — software engineering and assurance requirements (e.g.
-  SWE-061 coding standards, SWE-135 static analysis, SWE-185 secure coding).
-- **ECSS-E-ST-40C / ECSS-Q-ST-80C** — space software engineering and product assurance (e.g.
-  E-ST-40C 5.8.3.5 run-time error analysis, Q-ST-80C 6.3.4 coding standards).
+- **NASA NPR 7150.2D and NASA-STD-8739.8B (2022)** — software engineering requirements and the
+  software assurance and safety standard that SWE-022 invokes (e.g. SWE-061 coding standards, SWE-135
+  static analysis, SWE-185 secure coding); 8739.8B Table 1 maps each SWE to its assurance task.
+- **ECSS-E-ST-40C Rev.1 / ECSS-Q-ST-80C Rev.2 (both 2025)** — space software engineering and
+  product assurance (e.g. E-ST-40C 5.8.3.5 verification of code, run-time errors and coding-standard
+  conformity included; Q-ST-80C 5.2.3 audits, 5.2.5 software problems, 5.2.6 nonconformances, 6.3.4
+  coding standards, clause 6 process assurance, clause 7 product quality assurance).
 - **IEEE 1012-2016** — verification and validation: integrity levels, independence.
+
+## Quality assurance
+- **RTCA DO-178C §8 (Software quality assurance process)** — §8.1 objectives and Annex A Table A-9:
+  plans and standards developed, reviewed and consistent; processes comply with the plans; processes
+  comply with the standards; transition criteria satisfied; conformity review conducted. §8.3
+  conformity review: what ships is what was planned, reviewed and baselined. §3.3 transition criteria
+  between processes. §7.2.3 problem reporting, tracking and corrective action; §11.17 problem reports;
+  §11.20 the accomplishment summary carries every open problem report with its justification. The
+  lettered §8.1 list and Table A-9's per-level independence marks have not been read; cite the
+  clause, not a letter.
+- **IEEE 730-2014 (Software quality assurance processes)** — 5.4 product assurance (products conform
+  to requirements, plans to contracts and standards); 5.5 process assurance (processes and
+  environments conform, and are adequate to produce conforming software); 5.3.6 independence:
+  technical, managerial and financial, with authority to see a problem resolved. Superseded by IEEE
+  730-2026, whose clause numbers have not been read.
+- **ISO/IEC/IEEE 12207:2017 §6.3.8; ISO/IEC/IEEE 15288:2023 §6.3.8** — the quality assurance process
+  in the life-cycle process sets.
+- **ISO/IEC 25010:2023 (SQuaRE product quality model)** — nine characteristics: functional
+  suitability, performance efficiency, compatibility, interaction capability, reliability, security,
+  maintainability, flexibility, safety (2023 adds safety; interaction capability replaces usability,
+  flexibility replaces portability). The list of qualities a product could need, not a score.
+- **IEEE 1028-2008 (Software reviews and audits)** — five types: management review, technical review,
+  inspection, walk-through, audit; an audit is an independent evaluation of products and processes
+  against regulations, standards, plans and procedures. Inactive-reserved since 2019 and still the
+  usual citation for the review types.
+- **ISO/IEC/IEEE 90003:2018** — guidance for applying ISO 9001:2015 to software; no requirements
+  of its own.
 
 ## Testing
 - **ISO/IEC/IEEE 29119 (Part 4: test techniques)** — equivalence partitioning, boundary value
