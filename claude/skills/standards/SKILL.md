@@ -51,8 +51,9 @@ file never records it. How to apply them is `~/.claude/CLAUDE.md` § Standards.
   static analysis, SWE-185 secure coding); 8739.8B Table 1 maps each SWE to its assurance task.
 - **ECSS-E-ST-40C Rev.1 / ECSS-Q-ST-80C Rev.2 (both 2025)** — space software engineering and
   product assurance (e.g. E-ST-40C 5.8.3.5 verification of code, run-time errors and coding-standard
-  conformity included; Q-ST-80C 5.2.3 audits, 5.2.5 software problems, 5.2.6 nonconformances, 6.3.4
-  coding standards, clause 6 process assurance, clause 7 product quality assurance).
+  conformity included; Q-ST-80C 5.2.3 audits, 5.2.5 software problems, 5.2.6 nonconformances, 5.2.7
+  quality requirements and quality models, 6.3.4 coding standards with 6.3.4.3 the tools that check
+  them identified before coding, clause 6 process assurance, clause 7 product quality assurance).
 - **IEEE 1012-2016** — verification and validation: integrity levels, independence.
 
 ## Quality assurance
@@ -72,7 +73,8 @@ file never records it. How to apply them is `~/.claude/CLAUDE.md` § Standards.
   with authority to see a problem resolved. Superseded by IEEE 730-2026, whose clause numbers have
   not been read.
 - **ISO/IEC/IEEE 12207:2017 §6.3.8; ISO/IEC/IEEE 15288:2023 §6.3.8** — the quality assurance process
-  in the life-cycle process sets.
+  in the life-cycle process sets. 12207:2017 is listed as superseded by 12207-2026, whose clause
+  numbers have not been read.
 - **ISO/IEC 25010:2023 (SQuaRE product quality model)** — nine characteristics: functional
   suitability, performance efficiency, compatibility, interaction capability, reliability, security,
   maintainability, flexibility, safety (2023 adds safety; interaction capability replaces usability,
