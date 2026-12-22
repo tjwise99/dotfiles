@@ -348,6 +348,7 @@ export const register: Register = on => {
     const held = heldForMidTurn.get(agentId)
     if (!held?.length) return r
     heldForMidTurn.delete(agentId)
+    inTransit.delete(agentId)
     injected.set(agentId, [...(injected.get(agentId) ?? []), ...held])
     log($, 'INJECT', agentId, e.tool)
     const note = held.map(h => `Message from ${h.from}, delivered mid-turn (if it arrives again after your turn, it is a duplicate):\n${h.text}`)

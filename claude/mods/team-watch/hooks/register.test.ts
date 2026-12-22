@@ -182,7 +182,8 @@ function team(on: On, rows: Row[], env: Record<string, string> = {}, bg = false)
     for await (const _ of s);
     await s.result
   }
-  return { clock, step, suggestions: () => notices.filter(n => n.includes('Suggest')) }
+  return { clock, step, suggestions: () => notices.filter(n => n.includes('Suggest')),
+    stalls: () => notices.filter(n => n.includes('no team activity')) }
 }
 
 const start = ($: T) => $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
@@ -339,4 +340,24 @@ test('a teammate whose background command just finished is not suggested for clo
   await $.session.receive({ origin: { kind: 'task-notification' } as never, text: '<task-id>bg1</task-id><output-file>/out</output-file>', agentId: 'c6-impl' })
   await clock.advance(10 * MIN)
   expect(suggestions()).toEqual([])
+})
+
+test('a message injected mid-turn is not reported as undelivered by the stall notice', async ($, on) => {
+  const { clock, stalls } = team(on, [{ id: 's1-impl', name: 'impl', status: 'running' }])
+  await start($)
+  await send($, 'impl', 'new ruling')
+  expect(await next($, 's1-impl')).toHaveLength(1)
+  await clock.advance(11 * MIN)
+  expect(stalls()).toHaveLength(1)
+  expect(stalls()[0]).toContain('impl (running)')
+  expect(stalls()[0]).not.toContain('undelivered message')
+})
+
+test('a message a running teammate has not yet been given is reported as undelivered by the stall notice', async ($, on) => {
+  const { clock, stalls } = team(on, [{ id: 's2-impl', name: 'impl', status: 'running' }])
+  await start($)
+  await send($, 'impl', 'new ruling')
+  await clock.advance(11 * MIN)
+  expect(stalls()).toHaveLength(1)
+  expect(stalls()[0]).toContain('undelivered message to impl')
 })
