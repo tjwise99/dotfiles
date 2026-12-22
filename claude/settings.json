@@ -90,7 +90,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "fable",
   "hooks": {
     "PreToolUse": [
       {
@@ -222,6 +222,7 @@
     "command": "ccstatusline"
   },
   "feedbackDrafts": "off",
+  "spinnerTipsEnabled": false,
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
@@ -263,6 +264,5 @@
       "**Org-specific CLIs**: none; repo uses `gh`, `doorstop`, `just`, `likec4`, standard toolchains",
       "routine under WisewareOrg/WiseKiosk on github.com — commit/push via branch + PR to non-default branches is routine per this repo's own CLAUDE.md; merges to `main` remain gated by branch protection"
     ]
-  },
-  "spinnerTipsEnabled": false
+  }
 }
