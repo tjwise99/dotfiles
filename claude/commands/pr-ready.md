@@ -59,7 +59,7 @@ Update every doc the change affects; most changes touch a documented fact somewh
 
 - **Find the doc map first** and put each update in the one home it assigns.
 - **Architecture and design docs**, if how pieces fit together changed.
-- **A decision the change makes**: read the [ADR
+- **A decision the change makes** (WisewareOrg repositories): read the [ADR
   template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md); one that meets its
   bar gets an ADR, and one below it gets none.
 - **Testing docs**, if tiers, gates or what a component must prove changed.
@@ -93,9 +93,10 @@ leave each as a check that fails on regression. A clean diff is clean.
   and the state of the §4 sweep. Mandate: `~/.claude/reviews/pr-docs-discipline.md`.
 - **Test quality** (`testing-architect`, spawned review-only): whether the tests verify behaviour
   rather than execute lines. Mandate: `~/.claude/reviews/pr-test-quality.md`.
-- **Requirements** (`systems-requirements-engineer`, spawned review-only): whether each requirement or
-  verification item the diff touches meets the organisation's standard and still obliges what it did,
-  and, where it touches none, whether it should have. Mandate: `~/.claude/reviews/pr-requirements.md`.
+- **Requirements** (WisewareOrg repositories only; `systems-requirements-engineer`, spawned
+  review-only): whether each requirement or verification item the diff touches meets the
+  organisation's standard and still obliges what it did, and, where it touches none, whether it
+  should have. Mandate: `~/.claude/reviews/pr-requirements.md`.
 
 **A one-off session: one `independent-reviewer`** on `~/.claude/reviews/pr-content.md`.
 

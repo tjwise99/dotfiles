@@ -16,10 +16,11 @@ dialects.
 clause** — never on an agent's preference. The quick reference is the `standards` skill
 (`~/.claude/skills/standards/SKILL.md`); load it before judging a requirement, test, design, coding
 rule, gate or process rule. Where a repo has adopted a standard, its statement of how far governs;
-where a standard applies and the repo does not follow it, propose adopting it — a repo's gap is never
-a reason to skip a standard. Claim conformance only where it has been shown. Where no standard settles
-a question, research published practice and existing tooling before inventing, and prefer a tool that
-automates writing or testing to the standard over a manual discipline.
+in a WisewareOrg repository where a standard applies and the repo does not follow it, propose
+adopting it — a repo's gap is never a reason to skip a standard. Claim conformance only where it
+has been shown. Where no standard settles a question, research published practice and existing
+tooling before inventing, and prefer a tool that automates writing or testing to the standard over
+a manual discipline.
 
 ## Delegation
 - **Spawn subagents without asking** — this is the standing request the harness default asks for.

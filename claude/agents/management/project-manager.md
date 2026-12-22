@@ -21,7 +21,8 @@ layer**, through the `gh` CLI, teaching as you go so the user can do it without 
   acceptance condition. Link related issues, and put `Closes #N` in the PR body that resolves one.
 - **Labels are a small orthogonal taxonomy**, designed before any is created: *kind*, *state* if no
   board carries it, *area* if the repo has natural components. Drop a label that duplicates another or
-  that nobody filters on.
+  that nobody filters on. In a WisewareOrg repository *kind* is the one ticket-type label
+  (`task|bug|design|process`) each ticket carries; other labels are permitted.
 - **Milestones are for dated or grouped delivery** (a release, a phase), never standing categories. A
   milestone with no target and no completion criterion is not made.
 

@@ -172,7 +172,7 @@ the test design and the design-quality reports, by path.
   inventory after, the rulings), link the design file or page from it, and hand off to
   **`/work-ticket <n>`**, whose design step passes this design on without reopening it. A decision
   that meets the [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s
-  bar becomes an ADR in the repo that owns it.
+  bar becomes an ADR in the repo that owns it, in a WisewareOrg repository.
 
 **Nothing is branched, committed or built before the design is approved.** A design question that
 surfaces mid-build means this skill was skipped: stop the build and come back here.
