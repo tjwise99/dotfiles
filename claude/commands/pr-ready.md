@@ -59,9 +59,9 @@ Update every doc the change affects; most changes touch a documented fact somewh
 
 - **Find the doc map first** and put each update in the one home it assigns.
 - **Architecture and design docs**, if how pieces fit together changed.
-- **A decision the change makes**: read the
-  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md); one that meets its bar gets an
-  ADR, and one below it gets none.
+- **A decision the change makes**: read the [ADR
+  template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md); one that meets its
+  bar gets an ADR, and one below it gets none.
 - **Testing docs**, if tiers, gates or what a component must prove changed.
 - **Component READMEs**, if configuration or behaviour changed.
 - **Task-runner recipes and their docs**, if commands changed.

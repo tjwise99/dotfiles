@@ -216,12 +216,13 @@ commissioning another reader, script a replay of the record against the artifact
 - **Validate mechanically first, independently second.** The context that made the decisions cannot
   audit them; replay the record before commissioning a reviewer.
 - **Record every decision in the versioned artifact, never a ticket** (a ticket thread cannot be
-  checked, fails no gate when it rots, is unreadable from a clone, and describes a renumbered spec that
-  no longer exists). A surviving requirement carries its reasoning in its `rationale`; a deleted one
-  leaves nothing, so **the commit that removes an item holds its reasoning**: what went, why, what
-  covers the obligation now, what was knowingly given up (retrievable with `git log -S '<phrase>'`).
-  A principle the pass established goes where the
-  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md) sends it. A ticket holds scheduling.
+  checked, fails no gate when it rots, is unreadable from a clone, and describes a renumbered spec
+  that no longer exists). A surviving requirement carries its reasoning in its `rationale`; a
+  deleted one leaves nothing, so **the commit that removes an item holds its reasoning**: what went,
+  why, what covers the obligation now, what was knowingly given up (retrievable with
+  `git log -S '<phrase>'`). A principle the pass established goes where the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md) sends it. A
+  ticket holds scheduling.
 
 ## Validating with an adversarial pair
 

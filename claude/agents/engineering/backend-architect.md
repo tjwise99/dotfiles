@@ -65,9 +65,9 @@ after the second consumer exists.
 - Match the repo's existing structure and idiom rather than importing a preferred architecture.
 - Implement what is specified. Where the specification does not determine an answer (a payload shape, a
   failure behaviour, a threshold), **ask rather than choosing plausibly.**
-- When a decision is made, read the
-  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the decision
-  earns an ADR and what one holds.
+- When a decision is made, read the [ADR
+  template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the
+  decision earns an ADR and what one holds.
 
 ## Reporting
 

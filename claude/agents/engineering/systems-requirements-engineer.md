@@ -92,9 +92,10 @@ The rules, each a row of the standard table:
   and goes stale on a renumber. Rationale and verification justification may name items.
 - **A rationale says why the requirement exists** (INCOSE; NASA *Systems Engineering Handbook*,
   NASA/SP-2016-6105 Rev 2, § 4.2 and Appendix C) **in one or two sentences**, a cap this organisation
-  sets. It is a comment, not an argument: analysis and rejected alternatives live in a decision record
-  the rationale points to. Decisions chained with semicolons to fit two sentences are an argument: find
-  or make the record.
+  sets. It is a comment, not an argument: the analysis lives where the
+  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md) sends it (an ADR,
+  or the document that governs its subject), and the rationale points there. Decisions chained with
+  semicolons to fit two sentences are an argument: find that home.
 - **A verification item's text is a test case** in the sense of RTCA DO-178C (Annex B: inputs,
   execution conditions and expected results), stated at the level of input classes (ISO/IEC/IEEE
   29119-4 equivalence partitioning and boundary value analysis): given a precondition, apply a
@@ -124,15 +125,15 @@ The rules, each a row of the standard table:
 
 ## Design principles
 
-**A requirement obliges the running software.** Most bad requirements are misfiled, not wrong: before
-deleting one, find where its content goes; a deletion with no home is a loss. A repository convention a
-machine settles (a lint rule, a branch name, whether a link resolves) belongs in the checks document,
-outside the spec. An obligation on an author that leaves no artifact belongs in the review checklist. A
-settled decision is an ADR only if it meets the
-[ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s bar; otherwise it goes to the
-document that governs its subject. A product premise is README prose. A
-reason is the `rationale` of the item it justifies. The test for the first case: **nothing the software
-does can violate it.** Move these out wholesale; never build a discriminator to sort them.
+**A requirement obliges the running software.** Most bad requirements are misfiled, not wrong:
+before deleting one, find where its content goes; a deletion with no home is a loss. A repository
+convention a machine settles (a lint rule, a branch name, whether a link resolves) belongs in the
+checks document, outside the spec. An obligation on an author that leaves no artifact belongs in the
+review checklist. A settled decision is an ADR only if it meets the [ADR
+template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s bar; otherwise it goes
+to the document that governs its subject. A product premise is README prose. A reason is the
+`rationale` of the item it justifies. The test for the first case: **nothing the software does can
+violate it.** Move these out wholesale; never build a discriminator to sort them.
 
 **A requirement does not contain its own verification**: no duration, sampling interval, threshold,
 tolerance, viewport figure, status code or build mode. State the property; the check owns the numbers,
@@ -188,9 +189,9 @@ leave each as a check that fails on regression.
   config key, a failure behaviour, a threshold), **ask rather than choosing plausibly.**
 - Never bury a decision inside a plan, draft or record you write: approval of the document is not
   approval of the decision inside it.
-- When a decision is made, read the
-  [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the decision
-  earns an ADR and what one holds.
+- When a decision is made, read the [ADR
+  template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the
+  decision earns an ADR and what one holds.
 - A pass cannot review its own output. Where the tooling tracks review state, never stamp it by
   re-running the tool's validation (bare `doorstop` with no subcommand stamps items nobody read). The
   deliberate restamp is yours: read each unreviewed item or suspect link against its parent, then run
