@@ -65,6 +65,12 @@ a hole however well formed; at the requirements stage, proposed is the status an
 user's acceptance at, and is no hole. Then look past the list: what would a user of the need expect
 the system to do that no item makes binding? Name it.
 
+**Plainness, at both stages.** Each need states the plain want in the user's terms, each item reads
+in one pass, and no condition, bound or scope is stated in more than one item (§ The organisation's
+standard, "each tier carries only its own detail"; ISO/IEC/IEEE 29148 5.2.5 *appropriate*, 5.2.6
+*consistent* and *comprehensible*). Each failure is a finding: name the clause to delete, or the one
+child it belongs in.
+
 Walk every requirement and verification item the diff adds, edits or deletes; sample none. Read each
 edited item at the base and at the head, and state whether it obliges the same thing. An obligation
 that left an item lands in a surviving one, or is recorded as given up in the commit that removes it.

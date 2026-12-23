@@ -64,7 +64,10 @@ Spawn `systems-requirements-engineer` **as a named teammate**, with the needs br
 tree. It stays alive through §5: corrections, findings and the status change all go to it. It reads
 the tree against the needs and writes what they call for, need to requirement to verification item,
 each traced to its parent, at the tree's proposed status. Its halts and questions come back to you:
-answer what the brief settles, and take a need it returns for confirmation to the user.
+answer what the brief settles, and take a need it returns for confirmation to the user. **Every
+ruling and correction reaches the writer quoted in the user's words**, never restated as a wording
+instruction (a clause to carry, a text to preserve): that is the writer's method (CLAUDE.md §
+Delegation).
 
 - **Where the items go.** On the ticket's branch, cut from the base the discovery brief names, as its
   first commits; push it and open the PR, so the review is recorded on the change (REV-3). On its own
@@ -82,7 +85,7 @@ answer what the brief settles, and take a need it returns for confirmation to th
 ## 4. Review the items
 
 **The user reads the items first**: a misread need is caught on sight, and no reviewer sharing the
-premises can. Each correction goes to the writer.
+premises can. Each correction goes to the writer, quoted.
 
 Then, in a WisewareOrg repository, a **requirements review** by a fresh
 `systems-requirements-engineer` that wrote none of them (REV-1). The spawn prompt is the mandate path
