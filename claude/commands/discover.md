@@ -1,5 +1,5 @@
 ---
-description: Step 1 of /work-ticket only — read-only recon on an existing ticket and one bounded experiment per premise it rests on, surfacing every open decision before design-first. Never the entry point for an open-ended request; a request to restructure, consolidate, condense or redesign with no ticket goes to /design-first.
+description: Step 1 of /work-ticket only — read-only recon on an existing ticket and one bounded experiment per premise it rests on, surfacing every open decision before requirements-first and design-first. Never the entry point for an open-ended request; a request to restructure, consolidate, condense or redesign with no ticket goes to /design-first.
 argument-hint: <issue-number>
 ---
 
@@ -8,7 +8,8 @@ argument-hint: <issue-number>
 Input: issue number **`$ARGUMENTS`**.
 
 **Scope: step 1 of `/work-ticket`, on a ticket that exists.** It takes stock of what the ticket
-touches and proves the premises it rests on; it does not design, plan, branch or write code. If the
+touches and proves the premises it rests on; it writes no requirement and does not design, plan,
+branch or write code. If the
 input is prose rather than an issue number, stop and run `/design-first` instead.
 
 **Runs in orchestrator mode** (`/discover` turns it on): slice the work, brief the agents, synthesize
@@ -67,9 +68,10 @@ several deliverables whole, delegate it. Produce:
 - **A surface map**: what the work touches, its blast radius, the patterns it must match, and each
   premise's verdict.
 - **An open-decisions list**: every ambiguity, missing spec, scope boundary or fork, each as options
-  and their tradeoff, never a recommendation dressed as a finding. Mark each **minor fork** (the spec
-  is silent and no stated bound moves) or **for the user** (scope, anything irreversible, a bound the
-  tree already sets), for `design-first` to route.
+  and their tradeoff, never a recommendation dressed as a finding. Mark each **requirements** (what
+  the product must do: a need, a requirement or a verification item, for `requirements-first`), or
+  else **minor fork** (the spec is silent and no stated bound moves) or **for the user** (scope,
+  anything irreversible, a bound the tree already sets), for `design-first` to route.
 
 A decision two slices raise is one decision.
 
@@ -86,9 +88,10 @@ runs.
 
 **A failed premise is the only question discovery puts to the user.** Every other open decision, minor
 fork and user-level fork alike, goes into the brief as open, with its options and tradeoffs: none is
-asked, ruled or sent to an engineering agent here. `design-first` resolves them. Then stop. Every
+asked, ruled or sent to an engineering agent here. `requirements-first` and `design-first` resolve
+them. Then stop. Every
 downstream step inherits the rule: **anything not settled by an answered decision is escalated,
 never invented.**
 
 The deliverable is the surface map, the premise verdicts and the open-decisions list: the brief
-`design-first` and `/plan` consume.
+`requirements-first`, `design-first` and `/plan` consume.

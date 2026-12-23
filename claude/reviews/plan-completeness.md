@@ -49,12 +49,16 @@ other way on purpose.
    stated (test-changing findings to `test-writer`, code-only rework to `code-monkey`, never through
    the lead) with its peer bound and escalation? Does every ticket-specific criterion cite an authority
    outside the plan, or is one a ruling restated?
-5. **Check the pairing and the sheet.** Does every work-item with a test surface name a `test-writer`
+5. **Check the requirements.** Does any work-item add or alter a need, requirement or verification
+   item that the accepted requirements record the design indexes does not hold? It is a hole: it goes
+   back to `requirements-first` before the plan is approved (WisewareOrg PROCESS.md ORD-2). Does the
+   sheet cite the accepted items by UID, or the accepted statement that none is added or altered?
+6. **Check the pairing and the sheet.** Does every work-item with a test surface name a `test-writer`
    ahead of its `code-monkey`, and does every item without one carry an explicit recorded skip? A
    silent omission reads the same as a decision. Is the order a dependency order? Does the approval
    sheet carry every decision of the kinds `/plan` §5 lists, within its cap? One only the work order
    states has not been put to the user, and is a hole.
-6. **Thoroughness is a method, not a resolve:** check each property from step 1 against the real plan
+7. **Thoroughness is a method, not a resolve:** check each property from step 1 against the real plan
    text and the ticket's intent, hunt the class behind each hole, and flag where the plan does not name
    how a property will be proven durably.
 

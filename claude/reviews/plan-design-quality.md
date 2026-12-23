@@ -11,7 +11,7 @@ or dissent with a reason, and add any finding it surfaces, marked author-raised.
 ## Inputs
 
 - `design:` — path to the design under review.
-- `spec:` — the ticket, the merged requirements and the contracts the design must meet.
+- `spec:` — the ticket, the accepted requirements record and the contracts the design must meet.
 - `kind:` — `software` or `test`.
 - `pair:` — optional; the other architect reviewing the same software design, split by stack.
 - `report:` — where to write your report, unless the harness names a deliverable file.
@@ -42,7 +42,13 @@ A finding that rests on a standard cites it by name and clause from `~/.claude/s
    `~/.claude/agents/engineering/testing-architect.md`: each finding it lists for a design is a
    **shared-setup defect**. Each case §"Test plumbing" in the same file names is a **test of test
    code**.
-5. **Where the stack has more than one side, read only yours**; the rest is `pair`'s.
+5. **Requirements first.** Behaviour the design gives the product that no accepted requirement or
+   stated contract calls for, or that needs an obligation the accepted requirements lack, is a
+   finding: the missing obligation is a requirements question for `requirements-first`, never settled
+   in the design (WisewareOrg PROCESS.md ORD-2). So is a test design that leaves an accepted
+   verification item out of its case list, or that adds a case for a requirement's range, boundary or
+   off-nominal condition that no accepted verification item states (TST-9).
+6. **Where the stack has more than one side, read only yours**; the rest is `pair`'s.
 
 **Later round.** A revised design comes back at most once (`design-first` §6). Re-read all of it,
 report only what is not already answered, and give bookkeeping (stale references, numbers, counts) as

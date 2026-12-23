@@ -127,7 +127,8 @@ disables it; a running session picks up the change after a restart.
 
 ## Review mandates
 
-`reviews/` holds one brief per review a command runs: design-first's design-quality read, `/plan`'s
+`reviews/` holds one brief per review a command runs: requirements-first's requirements review (the
+requirements mandate `/pr-ready` also runs), design-first's design-quality read, `/plan`'s
 completeness and overbuild reads, and `/pr-ready`'s content, documentation-discipline, test-quality
 and requirements reviewers. The reviewer reads its own
 mandate; the lead's spawn prompt carries only the mandate path and input paths. The author's suspicions

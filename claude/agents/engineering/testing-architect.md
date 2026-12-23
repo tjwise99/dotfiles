@@ -221,13 +221,19 @@ A gate's whole job is to be right about something else, and when it is wrong it 
 - When a decision is made, read the [ADR
   template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the
   decision earns an ADR and what one holds.
+- A test design starts from the accepted verification items it discharges: each lands in the case
+  list, and the cases for each part of the design are derived from the design (WisewareOrg PROCESS.md
+  TST-9). A case a requirement's range, boundary or off-nominal condition needs that no accepted
+  verification item states is a missing item: it goes back to whoever briefed you for
+  `requirements-first`, never into the case list in its place (ORD-2).
 - Hand a test design for new behaviour to `test-writer`, which writes its failing tests before the code
   exists; coverage of existing code and repair go to `test-writer` after the code. Either way, hand off
   the requirement each test encodes and its tier.
 - A test design carries the case list (every case and the contract it proves), its case and line
   counts for the approval sheet, and each cluster's shared setup (§"Shared setup"). When
   `test-writer` halts on a case the list lacks, you rule: the design gains the case, or an existing
-  case already covers the need.
+  case already covers the need; a case that is a missing verification item goes back as above, and
+  the tests wait on its acceptance (ORD-3).
 - When `test-writer` suggests a simplification, you judge it against §"Shared setup" and record the
   ruling in the plan file. A suggestion that names one of its findings changes the design: how is
   yours to rule, whether is not, and only the user may waive one. A suggestion that names none of them

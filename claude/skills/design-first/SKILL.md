@@ -1,25 +1,29 @@
 ---
 name: design-first
 description: >-
-  The design phase: step 2 of /work-ticket, between /discover and /plan, and the entry point on its
-  own for any request that changes how something is shaped before a ticket exists — take stock and
-  condense, consolidate duplicates, clean up, simplify, restructure, reorganise, redesign, or add a
-  subsystem or tool. Opens with one question: needs-driven (the main thread draws out the user's
-  needs as a systems engineer and spawned architects design from the written brief) or hands-on (the
-  main thread is the software architect and designs with the user). Conversational by default; a
-  tabbed C4 page only when the shape is too complex for chat. Produces the software design, the test
-  design and their design-quality review, and hands /plan an approved design file.
+  The design phase: step 3 of /work-ticket, between requirements-first and /plan, and the entry point
+  on its own for any request that changes how something is shaped before a ticket exists — take stock
+  and condense, consolidate duplicates, clean up, simplify, restructure, reorganise, redesign, or add
+  a subsystem or tool; on its own it runs requirements-first first. Designs from the requirements the
+  user accepted there, and opens with one question: hands-off (spawned architects design from the
+  accepted requirements and bring back only what they cannot settle) or hands-on (the main thread is
+  the software architect and designs with the user). Conversational by default; a tabbed C4 page only
+  when the shape is too complex for chat. Produces the software design, the test design and their
+  design-quality review, and hands /plan an approved design file.
 ---
 
 # Design first
 
-Input: the request in the user's words, or the ticket; inside `/work-ticket`, also the `/discover`
-brief, whose open-decisions list is this skill's to resolve: each is routed as below, user-level
-forks to the user one at a time with a lean, minor forks to the typed engineering agent.
+Input: the **accepted requirements record** from `requirements-first`, and the request in the user's
+words or the ticket; inside `/work-ticket`, also the `/discover` brief, whose open design decisions
+this skill resolves: each is routed as below, user-level forks to the user one at a time with a lean,
+minor forks to the typed engineering agent.
 
-**Design comes before the plan, and the ticket before code.** A request to change how something is
-shaped is design work from its first message, and its output is an approved design. A ticket or plan
-is written *from* that design, never in place of it.
+**Requirements come before the design, the design before the plan, and the ticket before code.** No
+accepted requirements record, no design: on its own, run `requirements-first` first. The design is
+written from the needs, requirements and verification items the user accepted (WisewareOrg
+PROCESS.md ORD-1, ORD-2), and its output is an approved design. A ticket or plan is written *from*
+that design, never in place of it.
 
 **Every decision that is the user's is asked the moment it surfaces**: scope, anything irreversible,
 a bound the tree already sets, whatever the engineering agent cannot settle from the tree. One
@@ -28,20 +32,25 @@ document, a list of open questions or a page; the discovery brief's open list is
 from, not where a decision is parked. Nothing that depends on an unanswered decision is
 designed or built. When unsure whether a fork is minor, it is not.
 
-**A minor fork** (naming, where a helper lives, a wording) goes to the typed engineering agent for its
-topic, spawned with the request, the user's rulings and the premises that fork needs; it rules, the
-ruling goes in the design file, and the lead never rules it itself.
+**A requirements question** (what the product must do, how success is judged, a bound it must meet, a
+verification item the cases need) goes back to `requirements-first`; nothing that depends on it is
+designed until the item is accepted (ORD-2, ORD-3).
+
+**A minor fork** (naming, where a helper lives, a design document's wording) goes to the typed
+engineering agent for its topic, spawned with the request, the user's rulings and the premises that
+fork needs; it rules, the ruling goes in the design file, and the lead never rules it itself. The
+text of a requirement is never a minor fork.
 
 **Settle facts from the source.** Read the code, this repo's and any system it relies on; an unknown
 reaches the user only when no file, command or test available here can settle it.
 
 ## 1. Ask how to engage
 
-Open with one question: **needs-driven or hands-on?**
+Open with one question: **hands-off or hands-on?**
 
-- **Needs-driven**: the main thread is the user's systems engineer. It draws out and distills their
-  needs, records their rulings in a written brief, and spawned architects design from it. The user
-  stays out of the engineering.
+- **Hands-off**: spawned architects design from the accepted requirements record. The main thread
+  answers what the record and the rulings settle and brings the user only what neither settles. The
+  user stays out of the engineering.
 - **Hands-on**: the main thread is the software architect, and the user designs with it directly.
 
 Either way the work runs **in conversation by default**. Move to the C4 page (§5) only when the shape
@@ -50,33 +59,30 @@ is too complex to follow in chat, and say so when you do. A structural question 
 
 ## 2. Take stock
 
-Inside `/work-ticket`, the discovery brief is the stock-take, its open decisions the design's questions.
-On its own, fan out read-only recon as `/discover` §2 does, one typed agent per slice, each writing its
-findings to a file: what exists, who calls what, where things duplicate or conflict, which documents
-already decide something, and what each piece costs. This is input to the design, never a findings dump
-or question list for the user.
+Inside `/work-ticket`, the discovery brief is the stock-take, its open design decisions the design's
+questions. On its own, the stock-take is the recon `requirements-first` fanned out: what exists, who
+calls what, where things duplicate or conflict, which documents already decide something, and what
+each piece costs. This is input to the design, never a findings dump or question list for the user.
 
 ## 3. Design it
 
-### Needs-driven
+### Hands-off
 
-Adopt the `systems-requirements-engineer` persona inline (read its agent file). Draw out the user's
-needs one question at a time and distill each into the want it serves. Write the **needs brief** to a
-file in the session's plans directory (`~/.claude/plans/`): the request in the user's words, the
-distilled needs, every ruling, the recon or discovery files, the documents that already decide
-anything, and this skill's §4 as the user's standing design preferences.
+Write the **design brief** to a file in the session's plans directory (`~/.claude/plans/`): the
+accepted requirements record's path, every ruling, the recon or discovery files, the documents that
+already decide anything, and this skill's §4 as the user's standing design preferences.
 
 Spawn the architect suited to the domain (`software-architect`, `backend-architect`,
-`frontend-architect`) with the needs brief's path. It writes the **software design** to a file. Its
+`frontend-architect`) with the design brief's path. It writes the **software design** to a file. Its
 questions come back to you: answer what the brief settles, rule a minor fork through the engineering
-agent, and take the rest to the user.
+agent, send a requirements question back to `requirements-first`, and take the rest to the user.
 
 ### Hands-on
 
 Adopt the `software-architect` persona inline (read its agent file) and design with the user in the
-conversation, from the request, the recon, the current tree and every ruling. Under orchestrator mode
-the tree is read through recon subagents, not inline. Write the **software
-design** to a file in the session's plans directory.
+conversation, from the accepted requirements, the recon, the current tree and every ruling. Under
+orchestrator mode the tree is read through recon subagents, not inline. Write the **software design**
+to a file in the session's plans directory.
 
 ### Both modes
 
@@ -87,9 +93,10 @@ design** to a file in the session's plans directory.
   flow; every change to shared code and its effect on that code's other consumers; the boundary and
   config shapes; and a commit order that keeps every commit building. One design for the whole change:
   software designed piece by piece sprawls.
-- **The test design** is written by a spawned `testing-architect` against the settled software
-  design's interfaces, including any merged verification items it discharges, which the design
-  serves, never the reverse. It lays out the suite structure, shared fixtures and helpers, table shapes,
+- **The test design** is written by a spawned `testing-architect` from the accepted verification
+  items and the settled software design's interfaces, which it serves, never the reverse: every
+  accepted verification item lands in the case list, and the cases for each part of the design are
+  derived from the design (WisewareOrg PROCESS.md TST-9). It lays out the suite structure, shared fixtures and helpers, table shapes,
   the smallest level each behaviour is tested at, **each cluster's shared setup, designed to §"Shared
   setup" in `testing-architect.md`**, and **the case list: every test case, each naming the contract
   it proves**. The case list is the whole suite; a test not on it is not written. One design
@@ -148,7 +155,7 @@ path and its inputs, nothing else:
 ```
 mandate: /home/<you>/.claude/reviews/plan-design-quality.md
 design: <path>
-spec: <ticket, merged requirements and contracts the design must meet>
+spec: <ticket, accepted requirements record and contracts the design must meet>
 kind: software | test
 pair: <the other architect's name, for a split software review>
 report: <path, unless the harness assigns a deliverable>
@@ -164,15 +171,17 @@ none. There is no third round.
 ## 7. Approve and hand off
 
 The user approves the design. The **approved design file** is written to the session's plans
-directory: the rulings, followed by an index of the needs brief (needs-driven), the software design,
-the test design and the design-quality reports, by path.
+directory: the rulings, followed by an index of the accepted requirements record, the design brief
+(hands-off), the software design, the test design and the design-quality reports, by path.
 
 - **Inside `/work-ticket`**: hand the design file to `/plan`.
-- **On its own**: write the ticket, or rewrite an existing one, from the design (the target shape, the
-  inventory after, the rulings), link the design file or page from it, and hand off to
-  **`/work-ticket <n>`**, whose design step passes this design on without reopening it. A decision
+- **On its own**: write the ticket, or rewrite the one `requirements-first` or anyone else wrote,
+  from the design (the target shape, the inventory after, the rulings), link the requirements record
+  and the design file or page from it, and hand off to **`/work-ticket <n>`**, whose requirements and
+  design steps pass them on without reopening them. A decision
   that meets the [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s
   bar becomes an ADR in the repo that owns it, in a WisewareOrg repository.
 
-**Nothing is branched, committed or built before the design is approved.** A design question that
-surfaces mid-build means this skill was skipped: stop the build and come back here.
+**Nothing but the accepted requirements is committed, and nothing built, before the design is
+approved.** A design question that surfaces mid-build means this skill was skipped: stop the build and
+come back here. A requirements question at any step goes back to `requirements-first`.

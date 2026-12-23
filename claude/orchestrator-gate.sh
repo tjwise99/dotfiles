@@ -56,7 +56,7 @@ _orch_is_plans() { case "$1" in "$HOME/.claude/plans/"*) return 0 ;; *) return 1
 # (~/.claude/projects/<project>/<session>/tool-results/artifact-<id>-<n>-<hash>.html): the tool
 # requires the file be Read in full before it counts the artifact as viewed, and the content is
 # the artifact the orchestrator is reading, not codebase churn. Read only, never a write target.
-# Agent definitions, Read only: design-first adopts a persona from its file on the main thread.
+# Agent definitions, Read only: requirements-first and design-first adopt a persona from its file on the main thread.
 _orch_is_agent_def_read() {
     [[ $1 =~ ^("$HOME"/\.claude/agents/|"$HOME"/dotfiles/claude/agents/)[^/]+(/[^/]+)?\.md$ ]] && [[ $1 != *..* ]]
 }

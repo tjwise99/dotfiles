@@ -13,7 +13,8 @@ exactly the plan.
 `SendMessage` and `gh`.
 
 **No code without the design's software design, and no test without its test design.** If either is
-missing, stop and return to `design-first`; a design is never produced here, per item.
+missing, stop and return to `design-first`; a design is never produced here, per item. **Nothing is
+built against an item that is not accepted** (WisewareOrg PROCESS.md ORD-2).
 
 ## 1. Shape
 
@@ -33,8 +34,8 @@ Spawn as **named teammates**, so each can `SendMessage` and stays alive; they st
 `/pr-ready`, where review findings come straight back into the test → implement loop. **The standing
 authorities come first**, so a halt always has somewhere to go: the architect the plan names for design
 forks, `testing-architect` for test forks and simplification suggestions, and
-`systems-requirements-engineer` where the plan touches a requirements tree. Then `test-writer`, then
-`code-monkey`.
+`systems-requirements-engineer` for the tree's mechanics (activating a pending verification item, a
+restamp) where the plan touches a requirements tree. Then `test-writer`, then `code-monkey`.
 
 ## 2. The loop, per work-item
 
@@ -55,8 +56,9 @@ surface goes to `code-monkey` alone.
 - **Each standing authority**: the plan and design file paths and its topic. It rules from the tree,
   records each ruling in the plan file per `/plan` §5, and replies to the asker; what is the user's
   goes to the lead (§4).
-- Ticket number and summary; the **base branch** (`git switch -c <branch> <base>` first, in its own
-  worktree for the parallel case).
+- Ticket number and summary; the **branch** `requirements-first` cut with the accepted items, or,
+  where it cut none, the **base branch** (`git switch -c <branch> <base>` first); in its own worktree
+  off that branch for the parallel case.
 - Its **work-item(s)**: what changes, the **scope boundary** (ticket only; a minimal cleanup inside a
   unit it touches, such as the docstring of the function it edits, is welcome, a sweep beyond it is
   not), the contract it honours, and the design's parts for the item.
@@ -86,12 +88,14 @@ its topic.** A choice made because *the code already does it* or *I would build 
 invented decision. The authority rules from the tree, records the ruling in the plan file per `/plan`
 §5 (never on the ticket), and replies to the asker. **Only what is the user's (CLAUDE.md § Delegation)
 or what the authority cannot settle from the tree reaches the lead**, which takes it to the user and
-relays the answer. Unblocked items keep moving.
+relays the answer. **A change to what a need, requirement or verification item says is the user's**:
+the lead takes it back to `requirements-first`, and the tests and code that depend on the item wait
+until it is accepted again (ORD-3). Unblocked items keep moving.
 
 ## 5. Run it
 
-- **Open the PR at the start**: push the branch and `gh pr create --base <base>` so CI runs while work
-  continues.
+- **The PR is open from the start**: `requirements-first` opened it with the accepted items; where it
+  wrote none, push the branch and `gh pr create --base <base>` so CI runs while work continues.
 - **The case list bounds the suite.** A test the design does not list is not written: `test-writer`
   halts on it, and `testing-architect` rules whether the design gains the case or an existing one
   covers the need.

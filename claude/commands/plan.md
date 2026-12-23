@@ -6,8 +6,8 @@ argument-hint: <issue-number | task description>  (run /discover and design-firs
 # Plan
 
 Input: **`$ARGUMENTS`**, the `/discover` brief (surface map, premise verdicts, open decisions) and the
-**approved design file** from `design-first`, which holds their rulings. Plan from them; do not re-run
-discovery and do not design.
+**approved design file** from `design-first`, which holds their rulings and indexes the accepted
+requirements record. Plan from them; do not re-run discovery, write requirements or design.
 
 **The plan is a contract**: it fixes scope, so the implementers build exactly this and escalate
 anything outside it. Runs in orchestrator mode: delegate any reading still needed. The plan goes to
@@ -16,6 +16,9 @@ approval only after the paired completeness and overbuild reads (§4).
 ## 1. Ground the plan
 
 - **No approved design file, no plan.** Stop and run `design-first`.
+- **Nothing is planned against an item that is not accepted.** A work-item that would add or alter a
+  need, requirement or verification item beyond the accepted requirements record goes back to
+  `requirements-first`, and the plan waits on it (WisewareOrg PROCESS.md ORD-2, ORD-3).
 - **Every premise is proven first.** The discovery brief carries a verdict for each premise. If one is
   missing or shaky, send it back to `/discover` for its experiment; if one failed, the ticket is a
   close-or-rescope call for the user.
@@ -25,7 +28,8 @@ approval only after the paired completeness and overbuild reads (§4).
 - **Settle every ruling before the plan text is written.** A fork planning reveals is never picked: a
   minor fork goes to the typed engineering agent for its topic, which rules it, recorded in the plan
   file per §5 and nowhere on the ticket; the rest, and any fork the agent cannot settle from the tree,
-  goes to the user. A fork that is a design question goes back to `design-first`.
+  goes to the user. A fork that is a requirements question goes back to `requirements-first`, one
+  that is a design question to `design-first`.
 - Scale depth to the work, but never skip the pass. Where the design already locks the approach,
   confirm the plan matches it, note the scope boundaries, done.
 
@@ -131,9 +135,12 @@ settlement one reviewer keeps reopening is a disagreement: both positions go to 
 - **The plan is two documents for two readers.**
   - **The approval sheet** is the only part put to the user, **at most 40 lines**: the decisions being
     approved, one line each with its lean (anything that adds a document, an ADR especially, a
-    dependency, a gate or CI job, a requirement or tree change, a numeric threshold, a repo setting,
-    or a scope extension into shared code), and the scope, in and out. A sheet over 40 lines is cut
-    before approval, never approved long. A decision of those kinds not on the sheet is not approved.
+    dependency, a gate or CI job, a change to the requirements tree's structure or configuration, a
+    numeric threshold, a repo setting, or a scope extension into shared code), and the scope, in and
+    out. One line cites the accepted requirements by UID, or the accepted statement that none is
+    added or altered: accepted at the requirements step, they are not approved again here. A sheet
+    over 40 lines is cut before approval, never approved long. A decision of those kinds not on the
+    sheet is not approved.
   - **The work order** is everything else: the work-items with their boundaries, contracts and
     cases, the shape, the pairing, the review params and the design file's path. The §4 reads check
     it; the user never has to read it.
