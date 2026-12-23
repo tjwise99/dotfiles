@@ -21,7 +21,7 @@ to `design-first`.
 change adds or alters are reviewed and accepted before design or code proceeds against them, and an
 item is accepted when its status in the tree says so and it carries the record of its review
 (WisewareOrg PROCESS.md ORD-2). **Verification items are written and accepted here too, before
-design**: the user's recorded decision, beyond ORD-2's minimum, which names needs and requirements.
+design**: a decision beyond ORD-2's minimum, which names needs and requirements.
 It reads the tree as PROCESS.md defines it: three levels, each traced to the one above (REQ-2), the
 third being verification items, the test cases that show a requirement is met (Terms); the user
 accepts the chain whole. Each is the requirement's test
@@ -58,7 +58,8 @@ ruling, the recon or discovery files, and the documents that already decide anyt
   as ORD-2 states. That shortfall is a defect against the plan (PLN-1): take it to the user before
   anything is written.
 - **Outside WisewareOrg**: items go in the tree the repo keeps. Where it has no status field, the
-  user's acceptance, quoted in their words in the record (§6) and on the PR, is the record of it.
+  acceptance stated on the PR as a decision, with the user's words in the record (§6), is the
+  record of it.
   With no tree, nothing is written: the needs brief is what §4 reviews and the user accepts in §5,
   and it is the record.
 
@@ -73,7 +74,8 @@ Delegation).
 
 - **Where the items go.** On the ticket's branch, cut from the base the discovery brief names, as its
   first commits; push it and open the PR, so the review is recorded on the change (REV-3). On its own
-  with items to write, first write the ticket from the needs brief.
+  with items to write, first write the ticket from the needs brief, stating the needs and rulings as
+  decisions, never quoting the brief or naming who decided (CLAUDE.md § Writing).
 - **Where nothing is added or altered**, it states so with the accepted items that already oblige the
   change, or why the change obliges nothing the product does. That statement goes through §4 and §5
   in place of items.
@@ -86,13 +88,11 @@ Delegation).
 
 ## 4. Review the items
 
-**The review comes before the user reads**, so the user is never the first reader of a draft (the
-user's ruling: "requirement review before it comes to me"). This step's order is its own;
-`design-first` §6 keeps the user's read first.
+**The review comes before the user reads**, so the user is never the first reader of a draft. This
+step's order is its own; `design-first` §6 keeps the user's read first.
 
 In every repository, a **requirements review** by a fresh `systems-requirements-engineer` that wrote
-none of them (REV-1; outside WisewareOrg, the user's ruling: "if I am going through this workflow I
-want the whole thing"). The spawn prompt is the mandate path and its inputs, nothing else:
+none of them (REV-1). The spawn prompt is the mandate path and its inputs, nothing else:
 
 ```
 mandate: /home/<you>/.claude/reviews/pr-requirements.md
@@ -111,7 +111,7 @@ report: <path, unless the harness assigns a deliverable>
 The writer resolves the findings; a standards breach is ruled only on how it is fixed, never whether,
 and only the user may waive one. The items return to the same reviewer for **one** full re-read only
 when a finding changed what an item obliges. There is no third round. Post the findings and how each
-was resolved on the PR; where no PR is open (nothing was added or altered), write them into the
+was resolved on the PR, as decisions, with no quote and no attribution; where no PR is open (nothing was added or altered), write them into the
 record (§6), which `/implement` carries into the body of the PR it opens.
 
 **Then the user reads the reviewed items**: a misread need is caught on sight, before anything is
@@ -123,7 +123,10 @@ against neither the review's one re-read nor its no-third-round limit.
 
 The user accepts the items, or the statement that none is added or altered, in their own words. The
 writer then sets each item's status to accepted, re-reads it against its parent and restamps it
-(`doorstop-tree`), and commits and pushes: that commit is the item's **accepting commit**. An item is
+(`doorstop-tree`), and commits and pushes: that commit is the item's **accepting commit**. Its
+message states the decision ("accept SRS012 and TST009"), with no quote and no attribution, and so
+does the PR comment that records it (CLAUDE.md § Writing); the user's words go only in the record
+(§6). An item is
 accepted when its status says so, its `text` and fingerprinted attributes are those of its
 accepting commit apart from dropping its pending marker once its test exists (`doorstop-tree`), and
 the review's findings are on the change (ORD-2's record of its review).

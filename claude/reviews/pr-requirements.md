@@ -72,6 +72,11 @@ a hole however well formed; at the requirements stage, proposed is the status an
 user's acceptance at, and is no hole. Then look past the list: what would a user of the need expect
 the system to do that no item makes binding? Name it.
 
+**No attribution, at the requirements stage.** An item, commit message or PR comment on the branch
+that quotes the user (a quotation, or a decision ascribed to a person; a need worded in the user's
+terms is neither) is a finding: it states the decision as a decision (CLAUDE.md § Writing). On a
+PR the documentation-discipline reviewer holds this.
+
 **Plainness, at both stages.** Each need states the plain want in the user's terms, each item reads
 in one pass, and no condition, bound or scope is stated above the tier it limits or restated by an
 item below it (§ The organisation's standard, "each condition sits at the tier it limits";

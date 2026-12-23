@@ -62,8 +62,10 @@ Check for:
   falsifies the claim: one that ordinary work elsewhere breaks (adding a module, merging a decision
   record) is the finding, since nobody doing that work opens the document it made wrong. Where a count
   is the point, name the commit it was taken at.
-- **No owner attributions** in the diff, its commit messages or the PR body ("owner ruling", "(owner,
-  date)", "per the owner", quoted remarks). A decision is stated as a decision.
+- **No owner attributions** in the diff, its commit messages, the PR body and the comments posted on
+  it, or the ticket's body and the comments the work posts on it, the approved plan sheet among them
+  ("owner ruling", "(owner, date)", "per the owner", quoted remarks). A decision is stated as a
+  decision. A need worded in the user's terms is not a quotation.
 - **No temporal phrasing** ("now", "currently", "no longer", "previously", "recently"); state the
   timeless fact.
 - **Every reference to a state, version or comparison point identifies the same thing six months on.**

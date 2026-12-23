@@ -154,8 +154,8 @@ settlement one reviewer keeps reopening is a disagreement: both positions go to 
   get it as `plan:`. Engineering rulings are recorded in that file and nowhere else.
 - **The `ExitPlanMode` proposal** is the approval sheet, then, after a `---`, the index of the
   work-order files.
-- **For a ticket, post the approved sheet once** with `gh issue comment`, at approval. Nothing else
-  posts decisions to the ticket. After approval the work runs without the user.
+- **For a ticket, post the approved sheet once** with `gh issue comment`, at approval, its decisions
+  stated as decisions, with no quote and no attribution. Nothing else posts decisions to the ticket. After approval the work runs without the user.
 - **The plan is never a repo file.** A revision changes the deliverables file first; `/implement`
   reads it there. Orchestrator mode denies a `PLAN.md` in the tree, and delegating that write to a
   subagent launders the gate.

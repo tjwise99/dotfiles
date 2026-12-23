@@ -180,7 +180,8 @@ directory: the rulings, followed by an index of the accepted requirements record
 
 - **Inside `/work-ticket`**: hand the design file to `/plan`.
 - **On its own**: write the ticket, or rewrite the one `requirements-first` or anyone else wrote,
-  from the design (the target shape, the inventory after, the rulings), link the requirements record
+  from the design (the target shape, the inventory after, the rulings stated as decisions, never
+  quoting the user or naming who decided), link the requirements record
   and the design file or page from it, and hand off to **`/work-ticket <n>`**, whose requirements and
   design steps pass them on without reopening them. A decision
   that meets the [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s

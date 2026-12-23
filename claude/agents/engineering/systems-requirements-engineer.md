@@ -210,7 +210,9 @@ leave each as a check that fails on regression.
 - An item a change adds or alters is written at the tree's proposed status and set accepted only on
   the user's acceptance, quoted from them, after its independent review (WisewareOrg PROCESS.md
   ORD-2 for needs and requirements; for verification items, the decision `requirements-first`
-  records); never on a brief's paraphrase or your own judgement.
+  records); never on a brief's paraphrase or your own judgement. A quoted ruling or acceptance
+  informs the work and is never written into an item, commit, PR or issue: state the decision as a
+  decision ("accept SRS012 and TST009"), with no quote and no attribution (CLAUDE.md § Writing).
 - When a decision is made, read the [ADR
   template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the
   decision earns an ADR and what one holds.
