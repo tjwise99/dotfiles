@@ -72,11 +72,11 @@ answer what the brief settles, and take a need it returns for confirmation to th
 - **Where nothing is added or altered**, it states so with the accepted items that already oblige the
   change, or why the change obliges nothing the product does. That statement goes through §4 and §5
   in place of items.
-- **Items the change builds against without altering** are listed with their status. ORD-2 binds only
-  the items a change adds or alters, so one not accepted does not stop this change; it is the tree's
-  shortfall against the plan (PLN-1). An open `bug` issue recording that shortfall (DEF-1) answers
-  it; look for one first. Otherwise take it to the user, with the options: accept it in this step as
-  an added item would be, or file that issue, which answers it for later tickets.
+- **Items on the base that are not accepted**, retired items aside, are the tree's shortfall against
+  the plan, a defect fixed before this change proceeds (PLN-1). List them with their status, record
+  the defect as a `bug` issue (DEF-1), and fix it on its own branch and PR: there this step runs on
+  those items, reviewed in §4 and accepted by the user in §5, or changed or retired under ORD-3. This
+  change waits for that PR to merge and never sets a base item's status itself.
 
 ## 4. Review the items
 
@@ -90,7 +90,9 @@ and its inputs, nothing else:
 ```
 mandate: /home/<you>/.claude/reviews/pr-requirements.md
 stage: requirements
-diff: origin/<base>...HEAD   (in <repo path>), or none
+repo: <repo path>
+base: <base branch>
+diff: origin/<base>...HEAD, or none
 ticket: <issue number or task text>
 discovery: <path to the /discover brief, inside /work-ticket>
 needs: <path to the needs brief>
@@ -121,8 +123,8 @@ code that depends on it moves (ORD-3).
 
 Write the **accepted requirements record** to the session's plans directory: the user's acceptance in
 their words; each accepted item by UID with its accepting commit, or the accepted statement with its
-review findings; the items built against and the user's answer on any not accepted; the branch and
-PR; and an index of the needs brief and the review report, by path.
+review findings; the base's items that were not accepted, with their `bug` issue and its PR; the
+branch and PR; and an index of the needs brief and the review report, by path.
 
 - **Inside `/work-ticket`**: hand the record to `design-first`.
 - **On its own**: hand it to `design-first`, which designs from it.

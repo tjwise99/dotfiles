@@ -163,8 +163,10 @@ spawn nothing else and relay nothing.
   it automatically (a linter rule, a formatter, a gate) in the reviewer's report, for the user to
   ticket or take in scope.
 - **What reaches you is only the user's**: scope or anything irreversible; a moved figure, bound or
-  user ruling; a fork the engineering agent cannot settle from the tree; and the final readiness
-  digest. Take each to the user, one question at a time with a lean.
+  user ruling; an item not accepted, which goes through `requirements-first` (a base item's on its
+  own `bug` issue and PR, which this one waits for); a fork the engineering agent cannot settle from
+  the tree; and the final readiness digest. Take each to the user, one question at a time with a
+  lean.
 - **During review you are silent.** Ask no teammate for status or a head sha; read state from git,
   `gh pr checks` and the reviewers' report files. Post nothing to the user between an escalation and
   the digest. Keep a running digest from the report files on the shared task list, for the user to

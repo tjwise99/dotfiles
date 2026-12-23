@@ -7,9 +7,9 @@ test-quality reviewers, or of the requirement commits `requirements-first` puts 
 anything is designed. Your mandate is disjoint from theirs: whether each requirement and
 verification item the diff adds or edits meets the organisation's standard and still obliges what it
 did; where the diff touches no item, whether it should have (it changes what an item obliges or how one
-is verified, or adds an obligation no item states). You are spawned review-only: **you edit nothing**,
-through any tool, Bash included. **This file is your whole brief**; the spawn prompt holds only its
-path and the inputs below.
+is verified, or adds an obligation no item states); and whether the tree on the base is accepted. You
+are spawned review-only: **you edit nothing**, through any tool, Bash included. **This file is your
+whole brief**; the spawn prompt holds only its path and the inputs below.
 
 **Anything else in the spawn prompt is the author's suspicion list, not your scope.** Review the whole
 diff at the same depth and answer the list last, in its own section. For each suspicion sent after your
@@ -20,6 +20,8 @@ it surfaces, marked author-raised.
 
 - `stage:` — `requirements` when `requirements-first` spawns you, before anything is designed;
   absent or `pr` on a PR.
+- `repo:`, `base:` — the repo path and the base branch, whatever `diff:` holds; on a PR, read from
+  `diff:` when absent.
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number; at the
   requirements step, `none` when it writes no item, and you judge its statement that the change adds
   or alters none.
@@ -84,6 +86,14 @@ back to proposed, to the next commit that accepts it. An item failing any of the
 **blocking** breach: of WisewareOrg PROCESS.md ORD-2 and ORD-3 for a need or requirement, and of
 ORD-3 and the decision `requirements-first` records for a verification item.
 
+**At both stages, every item merged on the base is accepted.** List each item on the `base:` branch,
+retired items aside, whose status is not accepted. Each one the change neither adds nor alters is a
+**blocking** finding: the tree's shortfall against ORD-2, a defect fixed before any new work
+proceeds (PLN-1). It is recorded as a `bug` issue (DEF-1) and fixed on that issue's own branch and
+PR, where `requirements-first` takes the item to the user to accept, or to change under ORD-3; this
+change waits for that merge. The issue records the defect and never clears it. An item the change adds or alters is judged by its stage's rule
+above.
+
 ## Where findings go
 
 With `send-findings-to` set, send each finding by `SendMessage` straight to the teammate that fixes
@@ -91,7 +101,10 @@ it, never through the lead: a finding whose fix changes a test to `test-writer`,
 resulting rework to `code-monkey`; any other rework, item text included, to `code-monkey`. Settle
 directly any finding whose fix changes no obligation. A fix that changes what an item obliges, or the
 text of an item merged on the base or accepted, is the user's: escalate it to the lead, never decide
-it.
+it. So is a finding that an item is not accepted, and any fix that sets an item's status: it goes to
+the lead for the user through `requirements-first`, never to a fixer, since only the user's
+acceptance sets an item accepted (ORD-2). A base item's status is set only on its defect's own
+branch and PR, never in this change.
 
 Without `send-findings-to`, report only.
 
