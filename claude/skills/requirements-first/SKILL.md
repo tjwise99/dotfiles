@@ -72,11 +72,12 @@ answer what the brief settles, and take a need it returns for confirmation to th
 - **Where nothing is added or altered**, it states so with the accepted items that already oblige the
   change, or why the change obliges nothing the product does. That statement goes through §4 and §5
   in place of items.
-- **Items on the base that are not accepted**, retired items aside, are the tree's shortfall against
-  the plan, a defect fixed before this change proceeds (PLN-1). List them with their status, record
-  the defect as a `bug` issue (DEF-1), and fix it on its own branch and PR: there this step runs on
-  those items, reviewed in §4 and accepted by the user in §5, or changed or retired under ORD-3. This
-  change waits for that PR to merge and never sets a base item's status itself.
+- **Items on the base that are not accepted**, retired items aside, and that the change
+  neither adds nor alters, are the tree's shortfall against the plan, a defect fixed before this
+  change proceeds (PLN-1). List them with their status, record the defect as a `bug` issue (DEF-1),
+  and fix it on its own branch and PR: there this step runs on those items, reviewed in §4 and
+  accepted by the user in §5, or changed or retired under ORD-3. This change waits for that PR to
+  merge and never sets a base item's status itself.
 
 ## 4. Review the items
 

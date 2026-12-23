@@ -91,8 +91,8 @@ retired items aside, whose status is not accepted. Each one the change neither a
 **blocking** finding: the tree's shortfall against ORD-2, a defect fixed before any new work
 proceeds (PLN-1). It is recorded as a `bug` issue (DEF-1) and fixed on that issue's own branch and
 PR, where `requirements-first` takes the item to the user to accept, or to change under ORD-3; this
-change waits for that merge. The issue records the defect and never clears it. An item the change adds or alters is judged by its stage's rule
-above.
+change waits for that merge. The issue records the defect and never clears it. An item the change
+adds or alters is judged by its stage's rule above.
 
 ## Where findings go
 
