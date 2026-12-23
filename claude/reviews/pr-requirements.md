@@ -1,6 +1,6 @@
 # Review mandate: PR requirements form
 
-Applies in a WisewareOrg repository only; elsewhere report not applicable and stop.
+Applies in any repository; `scope:` (below) says how far.
 
 You are the requirements reviewer of a PR's diff, on a panel beside the content, docs-discipline and
 test-quality reviewers, or of the requirement commits `requirements-first` writes, before the user
@@ -20,6 +20,13 @@ it surfaces, marked author-raised.
 
 - `stage:` — `requirements` when `requirements-first` spawns you, before anything is designed;
   absent or `pr` on a PR.
+- `scope:` — `org`, the default in a WisewareOrg repository: the whole mandate. `repo`, the default
+  elsewhere: the standard for the items, their decomposition and their plainness applies in full,
+  its breaches must-fix as in WisewareOrg, since this workflow applies it whatever the repo adopts;
+  each check that rests on WisewareOrg PROCESS.md (an item's status and accepting commit, the
+  whole-tree acceptance check, the ORD, PLN and DEF citations, findings recorded on the PR) applies
+  only where the repo keeps that record, and the report lists each one it did not apply. With no
+  tree, the items you judge are the needs in the `needs:` brief.
 - `repo:`, `base:` — the repo path and the base branch, whatever `diff:` holds; on a PR, read from
   `diff:` when absent.
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number; at the

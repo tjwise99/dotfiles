@@ -57,9 +57,10 @@ ruling, the recon or discovery files, and the documents that already decide anyt
 - **A WisewareOrg repository with no tree, or a tree with no status field**, cannot record acceptance
   as ORD-2 states. That shortfall is a defect against the plan (PLN-1): take it to the user before
   anything is written.
-- **Outside WisewareOrg**: items go in the tree the repo keeps, and the user's read in §4 is their
-  review, since the review mandate applies only in WisewareOrg. With no tree, nothing is written: the
-  needs brief the user accepts in §5 is the record.
+- **Outside WisewareOrg**: items go in the tree the repo keeps. Where it has no status field, the
+  user's acceptance, quoted in their words in the record (§6) and on the PR, is the record of it.
+  With no tree, nothing is written: the needs brief is what §4 reviews and the user accepts in §5,
+  and it is the record.
 
 Spawn `systems-requirements-engineer` **as a named teammate**, with the needs brief's path and the
 tree. It stays alive through §5: corrections, findings and the status change all go to it. It reads
@@ -89,13 +90,14 @@ Delegation).
 user's ruling: "requirement review before it comes to me"). This step's order is its own;
 `design-first` §6 keeps the user's read first.
 
-In a WisewareOrg repository, a **requirements review** by a fresh
-`systems-requirements-engineer` that wrote none of them (REV-1). The spawn prompt is the mandate path
-and its inputs, nothing else:
+In every repository, a **requirements review** by a fresh `systems-requirements-engineer` that wrote
+none of them (REV-1; outside WisewareOrg, the user's ruling: "if I am going through this workflow I
+want the whole thing"). The spawn prompt is the mandate path and its inputs, nothing else:
 
 ```
 mandate: /home/<you>/.claude/reviews/pr-requirements.md
 stage: requirements
+scope: org | repo
 repo: <repo path>
 base: <base branch>
 diff: origin/<base>...HEAD, or none

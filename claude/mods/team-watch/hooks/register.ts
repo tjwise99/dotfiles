@@ -186,14 +186,14 @@ async function tick($: EngineInterface) {
     return notifyLead($, { kind: 'stall', silent: [], at: now, text: `team-watch: no team activity for ${Math.round(stallAfterMs / 60_000)}m. Waiting: ${waits.join('; ') || 'nothing tracked'}; recommend setting a watchdog (run-watchdog skill)` })
   }
 
-  await suggest($, team, now)
+  await closeOrSuggest($, team, now)
 }
 
 // Close a teammate idle too long; suggest recycling one too full or too old.
-async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
+async function closeOrSuggest($: EngineInterface, team: AgentInfo[], now: number) {
   if (mainRunning) return
   const minutes = (ms: number) => Math.floor(ms / 60_000)
-  const close: [Mate, string, string][] = []
+  const close: { mate: Mate; id: string; label: string }[] = []
   const recycle: [Mate, string][] = []
   for (const a of team.filter(isLive)) {
     const mate = mates.get(a.id)
@@ -201,7 +201,7 @@ async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
     const name = a.name ?? a.id
     const idle = a.status === 'idle' && mate.idleSince !== undefined && !moving(a.id) ? now - mate.idleSince : 0
     if (idle >= closeAfterMs) {
-      if (!mate.closeSent) close.push([mate, `${name} (idle ${minutes(idle)} min)`, a.id])
+      if (!mate.closeSent) close.push({ mate, id: a.id, label: `${name} (idle ${minutes(idle)} min)` })
       continue
     }
     const why = [
@@ -212,22 +212,34 @@ async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
   }
   if (!recycle.length && !close.length) return
   const closed: string[] = []
-  const refused: string[] = []
-  for (const [, label, id] of close) {
-    const stopped = await $.tool.call({ tool: 'TaskStop', task_id: id }).then(r => r.deny === undefined, () => false)
-    log($, stopped ? 'CLOSE' : 'CLOSE-REFUSED', id)
-    ;(stopped ? closed : refused).push(label)
+  const refused: Mate[] = []
+  const refusedLabels: string[] = []
+  for (const { mate, id, label } of close) {
+    // Each stop is awaited, so the teammate or the lead may have started a turn since the roster was read.
+    const idleNow = (await teammates($))?.some(a => a.id === id && a.status === 'idle') ?? false
+    if (mainRunning || !idleNow || moving(id)) continue
+    const failure = await $.tool.call({ tool: 'TaskStop', task_id: id }).then(r => r.deny, (e: unknown) => String(e))
+    if (failure === undefined) {
+      mate.closeSent = true
+      closed.push(label)
+      log($, 'CLOSE', id)
+    } else {
+      refused.push(mate)
+      refusedLabels.push(label)
+      log($, 'CLOSE-REFUSED', id, failure)
+    }
   }
+  if (!recycle.length && !closed.length && !refused.length) return
   const text = [
     ...(recycle.length ? [`Suggest recycling ${recycle.map(r => r[1]).join(', ')}: not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.`] : []),
     ...(closed.length ? [`Closed ${closed.join(', ')}.`] : []),
-    ...(refused.length ? [`Suggest closing ${refused.join(', ')}: close each with TaskStop(<name>), never by messaging it.`] : []),
+    ...(refusedLabels.length ? [`Suggest closing ${refusedLabels.join(', ')}: close each with TaskStop(<name>), never by messaging it.`] : []),
   ].join(' ')
   log($, 'SUGGEST', text)
   const r = await $.prompt.submit({ text: `team-watch: ${text}` })
   if (r.drop !== undefined) return log($, 'SUGGEST-DROPPED', r.drop)
   for (const [mate] of recycle) mate.recycleSent = true
-  for (const [mate] of close) mate.closeSent = true
+  for (const mate of refused) mate.closeSent = true
 }
 
 function lowerOnly($: EngineInterface, name: string, raw: string | undefined, ceiling: number) {

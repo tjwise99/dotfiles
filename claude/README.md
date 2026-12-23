@@ -118,8 +118,8 @@ disables it; a running session picks up the change after a restart.
 - **`mods/team-watch/`** repairs agent-team message delivery and idle-notification spam: it delivers a
   message to a busy teammate in its next tool result, swallows idle notifications, nudges a teammate
   whose background command finished while idle, tells the lead when teammates stopped silently or the
-  team has been quiet for 10 minutes (recommending the `run-watchdog` skill), and suggests recycling a
-  teammate past 250k context or 120 min and closing one idle for 30 min. Its own `README.md` has the
+  team has been quiet for 10 minutes (recommending the `run-watchdog` skill), suggests recycling a
+  teammate past 250k context or 120 min, and closes one idle for 30 min. Its own `README.md` has the
   full table, log location and test.
 - **`mods/compact-on-request/`** registers the `request_compaction` tool: a call queues a compaction
   that runs when the current turn ends, equivalent to `/compact`, with optional `instructions` naming

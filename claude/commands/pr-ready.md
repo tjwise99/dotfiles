@@ -93,10 +93,10 @@ leave each as a check that fails on regression. A clean diff is clean.
   and the state of the §4 sweep. Mandate: `~/.claude/reviews/pr-docs-discipline.md`.
 - **Test quality** (`testing-architect`, spawned review-only): whether the tests verify behaviour
   rather than execute lines. Mandate: `~/.claude/reviews/pr-test-quality.md`.
-- **Requirements** (WisewareOrg repositories only; `systems-requirements-engineer`, spawned
-  review-only): whether each requirement or verification item the diff touches meets the
-  organisation's standard and still obliges what it did, and, where it touches none, whether it
-  should have. Mandate: `~/.claude/reviews/pr-requirements.md`.
+- **Requirements** (every repository, with the mandate's `scope:` input;
+  `systems-requirements-engineer`, spawned review-only): whether each requirement or verification item
+  the diff touches meets the organisation's standard and still obliges what it did, and, where it
+  touches none, whether it should have. Mandate: `~/.claude/reviews/pr-requirements.md`.
 
 **A one-off session: one `independent-reviewer`** on `~/.claude/reviews/pr-content.md`.
 
@@ -115,6 +115,7 @@ diff: origin/<base>...HEAD   (in <repo path>)
 ticket: <issue number or task text, or omit>
 plan: <path to the plan's work order, when there is one>
 authorship: human | agent-from-lead-plan | lead
+scope: org | repo   (requirements reviewer only)
 send-findings-to: <test-writer name>, <code-monkey name>   (ticketed work only)
 report: <path, unless the harness assigns a deliverable>
 ```
