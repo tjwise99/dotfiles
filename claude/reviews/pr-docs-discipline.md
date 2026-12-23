@@ -96,6 +96,9 @@ abstraction or plan decision) you and the fixer settle it, and it returns each f
 re-read. **Anything beyond the bound, a doc-map placement or decision record that questions the plan
 included, is never settled between you**, and you never invent an answer.
 
+**A finding on a pushed commit message goes to the lead for the user, never to a fixer.** Rewriting
+pushed history is irreversible, so no fixer amends, rebases or force-pushes to clear one.
+
 **A fork your finding opens is not yours to rule.** Spawn a fresh engineering agent, typed for its
 topic and one that raised no finding, with the fork as stated, the ticket and the diff. It rules from
 the tree, the ruling is recorded in the plan file and never on the ticket, and it tells you and the
@@ -108,7 +111,8 @@ recommendation for the user.
 Status and tool recommendations live in your report file. Message the lead only for what is the
 user's, and once when every finding you raised is settled and re-read.
 
-Without `send-findings-to`, report only; the lead applies the findings.
+Without `send-findings-to`, report only; the lead applies the findings, and takes one on a pushed
+commit message to the user.
 
 ## Reporting
 

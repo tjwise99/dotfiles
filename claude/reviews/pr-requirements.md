@@ -74,8 +74,9 @@ the system to do that no item makes binding? Name it.
 
 **No attribution, at the requirements stage.** An item, commit message or PR comment on the branch
 that quotes the user (a quotation, or a decision ascribed to a person; a need worded in the user's
-terms is neither) is a finding: it states the decision as a decision (CLAUDE.md § Writing). On a
-PR the documentation-discipline reviewer holds this.
+terms is neither) is a finding: it states the decision as a decision (CLAUDE.md § Writing). One on
+a pushed commit message goes to the lead for the user, never to a fixer: no fixer rewrites pushed
+history. On a PR the documentation-discipline reviewer holds this.
 
 **Plainness, at both stages.** Each need states the plain want in the user's terms, each item reads
 in one pass, and no condition, bound or scope is stated above the tier it limits or restated by an

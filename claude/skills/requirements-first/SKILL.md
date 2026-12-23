@@ -109,10 +109,12 @@ report: <path, unless the harness assigns a deliverable>
 ```
 
 The writer resolves the findings; a standards breach is ruled only on how it is fixed, never whether,
-and only the user may waive one. The items return to the same reviewer for **one** full re-read only
+and only the user may waive one. A finding on a pushed commit message goes to the user, since no
+fixer rewrites pushed history. The items return to the same reviewer for **one** full re-read only
 when a finding changed what an item obliges. There is no third round. Post the findings and how each
-was resolved on the PR, as decisions, with no quote and no attribution; where no PR is open (nothing was added or altered), write them into the
-record (§6), which `/implement` carries into the body of the PR it opens.
+was resolved on the PR, as decisions, with no quote and no attribution; where no PR is open (nothing
+was added or altered), write them into the record (§6), which `/implement` carries into the body of
+the PR it opens.
 
 **Then the user reads the reviewed items**: a misread need is caught on sight, before anything is
 accepted. Each correction goes to the writer, quoted. A corrected item, with its parent and its
