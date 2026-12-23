@@ -189,11 +189,11 @@ async function tick($: EngineInterface) {
   await suggest($, team, now)
 }
 
-// Close a teammate idle too long; recycle one too full or too old. The lead decides; nothing is closed here.
+// Close a teammate idle too long; suggest recycling one too full or too old.
 async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
   if (mainRunning) return
   const minutes = (ms: number) => Math.floor(ms / 60_000)
-  const close: [Mate, string][] = []
+  const close: [Mate, string, string][] = []
   const recycle: [Mate, string][] = []
   for (const a of team.filter(isLive)) {
     const mate = mates.get(a.id)
@@ -201,7 +201,7 @@ async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
     const name = a.name ?? a.id
     const idle = a.status === 'idle' && mate.idleSince !== undefined && !moving(a.id) ? now - mate.idleSince : 0
     if (idle >= closeAfterMs) {
-      if (!mate.closeSent) close.push([mate, `${name} (idle ${minutes(idle)} min)`])
+      if (!mate.closeSent) close.push([mate, `${name} (idle ${minutes(idle)} min)`, a.id])
       continue
     }
     const why = [
@@ -211,9 +211,17 @@ async function suggest($: EngineInterface, team: AgentInfo[], now: number) {
     if (why.length && !mate.recycleSent) recycle.push([mate, `${name} (${why.join('; ')})`])
   }
   if (!recycle.length && !close.length) return
+  const closed: string[] = []
+  const refused: string[] = []
+  for (const [, label, id] of close) {
+    const stopped = await $.tool.call({ tool: 'TaskStop', task_id: id }).then(r => r.deny === undefined, () => false)
+    log($, stopped ? 'CLOSE' : 'CLOSE-REFUSED', id)
+    ;(stopped ? closed : refused).push(label)
+  }
   const text = [
     ...(recycle.length ? [`Suggest recycling ${recycle.map(r => r[1]).join(', ')}: not now and never mid-task; at its next convenient break point, when it finishes its current step and reports or goes idle, replace each with a fresh teammate, then close the old one with TaskStop(<name>), never by messaging it.`] : []),
-    ...(close.length ? [`Suggest closing ${close.map(c => c[1]).join(', ')}: close each with TaskStop(<name>), never by messaging it.`] : []),
+    ...(closed.length ? [`Closed ${closed.join(', ')}.`] : []),
+    ...(refused.length ? [`Suggest closing ${refused.join(', ')}: close each with TaskStop(<name>), never by messaging it.`] : []),
   ].join(' ')
   log($, 'SUGGEST', text)
   const r = await $.prompt.submit({ text: `team-watch: ${text}` })

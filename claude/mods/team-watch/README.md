@@ -11,12 +11,13 @@ harness behaviour that makes a lead either deaf to its team or flooded by it.
 | A teammate that stops, fails or is killed without reporting is never surfaced | When nothing in the team is moving, sends the lead one line naming every teammate that stopped without telling anyone, and recommends setting a watchdog (run-watchdog skill) |
 | A long wait gives the lead no signal | After 10 min with no team activity, sends the lead one line naming what is outstanding and recommends setting a watchdog (run-watchdog skill) |
 | A teammate's context and age grow with no limit the lead can see | Suggests recycling a teammate (replace it with a fresh one, then close the old) once its context reaches 250k or its life reaches 120 min; once per teammate life |
-| An idle teammate stays open until someone closes it, and a stray message makes it reread its whole context | Suggests closing a teammate idle and not moving for 30 min; once per idle spell, and instead of recycling it |
+| An idle teammate stays open until someone closes it, and a stray message makes it reread its whole context | Closes a teammate idle and not moving for 30 min with TaskStop and tells the lead in one line, instead of recycling it. A teammate it is refused permission to close is suggested for closing, once per idle spell |
 
-Suggestions are sent only while the lead's own turn is not running, and every candidate of one tick
-goes in one line. Context is the prompt size of the teammate's latest model call; its life starts at
-its first turn under its agent id, so a respawn starts a new one. team-watch suggests; the lead decides
-and closes.
+Closing and suggestions happen only while the lead's own turn is not running, and every candidate of
+one tick goes in one line. Context is the prompt size of the teammate's latest model call; its life
+starts at its first turn under its agent id, so a respawn starts a new one. team-watch closes an idle
+teammate itself; recycling stays a suggestion, and the lead decides it. A closed teammate keeps its
+transcript, and a message to its name starts it again.
 
 "Moving" means a teammate mid-turn, a teammate waiting on its own background command, a completion
 notice not yet picked up, or a message sent to a teammate that has not started its turn. A teammate

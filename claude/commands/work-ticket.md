@@ -32,10 +32,10 @@ Run the **`requirements-first`** skill with the ticket and the discovery brief, 
 about what the product must do it resolves. The main thread draws out the user's needs as their
 systems engineer, a spawned `systems-requirements-engineer` writes the need, requirement and
 verification items they call for on the ticket's branch, an independent requirements review reads
-them, and the user accepts them, ending in an **accepted requirements record** (WisewareOrg
-PROCESS.md ORD-2 for needs and requirements; for verification items, the decision
-`requirements-first` records). A ticket that adds or alters no item ends this step with that stated
-and accepted.
+them, and only then does the user read and accept them, ending in an **accepted requirements
+record** (WisewareOrg PROCESS.md ORD-2 for needs and requirements; for verification items, the
+decision `requirements-first` records). A ticket that adds or alters no item ends this step with
+that stated and accepted.
 Where the ticket links a record `requirements-first` already accepted, confirm the discovery brief
 leaves it standing; it is not reopened.
 

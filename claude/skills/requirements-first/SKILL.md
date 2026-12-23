@@ -4,10 +4,11 @@ description: >-
   The requirements step: step 2 of /work-ticket, between /discover and design-first, and the first
   step of design-first on its own. The main thread is the user's systems engineer: it draws out and
   distills their needs, a spawned systems-requirements-engineer writes the need, requirement and
-  verification items they call for, an independent requirements review reads them, and the user
-  accepts them before anything is designed (WisewareOrg PROCESS.md ORD-2 for needs and requirements;
-  for verification items, the decision recorded here). A change that adds or alters no item ends
-  here with that stated and accepted. Hands design-first an accepted requirements record.
+  verification items they call for, an independent requirements review reads them, and only then
+  does the user read and accept them, before anything is designed (WisewareOrg PROCESS.md ORD-2
+  for needs and requirements; for verification items, the decision recorded here). A change that
+  adds or alters no item ends here with that stated and accepted. Hands design-first an accepted
+  requirements record.
 ---
 
 # Requirements first
@@ -84,10 +85,11 @@ Delegation).
 
 ## 4. Review the items
 
-**The user reads the items first**: a misread need is caught on sight, and no reviewer sharing the
-premises can. Each correction goes to the writer, quoted.
+**The review comes before the user reads**, so the user is never the first reader of a draft (the
+user's ruling: "requirement review before it comes to me"). This step's order is its own;
+`design-first` §6 keeps the user's read first.
 
-Then, in a WisewareOrg repository, a **requirements review** by a fresh
+In a WisewareOrg repository, a **requirements review** by a fresh
 `systems-requirements-engineer` that wrote none of them (REV-1). The spawn prompt is the mandate path
 and its inputs, nothing else:
 
@@ -109,6 +111,11 @@ and only the user may waive one. The items return to the same reviewer for **one
 when a finding changed what an item obliges. There is no third round. Post the findings and how each
 was resolved on the PR; where no PR is open (nothing was added or altered), write them into the
 record (§6), which `/implement` carries into the body of the PR it opens.
+
+**Then the user reads the reviewed items**: a misread need is caught on sight, before anything is
+accepted. Each correction goes to the writer, quoted. A corrected item, with its parent and its
+children, goes back to the same reviewer before the user reads it again; that re-review counts
+against neither the review's one re-read nor its no-third-round limit.
 
 ## 5. Accept
 

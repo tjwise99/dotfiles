@@ -40,8 +40,8 @@ a manual discipline.
   `requirements-first`, before anything is designed against it (WisewareOrg PROCESS.md ORD-2 for
   needs and requirements; for verification items, the decision `requirements-first` records).
 - **A brief carries the inputs, the scope and the user's rulings — never the delegate's method.**
-  Read the delegate's definition first and cut anything that restates or bends it. A ruling or
-  correction goes in quoted from the user; restated as an instruction on the work, it becomes method.
+  Read the delegate's definition first and cut anything that restates or bends it. The user's ruling
+  or correction goes in quoted; restated as an instruction on the work, it becomes method.
 - **A deliverable is a file the agent wrote with the Write tool, not its reply** — a file survives
   compaction and can be checked. Confirm it with `ls` and `grep`, never the agent's own status.
 - **A reviewer gets its mandate file (`~/.claude/reviews/`) and its inputs; an ad hoc review gets the

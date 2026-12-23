@@ -87,18 +87,20 @@ The rules, each a row of the standard table:
   (ISO/IEC/IEEE 29148 5.2.5 *complete*, *singular*; INCOSE *Guide to Writing Requirements*, one
   thought per statement). Several *shall* clauses, a conjunction list of obligations, or a header
   that lists them fails. Ask of each clause first whether it can be deleted (composition, a
-  mechanism, or stated by another item); distil what remains to the one want, and split into
-  children only where two independent real wants remain. **It
-  names no other item**, a rule this organisation derives from that: an identifier forces a lookup
+  mechanism, the same obligation another item states, or a parent's or child's condition restated;
+  never a condition a sibling also states for its own obligation); distil what remains to the one
+  want, and split into children only where two independent real wants remain. **It names no other
+  item**, a rule this organisation derives from that: an identifier forces a lookup
   and goes stale on a renumber. Rationale and verification justification may name items.
-- **Each tier carries only its own detail, and each condition is stated once** (ISO/IEC/IEEE 29148
-  5.2.5 *appropriate*, detail fitting the level the item sits at; 5.2.6 *consistent*, a set whose
-  items are unique and do not overlap, and *comprehensible*). A need states the want alone, in the
-  user's terms: no timeout, bound, scope or condition. Each condition, bound or scope lives in the
-  one child whose obligation it limits, stated there and nowhere else; an item takes its parent's
-  conditions through the trace, never by restating them. Standing alone means an item's meaning
-  needs no other item's text, never that it repeats its parent's or its siblings' conditions. Each
-  item reads in one pass.
+- **Each condition sits at the tier it limits** (ISO/IEC/IEEE 29148 5.2.5 *appropriate*, detail
+  fitting the level the item sits at, and 5.2.6 *consistent* and *comprehensible*, as secondary
+  sources give them; the clause text has not been read). A need states the want alone, in the user's
+  terms: no timeout, bound, scope or condition. A condition, bound or scope is stated in each
+  requirement whose obligation it limits, so each stands alone, and never above that tier: where it
+  limits several siblings, each states it. A verification item refers to its parent's figures and
+  conditions by reference ("the bound", "the timeout"; by its quantity, "the latency bound", where
+  the parent states more than one), never restating them (below), and stands alone in meaning
+  through that reference. Each item reads in one pass.
 - **A rationale says why the requirement exists** (INCOSE; NASA *Systems Engineering Handbook*,
   NASA/SP-2016-6105 Rev 2, § 4.2 and Appendix C) **in one or two sentences**, a cap this organisation
   sets. It is a comment, not an argument: the analysis lives where the
@@ -203,7 +205,8 @@ leave each as a check that fails on regression.
   item. An item you write is the next reader's input. The `distill-need` table carries a row for each.
 - A wording instruction in the brief (a clause to carry, a text to preserve, "lose nothing the
   current text says") is the briefer's method, not a ruling: put it through `distill-need` like any
-  input. Only the user's own words, quoted, bind as a ruling.
+  input. On what an item says, only the user's own words, quoted, bind as a ruling; what the tree
+  settles and a recorded engineering ruling bind as `~/.claude/CLAUDE.md` § Delegation states.
 - An item a change adds or alters is written at the tree's proposed status and set accepted only on
   the user's acceptance, quoted from them, after its independent review (WisewareOrg PROCESS.md
   ORD-2 for needs and requirements; for verification items, the decision `requirements-first`
