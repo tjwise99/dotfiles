@@ -22,8 +22,9 @@ minor forks to the typed engineering agent.
 **Requirements come before the design, the design before the plan, and the ticket before code.** No
 accepted requirements record, no design: on its own, run `requirements-first` first. The design is
 written from the needs, requirements and verification items the user accepted (WisewareOrg
-PROCESS.md ORD-1, ORD-2), and its output is an approved design. A ticket or plan is written *from*
-that design, never in place of it.
+PROCESS.md ORD-1, and ORD-2 for needs and requirements; for verification items, the decision
+`requirements-first` records), and its output is an approved design. A ticket or plan is written
+*from* that design, never in place of it.
 
 **Every decision that is the user's is asked the moment it surfaces**: scope, anything irreversible,
 a bound the tree already sets, whatever the engineering agent cannot settle from the tree. One
@@ -34,7 +35,8 @@ designed or built. When unsure whether a fork is minor, it is not.
 
 **A requirements question** (what the product must do, how success is judged, a bound it must meet, a
 verification item the cases need) goes back to `requirements-first`; nothing that depends on it is
-designed until the item is accepted (ORD-2, ORD-3).
+designed until the item is accepted (ORD-2 for needs and requirements, and for verification items
+the decision `requirements-first` records; ORD-3).
 
 **A minor fork** (naming, where a helper lives, a design document's wording) goes to the typed
 engineering agent for its topic, spawned with the request, the user's rulings and the premises that
@@ -93,14 +95,16 @@ to a file in the session's plans directory.
   flow; every change to shared code and its effect on that code's other consumers; the boundary and
   config shapes; and a commit order that keeps every commit building. One design for the whole change:
   software designed piece by piece sprawls.
-- **The test design** is written by a spawned `testing-architect` from the accepted verification
-  items and the settled software design's interfaces, which it serves, never the reverse: every
-  accepted verification item lands in the case list, and the cases for each part of the design are
-  derived from the design (WisewareOrg PROCESS.md TST-9). It lays out the suite structure, shared fixtures and helpers, table shapes,
-  the smallest level each behaviour is tested at, **each cluster's shared setup, designed to §"Shared
-  setup" in `testing-architect.md`**, and **the case list: every test case, each naming the contract
-  it proves**. The case list is the whole suite; a test not on it is not written. One design
-  for the whole suite.
+- **The test design** is written by a spawned `testing-architect` from the verification items the
+  accepted requirements record lists and the settled software design's interfaces, which it serves,
+  never the reverse: every verification item the change adds or alters, or whose test it writes,
+  lands in the case list, and the cases for each part of the design are derived from the design
+  (WisewareOrg PROCESS.md TST-9).
+  It lays out the suite structure, shared fixtures and helpers, table shapes, the smallest level each
+  behaviour is tested at, **each cluster's shared setup, designed to §"Shared setup" in
+  `testing-architect.md`**, and **the case list: every test case, each naming the contract it
+  proves**. The case list is the whole suite; a test not on it is not written. One design for the
+  whole suite.
 
 ## 4. The user's design preferences
 
@@ -182,6 +186,6 @@ directory: the rulings, followed by an index of the accepted requirements record
   that meets the [ADR template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md)'s
   bar becomes an ADR in the repo that owns it, in a WisewareOrg repository.
 
-**Nothing but the accepted requirements is committed, and nothing built, before the design is
+**Nothing but the requirement commits is committed, and nothing built, before the design is
 approved.** A design question that surfaces mid-build means this skill was skipped: stop the build and
 come back here. A requirements question at any step goes back to `requirements-first`.

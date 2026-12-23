@@ -9,8 +9,8 @@ Input: issue number **`$ARGUMENTS`**.
 
 **Scope: step 1 of `/work-ticket`, on a ticket that exists.** It takes stock of what the ticket
 touches and proves the premises it rests on; it writes no requirement and does not design, plan,
-branch or write code. If the
-input is prose rather than an issue number, stop and run `/design-first` instead.
+branch or write code. If the input is prose rather than an issue number, stop and run
+`/design-first` instead.
 
 **Runs in orchestrator mode** (`/discover` turns it on): slice the work, brief the agents, synthesize
 what returns; never open files yourself.
@@ -89,9 +89,8 @@ runs.
 **A failed premise is the only question discovery puts to the user.** Every other open decision, minor
 fork and user-level fork alike, goes into the brief as open, with its options and tradeoffs: none is
 asked, ruled or sent to an engineering agent here. `requirements-first` and `design-first` resolve
-them. Then stop. Every
-downstream step inherits the rule: **anything not settled by an answered decision is escalated,
-never invented.**
+them. Then stop. Every downstream step inherits the rule: **anything not settled by an answered
+decision is escalated, never invented.**
 
 The deliverable is the surface map, the premise verdicts and the open-decisions list: the brief
 `requirements-first`, `design-first` and `/plan` consume.

@@ -1,6 +1,6 @@
 ---
 description: Turn an approved design into a scoped, approved plan — work-items, implementation shape, test-writer/code-monkey pairing, PR ownership and how review runs — checked by paired completeness and overbuild reads, then gated by plan-mode approval before any code. Designs nothing.
-argument-hint: <issue-number | task description>  (run /discover and design-first first)
+argument-hint: <issue-number | task description>  (run /discover, requirements-first and design-first first)
 ---
 
 # Plan
@@ -16,9 +16,11 @@ approval only after the paired completeness and overbuild reads (§4).
 ## 1. Ground the plan
 
 - **No approved design file, no plan.** Stop and run `design-first`.
-- **Nothing is planned against an item that is not accepted.** A work-item that would add or alter a
-  need, requirement or verification item beyond the accepted requirements record goes back to
-  `requirements-first`, and the plan waits on it (WisewareOrg PROCESS.md ORD-2, ORD-3).
+- **Nothing is planned against an item the change adds or alters before it is accepted.** A
+  work-item that would add or alter a need, requirement or verification item beyond the accepted
+  requirements record goes back to `requirements-first`, and the plan waits on it (WisewareOrg
+  PROCESS.md ORD-2 for needs and requirements, and for verification items the decision
+  `requirements-first` records; ORD-3).
 - **Every premise is proven first.** The discovery brief carries a verdict for each premise. If one is
   missing or shaky, send it back to `/discover` for its experiment; if one failed, the ticket is a
   close-or-rescope call for the user.

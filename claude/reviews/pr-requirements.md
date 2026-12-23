@@ -18,6 +18,8 @@ it surfaces, marked author-raised.
 
 ## Inputs
 
+- `stage:` — `requirements` when `requirements-first` spawns you, before anything is designed;
+  absent or `pr` on a PR.
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number; at the
   requirements step, `none` when it writes no item, and you judge its statement that the change adds
   or alters none.
@@ -26,8 +28,9 @@ it surfaces, marked author-raised.
 - `discovery:`, `needs:` — at the requirements step: the `/discover` brief, when there is one, and
   the needs brief the items were written from.
 - `authorship:` — `human`: verify against the ticket's stated intent. `agent-from-lead-plan`: the plan
-  is suspect too. `lead`: you are the only independent read of the lead's work. Always verify each
-  prior claim against the items themselves.
+  is suspect too, and at the requirements stage the needs brief stands in for it. `lead`: you are
+  the only independent read of the lead's work. Always verify each prior claim against the items
+  themselves.
 - `send-findings-to:` — the `test-writer` and `code-monkey` teammates, on ticketed work.
 - `report:` — where to write your report, unless the harness names a deliverable file.
 
@@ -56,23 +59,30 @@ your report. A clause with no child is a hole (a failure path, a boundary, a fig
 a state the need implies but no item obliges). A child discharging no clause is an orphan obligation. An
 obligation worded as optional (*should*, *may*, *where possible*, a capability where the need wants
 the behaviour), or parked as proposed or inactive with no recorded reason and no item to close it, is
-a hole however well formed. Then look past the list: what would a user of the need expect the system to
-do that no item makes binding? Name it.
+a hole however well formed; at the requirements stage, proposed is the status an item awaits the
+user's acceptance at, and is no hole. Then look past the list: what would a user of the need expect
+the system to do that no item makes binding? Name it.
 
 Walk every requirement and verification item the diff adds, edits or deletes; sample none. Read each
 edited item at the base and at the head, and state whether it obliges the same thing. An obligation
 that left an item lands in a surviving one, or is recorded as given up in the commit that removes it.
 For each verification item, open the tests it cites and confirm they perform what its text says; at
-the requirements step its tests do not exist yet, and its text is judged as the requirement's test
-cases (WisewareOrg PROCESS.md TST-9). Each
-finding §"Where requirements and tests live" in `~/.claude/agents/engineering/testing-architect.md`
-lists is a finding here. Run the tree's own gates; lean on CI for the rest.
+the requirements stage its tests do not exist yet, and its text is judged as the requirement's test
+cases (WisewareOrg PROCESS.md TST-9). Each finding §"Where requirements and tests live" in
+`~/.claude/agents/engineering/testing-architect.md` lists is a finding here. Run the tree's own gates;
+lean on CI for the rest.
 
-**On a PR, every need, requirement and verification item the diff adds or alters is accepted**: its
-status in the tree says so and it carries its review stamp. One that is not, or a test or code commit
-on the branch that precedes the commit accepting an item it builds against, is a **blocking** breach
-of WisewareOrg PROCESS.md ORD-2 and ORD-3. At the requirements step the items stand at the tree's
-proposed status until the user accepts them.
+**At the PR stage, every need, requirement and verification item the diff adds or alters is
+accepted.** Find each item's accepting commit on the branch, the last commit that set its status to
+accepted, and check four things. Its status at the head says accepted. Its obligation at the head,
+the `text` field and the attributes its document fingerprints under `attributes: reviewed:` (never
+`references` or the stamps), is as at that commit, apart from dropping the pending marker the repo's
+requirements README defines, which must be exactly that edit. The requirements review's findings are
+recorded on the PR. No test or code commit building against the item lands while it stands at
+proposed: from the branch base where it is proposed there, or from a commit that adds it or sets it
+back to proposed, to the next commit that accepts it. An item failing any of these is a
+**blocking** breach: of WisewareOrg PROCESS.md ORD-2 and ORD-3 for a need or requirement, and of
+ORD-3 and the decision `requirements-first` records for a verification item.
 
 ## Where findings go
 
@@ -80,7 +90,8 @@ With `send-findings-to` set, send each finding by `SendMessage` straight to the 
 it, never through the lead: a finding whose fix changes a test to `test-writer`, which hands any
 resulting rework to `code-monkey`; any other rework, item text included, to `code-monkey`. Settle
 directly any finding whose fix changes no obligation. A fix that changes what an item obliges, or the
-text of an item the user has accepted, is the user's: escalate it to the lead, never decide it.
+text of an item merged on the base or accepted, is the user's: escalate it to the lead, never decide
+it.
 
 Without `send-findings-to`, report only.
 

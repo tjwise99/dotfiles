@@ -5,9 +5,9 @@ description: >-
   step of design-first on its own. The main thread is the user's systems engineer: it draws out and
   distills their needs, a spawned systems-requirements-engineer writes the need, requirement and
   verification items they call for, an independent requirements review reads them, and the user
-  accepts them before anything is designed (WisewareOrg PROCESS.md ORD-2). A change that adds or
-  alters no item ends here with that stated and accepted. Hands design-first an accepted
-  requirements record.
+  accepts them before anything is designed (WisewareOrg PROCESS.md ORD-2 for needs and requirements;
+  for verification items, the decision recorded here). A change that adds or alters no item ends
+  here with that stated and accepted. Hands design-first an accepted requirements record.
 ---
 
 # Requirements first
@@ -19,7 +19,11 @@ to `design-first`.
 **What will be built is stated and accepted before it is designed.** The needs and requirements a
 change adds or alters are reviewed and accepted before design or code proceeds against them, and an
 item is accepted when its status in the tree says so and it carries the record of its review
-(WisewareOrg PROCESS.md ORD-2). The verification items written here are each requirement's test
+(WisewareOrg PROCESS.md ORD-2). **Verification items are written and accepted here too, before
+design**: the user's recorded decision, beyond ORD-2's minimum, which names needs and requirements.
+It reads the tree as PROCESS.md defines it: three levels, each traced to the one above (REQ-2), the
+third being verification items, the test cases that show a requirement is met (Terms); the user
+accepts the chain whole. Each is the requirement's test
 cases, derived from it before the code (TST-9). A change to behaviour a requirement states changes
 the requirement here, first (ORD-3).
 
@@ -46,10 +50,21 @@ ruling, the recon or discovery files, and the documents that already decide anyt
 
 ## 3. Write the items
 
-Spawn `systems-requirements-engineer` with the needs brief's path and the tree. It reads the tree
-against the needs and writes what they call for, need to requirement to verification item, each
-traced to its parent, at the tree's proposed status. Its halts and questions come back to you: answer
-what the brief settles, and take a need it returns for confirmation to the user.
+**Settle first where acceptance can be recorded.**
+
+- **A WisewareOrg repository whose tree has a status field**: the rest of this step runs as written.
+- **A WisewareOrg repository with no tree, or a tree with no status field**, cannot record acceptance
+  as ORD-2 states. That shortfall is a defect against the plan (PLN-1): take it to the user before
+  anything is written.
+- **Outside WisewareOrg**: items go in the tree the repo keeps, and the user's read in §4 is their
+  review, since the review mandate applies only in WisewareOrg. With no tree, nothing is written: the
+  needs brief the user accepts in §5 is the record.
+
+Spawn `systems-requirements-engineer` **as a named teammate**, with the needs brief's path and the
+tree. It stays alive through §5: corrections, findings and the status change all go to it. It reads
+the tree against the needs and writes what they call for, need to requirement to verification item,
+each traced to its parent, at the tree's proposed status. Its halts and questions come back to you:
+answer what the brief settles, and take a need it returns for confirmation to the user.
 
 - **Where the items go.** On the ticket's branch, cut from the base the discovery brief names, as its
   first commits; push it and open the PR, so the review is recorded on the change (REV-3). On its own
@@ -57,20 +72,24 @@ what the brief settles, and take a need it returns for confirmation to the user.
 - **Where nothing is added or altered**, it states so with the accepted items that already oblige the
   change, or why the change obliges nothing the product does. That statement goes through §4 and §5
   in place of items.
-- **No tree, or a tree with no status field**, cannot record acceptance as ORD-2 states. In a
-  WisewareOrg repository that shortfall is a defect against the plan (PLN-1): take it to the user
-  before any item is written. Elsewhere the needs brief the user accepts is the record.
+- **Items the change builds against without altering** are listed with their status. ORD-2 binds only
+  the items a change adds or alters, so one not accepted does not stop this change; it is the tree's
+  shortfall against the plan (PLN-1). An open `bug` issue recording that shortfall (DEF-1) answers
+  it; look for one first. Otherwise take it to the user, with the options: accept it in this step as
+  an added item would be, or file that issue, which answers it for later tickets.
 
 ## 4. Review the items
 
 **The user reads the items first**: a misread need is caught on sight, and no reviewer sharing the
-premises can. Each correction goes back to the writer.
+premises can. Each correction goes to the writer.
 
-Then a **requirements review** by a fresh `systems-requirements-engineer` that wrote none of them
-(REV-1). The spawn prompt is the mandate path and its inputs, nothing else:
+Then, in a WisewareOrg repository, a **requirements review** by a fresh
+`systems-requirements-engineer` that wrote none of them (REV-1). The spawn prompt is the mandate path
+and its inputs, nothing else:
 
 ```
 mandate: /home/<you>/.claude/reviews/pr-requirements.md
+stage: requirements
 diff: origin/<base>...HEAD   (in <repo path>), or none
 ticket: <issue number or task text>
 discovery: <path to the /discover brief, inside /work-ticket>
@@ -82,24 +101,31 @@ report: <path, unless the harness assigns a deliverable>
 The writer resolves the findings; a standards breach is ruled only on how it is fixed, never whether,
 and only the user may waive one. The items return to the same reviewer for **one** full re-read only
 when a finding changed what an item obliges. There is no third round. Post the findings and how each
-was resolved on the PR.
+was resolved on the PR; where no PR is open (nothing was added or altered), write them into the
+record (§6), which `/implement` carries into the body of the PR it opens.
 
 ## 5. Accept
 
 The user accepts the items, or the statement that none is added or altered, in their own words. The
 writer then sets each item's status to accepted, re-reads it against its parent and restamps it
-(`doorstop-tree`), and commits and pushes. An item is accepted only when both are in the tree.
+(`doorstop-tree`), and commits and pushes: that commit is the item's **accepting commit**. An item is
+accepted when its status says so, its `text` and fingerprinted attributes are those of its
+accepting commit apart from dropping its pending marker once its test exists (`doorstop-tree`), and
+the review's findings are on the change (ORD-2's record of its review).
 
-An accepted item that has to change comes back here, from any later step: it is changed, reviewed and
-accepted again before any test case, test or code that depends on it moves (ORD-3).
+An accepted item that has to change comes back here, from any later step: the commit that changes it
+sets its status back to proposed, and it is reviewed and accepted again before any test case, test or
+code that depends on it moves (ORD-3).
 
 ## 6. Hand off
 
 Write the **accepted requirements record** to the session's plans directory: the user's acceptance in
-their words; each accepted item by UID with the commit that accepted it, or the accepted statement;
-the branch and PR; and an index of the needs brief and the review report, by path.
+their words; each accepted item by UID with its accepting commit, or the accepted statement with its
+review findings; the items built against and the user's answer on any not accepted; the branch and
+PR; and an index of the needs brief and the review report, by path.
 
 - **Inside `/work-ticket`**: hand the record to `design-first`.
 - **On its own**: hand it to `design-first`, which designs from it.
 
-**Nothing is designed, planned or built against an item before it is accepted.**
+**Nothing is designed, planned or built against an item the change adds or alters before it is
+accepted.**

@@ -155,10 +155,10 @@ spawn nothing else and relay nothing.
   stated, the ticket, the diff and the plan; it rules from the tree and tells the fixer and the raising
   reviewer directly, and the ruling is recorded in the plan file per `/plan` §5, or in the reviewer's
   report on a one-off session. A standards breach is ruled only on how it is fixed, never whether;
-  only the user may waive one. The text of an accepted
-  requirement or verification item never changes in the loop: a test that disagrees with one is fixed
-  to it, and a case for changing the item goes in the readiness digest, and from there through
-  `requirements-first` before any test or code moves (WisewareOrg PROCESS.md ORD-3).
+  only the user may waive one. The text of a merged or accepted requirement or verification item
+  never changes in the loop: a test that disagrees with one is fixed to it, and a case for changing
+  the item goes in the readiness digest, and from there through `requirements-first` before any test
+  or code moves (WisewareOrg PROCESS.md ORD-3).
 - **A recurring class.** A finding whose class is likely to recur also names the tool that would catch
   it automatically (a linter rule, a formatter, a gate) in the reviewer's report, for the user to
   ticket or take in scope.
@@ -170,7 +170,8 @@ spawn nothing else and relay nothing.
   the digest. Keep a running digest from the report files on the shared task list, for the user to
   read when they choose.
 - **The readiness digest** carries the content reviewer's two final verdicts word for word, any *send
-  back* that was reworked, and any case for changing an accepted requirement or verification item.
+  back* that was reworked, and any case for changing a merged or accepted requirement or verification
+  item.
 
 ### One-off session: you apply the findings
 

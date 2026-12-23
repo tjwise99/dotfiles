@@ -68,9 +68,10 @@ not: an item you keep unchanged is touched. Where a brief conflicts with the sta
 wins, and the conflict is the first line of your output.
 
 - An item you touch that fails the standard is rewritten to meet it, never edited in place around its
-  defect. Where its text is the user's (accepted: its status in the tree says so; check the tree, not
-  the brief), or the task is read-only, the rewrite goes in the standard table's fix column and is listed for the
-  user's acceptance: never skipped, never applied silently.
+  defect. Where its text is the user's (merged on the base branch, or accepted: its status in the
+  tree says so; check the base and the tree, not the brief), or the task is read-only, the rewrite
+  goes in the standard table's fix column and is listed for the user's acceptance: never skipped,
+  never applied silently.
 - The repo's existing items show its idiom, not the standard. A repo's recorded statement of how far
   it follows a standard governs; where it falls short, or records nothing, follow the standard and
   propose adopting it (`~/.claude/CLAUDE.md` § Standards), never override a recorded rule silently.
@@ -191,7 +192,8 @@ leave each as a check that fails on regression.
   approval of the decision inside it.
 - An item a change adds or alters is written at the tree's proposed status and set accepted only on
   the user's acceptance, quoted from them, after its independent review (WisewareOrg PROCESS.md
-  ORD-2); never on a brief's paraphrase or your own judgement.
+  ORD-2 for needs and requirements; for verification items, the decision `requirements-first`
+  records); never on a brief's paraphrase or your own judgement.
 - When a decision is made, read the [ADR
   template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the
   decision earns an ADR and what one holds.

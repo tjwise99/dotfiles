@@ -42,12 +42,15 @@ A finding that rests on a standard cites it by name and clause from `~/.claude/s
    `~/.claude/agents/engineering/testing-architect.md`: each finding it lists for a design is a
    **shared-setup defect**. Each case §"Test plumbing" in the same file names is a **test of test
    code**.
-5. **Requirements first.** Behaviour the design gives the product that no accepted requirement or
-   stated contract calls for, or that needs an obligation the accepted requirements lack, is a
-   finding: the missing obligation is a requirements question for `requirements-first`, never settled
-   in the design (WisewareOrg PROCESS.md ORD-2). So is a test design that leaves an accepted
-   verification item out of its case list, or that adds a case for a requirement's range, boundary or
-   off-nominal condition that no accepted verification item states (TST-9).
+5. **Requirements first.** The accepted requirements record lists the items the change adds or
+   alters, each accepted, and the items it only builds against, at the status it gives them. Behaviour
+   the design gives the product that no item in the record or stated contract calls for, or that
+   needs an obligation the record lacks, is a finding: the missing obligation is a requirements
+   question for `requirements-first`, never settled in the design (WisewareOrg PROCESS.md ORD-2). So
+   is a test design that leaves out of its case list a verification item the change adds or alters,
+   or one it only builds against whose test this change writes, or that adds a case for a
+   requirement's range, boundary or off-nominal condition that no verification item in the tree
+   states (TST-9).
 6. **Where the stack has more than one side, read only yours**; the rest is `pair`'s.
 
 **Later round.** A revised design comes back at most once (`design-first` §6). Re-read all of it,

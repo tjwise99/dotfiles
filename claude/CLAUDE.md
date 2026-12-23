@@ -37,7 +37,8 @@ a manual discipline.
   never as a ticket comment; scope, anything irreversible, a bound the tree sets, and what the agent
   cannot settle go to the user, one question at a time with a lean. The text of a need, requirement
   or verification item a change adds or alters is never a minor fork: the user accepts it at
-  `requirements-first`, before anything is designed against it (WisewareOrg PROCESS.md ORD-2).
+  `requirements-first`, before anything is designed against it (WisewareOrg PROCESS.md ORD-2 for
+  needs and requirements; for verification items, the decision `requirements-first` records).
 - **A brief carries the inputs, the scope and the user's rulings — never the delegate's method.**
   Read the delegate's definition first and cut anything that restates or bends it.
 - **A deliverable is a file the agent wrote with the Write tool, not its reply** — a file survives
@@ -174,10 +175,11 @@ symlink, so write the `readlink -f` path.
   suspect, read each item against its parent and run `doorstop review`/`clear` in the same change.
   Never bare `doorstop`. A repo doc calling restamping a human act means a deliberate read, not one
   the user performs.
-- **An accepted requirement or verification item's text is the user's**, accepted when its status in
-  the tree says so and it carries its review stamp, merged or not (ORD-2). A test that disagrees is
-  fixed to it; a case for changing the item is reported with the finished work, and the change goes
-  through `requirements-first` before the tests and code that depend on it (ORD-3).
+- **A requirement or verification item's text is the user's once it is merged on the base branch or
+  accepted** (its status in the tree says so and it carries the record of its review, ORD-2). A test
+  that disagrees is fixed to it. A case for changing the item goes back to `requirements-first` when
+  it surfaces, and the tests and code that depend on it wait (ORD-3); inside `/pr-ready`'s review
+  loop it goes in the readiness digest instead.
 
 ## Writing
 - **Never a bare `#N`**: write `PR #66`, `#69 tree rebuild`, `SRS026 backend-unreachable state` —

@@ -221,11 +221,15 @@ A gate's whole job is to be right about something else, and when it is wrong it 
 - When a decision is made, read the [ADR
   template](https://github.com/WisewareOrg/.github/blob/main/ADR-TEMPLATE.md): it says whether the
   decision earns an ADR and what one holds.
-- A test design starts from the accepted verification items it discharges: each lands in the case
-  list, and the cases for each part of the design are derived from the design (WisewareOrg PROCESS.md
-  TST-9). A case a requirement's range, boundary or off-nominal condition needs that no accepted
-  verification item states is a missing item: it goes back to whoever briefed you for
-  `requirements-first`, never into the case list in its place (ORD-2).
+- A test design starts from the verification items the accepted requirements record lists. Every
+  item the change adds or alters is accepted, and lands in the case list. An item it only builds
+  against is read at the status the record gives it, and lands in the case list only where this
+  change writes the test that carries it out; its existing tests already prove it (TST-4). The
+  cases for each part of the design are derived from the design (WisewareOrg PROCESS.md TST-9). A
+  case a requirement's range, boundary or off-nominal condition needs that no verification item in
+  the tree states is a missing item: it goes back to whoever briefed you for `requirements-first`,
+  never into the case list in its place (ORD-2 for needs and requirements; for verification items,
+  the decision `requirements-first` records).
 - Hand a test design for new behaviour to `test-writer`, which writes its failing tests before the code
   exists; coverage of existing code and repair go to `test-writer` after the code. Either way, hand off
   the requirement each test encodes and its tier.

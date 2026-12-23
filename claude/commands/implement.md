@@ -14,7 +14,9 @@ exactly the plan.
 
 **No code without the design's software design, and no test without its test design.** If either is
 missing, stop and return to `design-first`; a design is never produced here, per item. **Nothing is
-built against an item that is not accepted** (WisewareOrg PROCESS.md ORD-2).
+built against an item the change adds or alters before it is accepted** (WisewareOrg PROCESS.md
+ORD-2 for needs and requirements; for verification items, the decision `requirements-first`
+records).
 
 ## 1. Shape
 
@@ -95,7 +97,8 @@ until it is accepted again (ORD-3). Unblocked items keep moving.
 ## 5. Run it
 
 - **The PR is open from the start**: `requirements-first` opened it with the accepted items; where it
-  wrote none, push the branch and `gh pr create --base <base>` so CI runs while work continues.
+  wrote none, push the branch and `gh pr create --base <base>` so CI runs while work continues, its
+  body carrying the requirements record's accepted statement and its review findings (REV-3).
 - **The case list bounds the suite.** A test the design does not list is not written: `test-writer`
   halts on it, and `testing-architect` rules whether the design gains the case or an existing one
   covers the need.

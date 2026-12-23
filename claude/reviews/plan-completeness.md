@@ -51,7 +51,8 @@ other way on purpose.
    outside the plan, or is one a ruling restated?
 5. **Check the requirements.** Does any work-item add or alter a need, requirement or verification
    item that the accepted requirements record the design indexes does not hold? It is a hole: it goes
-   back to `requirements-first` before the plan is approved (WisewareOrg PROCESS.md ORD-2). Does the
+   back to `requirements-first` before the plan is approved (WisewareOrg PROCESS.md ORD-2 for needs
+   and requirements; for verification items, the decision `requirements-first` records). Does the
    sheet cite the accepted items by UID, or the accepted statement that none is added or altered?
 6. **Check the pairing and the sheet.** Does every work-item with a test surface name a `test-writer`
    ahead of its `code-monkey`, and does every item without one carry an explicit recorded skip? A
