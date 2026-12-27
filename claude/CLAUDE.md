@@ -119,6 +119,8 @@ symlink, so write the `readlink -f` path.
 - **A reported failure is a request to find why it failed**, in the failing state — not to reach the
   goal another way. A workaround that changes state needs consent.
 - **Never propose size budgets** (line or file estimates). Ask what can be deleted.
+- **Don't end replies with an offer or a "want me to…?" question.** Ask only when you can't continue without
+  my answer. If a read-only check is needed for what I asked, just run it. Otherwise answer and stop.
 
 ## Verification
 - **Never report a step done without running it**, and check that the sentence you write is the claim
