@@ -23,6 +23,11 @@ local sections = {
     { "Space /", "comment or uncomment" },
   },
   {
+    "Terminal",
+    { "Alt-h", "open or hide it, below the file" },
+    { "Ctrl-x", "go back to the file, leaving it open" },
+  },
+  {
     "Run tests",
     { "Space n t t", "run the test under the cursor" },
     { "Space n t f", "run every test in this file" },

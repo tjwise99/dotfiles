@@ -10,6 +10,10 @@ map("n", "<leader>ch", function()
   require("cheatsheet").open()
 end, { desc = "Shortcut cheatsheet" })
 
+-- Terminal
+vim.keymap.del({ "n", "t" }, "<A-i>") -- NvChad's floating terminal
+map("t", "<C-x>", "<C-\\><C-n><C-w>p", { desc = "Go back to the file from the terminal" })
+
 -- LSP
 map("n", "<leader>ca", "<cmd> lua vim.lsp.buf.code_action() <cr>", { desc = "Code action" })
 
