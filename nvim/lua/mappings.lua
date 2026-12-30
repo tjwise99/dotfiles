@@ -6,6 +6,9 @@ local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
+map("n", "<leader>ch", function()
+  require("cheatsheet").open()
+end, { desc = "Shortcut cheatsheet" })
 
 -- LSP
 map("n", "<leader>ca", "<cmd> lua vim.lsp.buf.code_action() <cr>", { desc = "Code action" })
