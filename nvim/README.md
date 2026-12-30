@@ -22,6 +22,9 @@ on this machine and on no other, while `lspconfig.lua` requires it unconditional
 `lua/autocmds.lua` is added, and required from `init.lua`: it opens the file tree on launch, and closes
 it with the last file so one `:q` still exits.
 
+`colorful-winsep.nvim` is added: it outlines the current panel in the colour of Sway's focused border, which
+`lua/plugins/init.lua` copies from `fg` in `theme/palette.toml`.
+
 Removed because no project here uses them, or because they did nothing as configured: the Rust,
 database (dadbod), emoji and dictionary completion, tmux-navigator, prettier.nvim, inline-fold and
 nvim-coverage plugins, the personal snippets, and every Mason tool nothing in the config starts.

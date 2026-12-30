@@ -266,4 +266,22 @@ return {
     lazy = false,
     dependencies = { { "echasnovski/mini.icons", opts = {} } },
   },
+  {
+    -- The line around the current panel, in Sway's focused-border colour.
+    "nvim-zh/colorful-winsep.nvim",
+    lazy = false,
+    opts = {
+      border = "single",
+      highlight = "#EEEEEC",
+      animate = { enabled = false },
+      indicator_for_2wins = { position = "both" },
+    },
+    config = function(_, opts)
+      local border = require "colorful-winsep"
+      border.setup(opts)
+      -- The tree opens without a window event, so the border is not drawn for it otherwise.
+      local events = require("nvim-tree.api").events
+      events.subscribe(events.Event.TreeOpen, vim.schedule_wrap(border.enable))
+    end,
+  },
 }
