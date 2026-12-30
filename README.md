@@ -56,13 +56,13 @@ Two things do not install themselves on first launch:
 
 | Step | Command | Notes |
 | --- | --- | --- |
-| Plugins | `:Lazy restore` | Bootstraps itself; treesitter compiles its 34 parsers on the first start |
-| LSP, formatters, debuggers | `:MasonToolsInstallSync` | 40 tools, and the slowest step by a wide margin |
+| Plugins | `:Lazy restore` | Bootstraps itself; treesitter compiles its 25 parsers on the first start |
+| LSP, formatters, debuggers | `:MasonToolsInstallSync` | 24 tools, and the slowest step by a wide margin |
 
 Mason pulls its tools in over the runtimes Home Manager installs (node, go, python).
 
-The clangd config is upstream's and is left as-is. It only attaches inside a project holding a
-`.clangd-docker` marker, so on a host with no such project it is inert rather than wrong.
+clangd attaches only in a project with a `.clangd-docker` or `.clangd` marker or a compile database,
+including one `wise-ci.toml` names in a build folder.
 
 Glyphs need a Nerd Font. NixOS installs the font; under WSL the
 font belongs to the Windows terminal emulator, so it is not a package this repo can declare.

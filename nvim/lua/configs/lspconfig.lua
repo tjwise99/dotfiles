@@ -10,7 +10,12 @@ local capabilities = vim.tbl_deep_extend("force", nvlsp.capabilities, blink_capa
 vim.lsp.config("*", { capabilities = capabilities })
 
 -- lsps that just use nvim-lspconfig's shipped defaults
-vim.lsp.enable { "html", "cssls", "svelte", "ts_ls", "tailwindcss", "pyright" }
+vim.lsp.enable { "html", "cssls", "svelte", "ts_ls", "pyright", "bashls" }
+
+-- nixd comes from Home Manager, so a host without it goes without.
+if vim.fn.executable "nixd" == 1 then
+  vim.lsp.enable "nixd"
+end
 
 vim.lsp.config("emmet_ls", {
   filetypes = {
@@ -40,6 +45,7 @@ vim.lsp.config("emmet_ls", {
 vim.lsp.enable "emmet_ls"
 
 local c = require "configs.local_lspconfig"
+local wise_ci = require "wise_ci"
 
 -- Use Neovim 0.11+ native LSP API for clangd (avoids conflicts with lspconfig)
 -- Each project with .clangd-docker gets its own clangd instance in the correct Docker container
@@ -51,6 +57,10 @@ vim.lsp.config("clangd", {
     if bufname == "" then return end
     -- Find .clangd-docker walking up from buffer's directory
     local root = vim.fs.root(bufnr, { ".clangd-docker", ".clangd", "compile_commands.json" })
+    local checked = wise_ci.root(bufname)
+    if not root and checked and wise_ci.compile_commands_dir(checked) then
+      root = checked
+    end
     if root then
       on_dir(root)
     end
@@ -60,6 +70,13 @@ vim.lsp.config("clangd", {
   cmd = function(dispatchers, config)
     local docker_script = c.find_clangd_docker_from(config.root_dir or vim.fn.getcwd())
     local cmd_args = docker_script and { docker_script } or { "clangd" }
+    local database = config.root_dir and wise_ci.compile_commands_dir(config.root_dir)
+    if database and not docker_script then
+      table.insert(cmd_args, "--compile-commands-dir=" .. database)
+      -- clangd asks these compilers for their header paths; on NixOS none are in the usual places.
+      local compilers = { "/run/current-system/sw/bin/*", "/nix/store/**", vim.env.HOME .. "/.local/share/mise/**" }
+      table.insert(cmd_args, "--query-driver=" .. table.concat(compilers, ","))
+    end
     local extra_spawn_params = {}
     if config.root_dir then
       extra_spawn_params.env = { CLANGD_DOCKER_CWD = config.root_dir }

@@ -22,11 +22,23 @@ on this machine and on no other, while `lspconfig.lua` requires it unconditional
 `lua/autocmds.lua` is added, and required from `init.lua`: it opens the file tree on launch, and closes
 it with the last file so one `:q` still exits.
 
-`configs/rust-tools.lua` is dead upstream too — nothing requires it, and `rustaceanvim` is what
-actually configures Rust. Kept, so the diff against upstream stays small.
+Removed because no project here uses them, or because they did nothing as configured: the Rust,
+database (dadbod), emoji and dictionary completion, tmux-navigator, prettier.nvim, inline-fold and
+nvim-coverage plugins, the personal snippets, and every Mason tool nothing in the config starts.
+
+Saving formats a file only in a repository [wise-ci](https://github.com/WisewareOrg/wise-ci) checks,
+with the settings of the wise-ci version in that repository's `.venv` (`lua/wise_ci.lua`,
+`lua/configs/conform.lua`). Where none is installed the file is left as typed; `uv sync` installs it.
+Svelte files need the Prettier plugin wise-ci caches when its TypeScript check runs. YAML, Markdown,
+JSON, CSS and HTML are never formatted. shfmt's style is the one setting copied here, since wise-ci keeps it in
+code.
+
+clangd also attaches where a compile database `wise-ci.toml` names has been built.
 
 ## Depends on
 
 Neovim 0.11+, and a `python3` that can build a venv before mason will install its Python tools. Both
 come from Home Manager (WiseOS `home/wise.nix`); the repo README's Neovim section has the
 version-pin reasoning and the two first-launch commands.
+
+Nix code intelligence needs `nixd` on the PATH and is off without it.

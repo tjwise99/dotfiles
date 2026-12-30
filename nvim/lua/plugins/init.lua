@@ -39,11 +39,8 @@ return {
         "cmake",
         "cpp",
         "css",
-        "cue",
         "dockerfile",
         "go",
-        "hcl",
-        "helm",
         "html",
         "javascript",
         "jinja",
@@ -54,15 +51,9 @@ return {
         "markdown",
         "markdown_inline",
         "mermaid",
-        "meson",
-        "ninja",
-        "proto",
+        "nix",
         "python",
-        "rust",
-        "scss",
-        "sql",
         "svelte",
-        "templ",
         "toml",
         "typescript",
         "vim",
@@ -70,41 +61,6 @@ return {
         "yaml",
       },
     },
-  },
-  {
-    "MunifTanjim/prettier.nvim",
-    lazy = false,
-    config = function()
-      require("prettier").setup {
-        bin = "prettierd",
-        cli_options = {
-          html_whitespace_sensitivity = "css",
-        },
-      }
-    end,
-  },
-  {
-    "malbertzard/inline-fold.nvim",
-    opts = {
-      defaultPlaceholder = "…",
-      queries = {
-        html = {
-          { pattern = 'class="([^"]*)"', placeholder = "@" }, -- classes in html
-          { pattern = 'href="(.-)"' }, -- hrefs in html
-          { pattern = 'src="(.-)"' }, -- HTML img src attribute
-        },
-      },
-    },
-    config = function(_, _)
-      vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
-        pattern = { "*.html", "*.js", "*.ts", "*.jsx", "*.tsx", "*.vue", "*.svelte", "*.templ" },
-        callback = function(_)
-          if not require("inline-fold.module").isHidden then
-            vim.cmd "InlineFoldToggle"
-          end
-        end,
-      })
-    end,
   },
 
   -- LSP
@@ -147,25 +103,6 @@ return {
     },
   },
 
-  -- Dad Bod
-  {
-    "kristijanhusak/vim-dadbod-ui",
-    dependencies = {
-      { "tpope/vim-dadbod", lazy = true },
-      { "kristijanhusak/vim-dadbod-completion", ft = { "sql", "mysql", "plsql" }, lazy = true }, -- Optional
-    },
-    cmd = {
-      "DBUI",
-      "DBUIToggle",
-      "DBUIAddConnection",
-      "DBUIFindBuffer",
-    },
-    init = function()
-      -- Your DBUI configuration
-      vim.g.db_ui_use_nerd_fonts = 1
-    end,
-  },
-
   -- Completions
   {
     -- NVChad includes this by default, need to disable it
@@ -188,8 +125,6 @@ return {
           require "configs.luasnip"
         end,
       },
-      "moyiz/blink-emoji.nvim",
-      "Kaiser-Yang/blink-cmp-dictionary",
     },
     opts = function()
       return require("configs.blink").opts
@@ -286,15 +221,6 @@ return {
       require "configs.neotest"
     end,
   },
-  {
-    "andythigpen/nvim-coverage",
-    version = "*",
-    config = function()
-      require("coverage").setup {
-        auto_reload = true,
-      }
-    end,
-  },
 
   -- Languages
   {
@@ -306,28 +232,6 @@ return {
     build = function()
       vim.cmd [[silent! GoInstallDeps]]
     end,
-  },
-  {
-    "rust-lang/rust.vim",
-    ft = "rust",
-    init = function()
-      vim.g.rustfmt_autosave = 1
-      vim.g.rust_clip_command = "clip"
-    end,
-  },
-  {
-    "saecki/crates.nvim",
-    ft = { "rust", "toml" },
-    config = function(_, opts)
-      local crates = require "crates"
-      crates.setup(opts)
-      crates.show()
-    end,
-  },
-  {
-    "mrcjkb/rustaceanvim",
-    version = "^6",
-    lazy = false,
   },
   {
     "NoahTheDuke/vim-just",
@@ -361,9 +265,5 @@ return {
     -- Cannot be lazy loaded because otherwise it won't open
     lazy = false,
     dependencies = { { "echasnovski/mini.icons", opts = {} } },
-  },
-  {
-    "christoomey/vim-tmux-navigator",
-    lazy = false,
   },
 }

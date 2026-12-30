@@ -7,12 +7,6 @@ local map = vim.keymap.set
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
--- TMUX nav
-map("n", "<C-h>", "<cmd> TmuxNavigateLeft <cr>", { desc = "Navigate to left pane in tmux" })
-map("n", "<C-l>", "<cmd> TmuxNavigateRight <cr>", { desc = "Navigate to right pane in tmux" })
-map("n", "<C-j>", "<cmd> TmuxNavigateDown <cr>", { desc = "Navigate to bottom pane in tmux" })
-map("n", "<C-k>", "<cmd> TmuxNavigateUp <cr>", { desc = "Navigate to top pane in tmux" })
-
 -- LSP
 map("n", "<leader>ca", "<cmd> lua vim.lsp.buf.code_action() <cr>", { desc = "Code action" })
 
@@ -61,11 +55,6 @@ map({ "n" }, "<leader>gsy", "<cmd> GoTagAdd yaml <CR>", { desc = "Add YAML struc
 map({ "n" }, "<leader>gcm", "<cmd> GoCmt <CR>", { desc = "Add doc comment" })
 map({ "n" }, "<leader>ger", "<cmd> GoIfErr <CR>", { desc = "Add error handling boilerplate" })
 map({ "n" }, "<leader>gim", "<cmd> GoImpl <CR>", { desc = "Add interface implementation" })
-
--- Rust
-map({ "n" }, "<leader>rcu", function()
-  require("crates").upgrade_all_crates()
-end, { desc = "Upgrade all crates" })
 
 -- DAP Python
 map({ "n" }, "<leader>dpr", function()

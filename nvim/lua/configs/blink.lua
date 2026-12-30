@@ -44,9 +44,6 @@ local opts = {
       "path",
       "snippets",
       "buffer",
-      "dadbod",
-      "emoji",
-      "dictionary",
     },
     providers = {
       lsp = {
@@ -65,26 +62,6 @@ local opts = {
         name = "lazydev",
         module = "lazydev.integrations.blink",
         score_offset = 90,
-      },
-      dadbod = {
-        name = "dadbod",
-        module = "vim_dadbod_completion.blink",
-        enabled = true,
-        score_offset = 100,
-      },
-      emoji = {
-        name = "emoji",
-        module = "blink-emoji",
-        enabled = true,
-        score_offset = 30,
-      },
-      dictionary = {
-        name = "Dict",
-        module = "blink-cmp-dictionary",
-        enabled = true,
-        max_items = 8,
-        min_keyword_length = 3,
-        score_offset = 20,
       },
     },
   },
