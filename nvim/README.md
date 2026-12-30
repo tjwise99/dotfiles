@@ -19,6 +19,9 @@ entries are dropped from `lazy-lock.json` as well.
 but `tools/sync.sh` commits with `git add -A`, so keeping the ignore here would mean the file exists
 on this machine and on no other, while `lspconfig.lua` requires it unconditionally.
 
+`lua/autocmds.lua` is added, and required from `init.lua`: it opens the file tree on launch, and closes
+it with the last file so one `:q` still exits.
+
 `configs/rust-tools.lua` is dead upstream too — nothing requires it, and `rustaceanvim` is what
 actually configures Rust. Kept, so the diff against upstream stays small.
 
