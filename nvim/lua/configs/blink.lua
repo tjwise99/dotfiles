@@ -1,7 +1,7 @@
 local opts = {
   keymap = {
     preset = "enter",
-    ["<CR>"] = { "select_and_accept", "fallback" },
+    ["<CR>"] = { "accept", "fallback" },
     ["<Tab>"] = { "select_next", "fallback" },
     ["<S-Tab>"] = { "select_prev", "fallback" },
     ["<C-Tab>"] = { "snippet_forward", "fallback" },
@@ -18,7 +18,13 @@ local opts = {
     ["<C-k>"] = { "show_signature", "hide_signature", "show_documentation", "hide_documentation", "fallback" },
     ["<C-e>"] = { "hide", "fallback" },
   },
-  fuzzy = { implementation = "rust" },
+  fuzzy = {
+    implementation = "rust",
+    -- The default allows typos, which matches "true" to "k-statefulset".
+    max_typos = function()
+      return 0
+    end,
+  },
   snippets = {
     preset = "luasnip",
   },
