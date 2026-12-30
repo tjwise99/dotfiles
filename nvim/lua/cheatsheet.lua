@@ -3,14 +3,19 @@ local M = {}
 
 local sections = {
   {
+    "Panels (Alt, even while typing)",
+    { "Alt-h j k l", "move left, down, up, right" },
+    { "Alt-n", "show or hide the file tree" },
+    { "Alt-t", "show or hide the terminal" },
+    { "Alt-s", "save" },
+  },
+  {
     "Find and open",
     { "Space f f", "open a file by name" },
     { "Space f w", "search text in the project" },
     { "Space f o", "recently opened files" },
-    { "Ctrl-n", "show or hide the file tree" },
     { "Tab / Shift-Tab", "next / previous open file" },
     { "Space x", "close this file" },
-    { "Ctrl-h / Ctrl-l", "move to the window on the left / right" },
   },
   {
     "Read and change code",
@@ -21,11 +26,6 @@ local sections = {
     { "Space c a", "offer fixes for this problem" },
     { "]d / [d", "next / previous problem" },
     { "Space /", "comment or uncomment" },
-  },
-  {
-    "Terminal",
-    { "Alt-h", "open or hide it, below the file" },
-    { "Ctrl-x", "go back to the file, leaving it open" },
   },
   {
     "Run tests",

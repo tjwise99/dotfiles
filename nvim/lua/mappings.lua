@@ -6,13 +6,41 @@ local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
-map("n", "<leader>ch", function()
+map({ "n", "i", "t" }, "<A-?>", function()
+  vim.cmd.stopinsert()
   require("cheatsheet").open()
 end, { desc = "Shortcut cheatsheet" })
 
--- Terminal
-vim.keymap.del({ "n", "t" }, "<A-i>") -- NvChad's floating terminal
-map("t", "<C-x>", "<C-\\><C-n><C-w>p", { desc = "Go back to the file from the terminal" })
+-- NvChad mappings that duplicate another or the cheatsheet, hide line numbers, or copy the whole file.
+for _, key in ipairs { "<leader>h", "<leader>v", "<leader>e", "<leader>n", "<leader>rn", "<leader>ch", "<C-c>" } do
+  vim.keymap.del("n", key)
+end
+vim.keymap.del({ "n", "t" }, "<A-v>")
+
+-- Panels: Alt, from normal, insert and terminal mode alike. NvChad's Ctrl versions go, since the
+-- shell in a terminal panel needs those keys.
+for _, key in ipairs { "h", "j", "k", "l" } do
+  vim.keymap.del("n", "<C-" .. key .. ">")
+end
+vim.keymap.del("n", "<C-n>")
+vim.keymap.del("n", "<C-s>")
+vim.keymap.del({ "n", "t" }, "<A-h>")
+vim.keymap.del({ "n", "t" }, "<A-i>")
+
+for key, side in pairs { h = "left", j = "below", k = "above", l = "right" } do
+  map({ "n", "i", "t" }, "<A-" .. key .. ">", function()
+    vim.cmd.stopinsert()
+    vim.cmd.wincmd(key)
+    if vim.bo.buftype == "terminal" then
+      vim.cmd.startinsert()
+    end
+  end, { desc = "Panel " .. side })
+end
+map({ "n", "i", "t" }, "<A-n>", "<cmd>NvimTreeToggle<cr>", { desc = "Panel file tree" })
+map({ "n", "i", "t" }, "<A-t>", function()
+  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
+end, { desc = "Panel terminal" })
+map({ "n", "i" }, "<A-s>", "<cmd>write<cr>", { desc = "Save" })
 
 -- LSP
 map("n", "<leader>ca", "<cmd> lua vim.lsp.buf.code_action() <cr>", { desc = "Code action" })
