@@ -9,7 +9,7 @@
 # POSIX sh: ~/.profile is read by greetd with /bin/sh, not zsh.
 #
 # Every block is guarded on the capability it needs, never on the host name,
-# which is what lets this file be byte-identical on both machines. The guard
+# which is what lets this file be byte-identical on every machine. The guard
 # must test the capability itself and not an artefact that usually accompanies
 # it: see the askpass block, where "the helper has been installed" stood in for
 # "there is a display" until a host had one and not the other.
@@ -36,24 +36,19 @@ __wise_path_prefer() {
   unset __wp_out __wp_rest __wp_dir
 }
 
-# Home Manager's session variables. Standalone Home Manager (the WSL box)
-# installs into ~/.nix-profile, and its script also puts ~/.nix-profile/bin on
-# PATH by way of the nix.sh it sources. The NixOS module installs into
+# Home Manager's session variables. Its NixOS module installs into
 # /etc/profiles/per-user, whose bin NixOS puts on PATH but whose variables no
 # system file sources. The script guards itself against being sourced twice.
-for __hm_vars in "/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}" "${HOME}/.nix-profile"; do
-  if [ -f "${__hm_vars}/etc/profile.d/hm-session-vars.sh" ]; then
-    . "${__hm_vars}/etc/profile.d/hm-session-vars.sh"
-    break
-  fi
-done
+__hm_vars="/etc/profiles/per-user/${USER:-${LOGNAME:-${HOME##*/}}}/etc/profile.d/hm-session-vars.sh"
+if [ -f "${__hm_vars}" ]; then
+  . "${__hm_vars}"
+fi
 unset __hm_vars
 
 # The front of PATH, most preferred first:
 #
 #   ~/bin                            hand-written scripts
-#   ~/.nix-profile/bin               Home Manager, standalone form
-#   /etc/profiles/per-user/<u>/bin   Home Manager, NixOS module form
+#   /etc/profiles/per-user/<u>/bin   Home Manager
 #   ~/.local/bin                     pip and npm user installs
 #
 # mise's tool directories are added after this list is applied: `mise env` below
@@ -61,7 +56,7 @@ unset __hm_vars
 #
 # Applied least-preferred first, each call moving its argument to the front.
 # shell/interactive.sh calls this again, because /etc/profile runs after
-# ~/.zshenv and the distro's Nix packaging prepends there.
+# ~/.zshenv and can prepend there.
 __wise_path_apply() {
   __wise_path_prefer "${HOME}/.local/bin"
 
@@ -71,7 +66,6 @@ __wise_path_apply() {
   [ -d "${__wp_peruser}" ] && __wise_path_prefer "${__wp_peruser}"
   unset __wp_peruser
 
-  [ -d "${HOME}/.nix-profile/bin" ] && __wise_path_prefer "${HOME}/.nix-profile/bin"
   [ -d "${HOME}/bin" ] && __wise_path_prefer "${HOME}/bin"
   return 0
 }
@@ -95,10 +89,7 @@ esac
 # (Claude Code, .desktop launchers) that otherwise hit the absent
 # /usr/lib/ssh/ssh-askpass.
 #
-# Guarded on the capability, not on the helper's presence. Testing whether the
-# script had been installed measured "did someone put it here by hand", which is
-# a proxy for having a display and stands in for it only until it doesn't: this
-# is what left the WSL box exporting a path that did not exist. A display is
+# Guarded on the capability, not on the helper's presence. A display is
 # also ssh's own condition for consulting SSH_ASKPASS, and its absence is what
 # correctly disarms this under cron, a systemd unit, or ssh without forwarding.
 if command -v zenity >/dev/null 2>&1 && [ -n "${DISPLAY}${WAYLAND_DISPLAY}" ]; then

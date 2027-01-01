@@ -1,6 +1,6 @@
 # dotfiles
 
-Config, Claude Code setup, and notes for a WSL box and NixOS laptops. This repo holds the files;
+Config, Claude Code setup, and notes for NixOS laptops. This repo holds the files;
 [WiseOS](https://github.com/tjwise99/WiseOS) holds the Nix that installs every tool and makes every
 link. Home Manager links each tracked file into place with an out-of-store symlink, so the deployed
 file *is* the repo file and the two can never drift.
@@ -10,13 +10,8 @@ file *is* the repo file and the two can never drift.
 Switching WiseOS is the whole bootstrap: its Home Manager activation clones this repo to
 `~/dotfiles` when it is missing, and the links appear on the same switch.
 
-A laptop runs `nh os switch --ask`; the WSL box runs `nh home switch --ask`. What each link points at, and what
-else a switch installs, is declared in WiseOS' `home/wise.nix` and the host modules beside it, not
-here.
-
-Bringing up a WSL box has prerequisites that live on the Windows side and a first-run order that
-matters: [`BOOTSTRAP-WSL.md`](BOOTSTRAP-WSL.md), which also covers the always-on Claude lead
-session.
+The switch is `nh os switch --ask`. What each link points at, and what else a switch installs, is
+declared in WiseOS' `home/wise.nix` and the host modules beside it, not here.
 
 ## Layout
 
@@ -36,7 +31,7 @@ environment with the credentials left to fill in.
 ## Neovim
 
 `nvim/` is linked whole to `~/.config/nvim`, on every host — it is a TUI, so it runs the same over
-ssh and under WSL. It is an [NvChad](https://nvchad.com) v2.5 config, vendored from a friend's public
+ssh. It is an [NvChad](https://nvchad.com) v2.5 config, vendored from a friend's public
 dotfiles rather than written here, with the AI stack removed: `copilot.lua` and `codecompanion.nvim`
 both need a GitHub Copilot subscription this account does not have, and a plugin that fails auth on
 every startup is worse than an absent one. `nvim/lua/configs/blink.lua` lost its `codecompanion`
@@ -64,16 +59,13 @@ Mason pulls its tools in over the runtimes Home Manager installs (node, go, pyth
 clangd attaches only in a project with a `.clangd-docker` or `.clangd` marker or a compile database,
 including one `wise-ci.toml` names in a build folder.
 
-Glyphs need a Nerd Font. NixOS installs the font; under WSL the
-font belongs to the Windows terminal emulator, so it is not a package this repo can declare.
+Glyphs need a Nerd Font, which WiseOS installs.
 
 ## Shells
 
-zsh is the login shell on both hosts, and `zsh/zshrc` is deployed on both. It sources its
+zsh is the login shell on every host, and `zsh/zshrc` is deployed on each. It sources its
 plugins from `~/.local/share/zsh/plugins/`, which Home Manager fills from nixpkgs (WiseOS'
-`home/wise.nix`; `zsh-completions` is the site-functions directory), rather than from `/usr/share` —
-Ubuntu names them differently and puts them elsewhere than NixOS, and sourcing by distro path would
-make the file behave according to which machine it landed on.
+`home/wise.nix`; `zsh-completions` is the site-functions directory).
 
 `zsh/zshrc` also carries the shell behaviour a distro's stock zsh config would otherwise supply —
 the bindings for keys zsh leaves unbound (Home, End, Delete, page keys, word-wise motion), `WORDCHARS`, the
@@ -108,7 +100,7 @@ command's output, so the sync-health banner printed from `~/.zshenv` prepends it
 starts the session.
 
 Every block in `env.sh` is guarded on the capability it needs rather than on the host name, which is
-what lets both files be byte-identical on the two machines.
+what lets both files be byte-identical on every machine.
 
 Bash is not configured by this repo. zsh is the login shell everywhere, `~/.zshenv` covers the
 non-interactive callers `~/.bashrc` was once kept for, and the scripts here with a `bash` shebang
@@ -142,9 +134,5 @@ its absence or age is the only thing that can describe a host where the timer ne
 that host writes no failure marker precisely because nothing runs to write one, so a report built on
 the marker alone calls it healthy. A sync that stops silently is worse than no sync, because you
 would believe you were backed up.
-
-WSL is where that case is real: it boots without systemd unless `/etc/wsl.conf` contains
-`[boot]\nsystemd=true` and the distro has been restarted with `wsl --shutdown`. Until then nothing
-runs the timer there and the `SessionEnd` hook is the only thing backing the repo up.
 
 The timer and its service are declared in WiseOS' `home/wise.nix` and managed by Home Manager.

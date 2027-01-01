@@ -1,12 +1,8 @@
 #!/bin/sh
 # Copies stdin to the clipboard: wl-copy under Wayland, with the primary
-# selection too, and clip.exe on WSL.
+# selection too.
 data=$(cat; printf x)
 data=${data%x}
 
-if command -v clip.exe >/dev/null 2>&1; then
-    printf %s "$data" | clip.exe
-else
-    printf %s "$data" | wl-copy --primary
-    printf %s "$data" | wl-copy
-fi
+printf %s "$data" | wl-copy --primary
+printf %s "$data" | wl-copy

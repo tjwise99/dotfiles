@@ -10,7 +10,7 @@
 # kills the producer with SIGPIPE and returns 141, inverting the test.
 set -u
 
-export PATH="${HOME}/.nix-profile/bin:${HOME}/.local/bin:${PATH}"
+export PATH="${HOME}/.local/bin:${PATH}"
 command -v mise >/dev/null 2>&1 && eval "$(mise env -s bash 2>/dev/null)"
 
 out=""
@@ -18,7 +18,6 @@ say() { out+="$1"$'\n'; }
 
 origin() {
     case "$1" in
-        "${HOME}"/.nix-profile/bin/*) printf 'nix' ;;
         /nix/store/*)                 printf 'nix-store' ;;
         "${HOME}"/.local/share/mise/*) printf 'mise' ;;
         "${HOME}"/.local/bin/*)       printf 'local' ;;

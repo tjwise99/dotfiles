@@ -1,9 +1,7 @@
 # ~/.zshrc — interactive zsh. Deployed on every host.
 #
-# Plugins come from Home Manager's one path, ~/.local/share/zsh/plugins,
-# not /usr/share: Ubuntu names them differently and puts them elsewhere than
-# NixOS, so sourcing by distro path would make this file behave according to
-# which box it landed on. WiseOS' home/wise.nix pins the versions.
+# Plugins come from Home Manager's one path, ~/.local/share/zsh/plugins.
+# WiseOS' home/wise.nix pins the versions.
 
 # vi keymap. zsh would also reach it on its own, since it picks from EDITOR and
 # shell/env.sh sets that to vim — choosing it here is what makes the rest of
@@ -19,7 +17,7 @@ bindkey -v
 # explicitly below rather than resolved by timing.
 KEYTIMEOUT=1
 
-# Completion. Nothing on Ubuntu sets this up.
+# Completion.
 mkdir -p "${HOME}/.cache/zsh"
 autoload -U compinit colors zcalc
 fpath+=("${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins/zsh-completions")

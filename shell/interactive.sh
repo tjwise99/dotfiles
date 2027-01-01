@@ -70,8 +70,7 @@ yazi() {
 #
 # Two signals, because they fail differently. The marker means a run happened
 # and failed. The stamp means a run happened at all — and its absence is the
-# only thing that can report a host where the timer never fires, which is WSL
-# whenever /etc/wsl.conf has not turned systemd on. That host writes no marker
+# only thing that can report a host where the timer never fires. That host writes no marker
 # precisely because nothing runs to write one, so a report built on the marker
 # alone describes a healthy machine that has never once backed up.
 

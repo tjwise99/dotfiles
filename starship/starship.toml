@@ -30,7 +30,6 @@ format = "[ $symbol](fg:30 bg:7)"
 
 [os.symbols]
 NixOS = "\uf313 "
-Ubuntu = "\uf31b "
 Linux = "\uf17c "
 
 [directory]
