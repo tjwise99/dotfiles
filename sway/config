@@ -44,7 +44,7 @@ bindsym $mod+Shift+q kill
 bindsym $mod+space exec rofi -show drun
 bindsym $mod+Tab exec rofi -show window
 bindsym $mod+d exec rofi -show run
-bindsym $mod+Shift+question exec ~/.config/sway/shortcuts.sh
+bindsym $mod+Shift+slash exec ~/.config/sway/shortcuts.sh
 bindsym $mod+n exec swaync-client -t -sw
 bindsym $mod+Shift+n exec swaync-client -d -sw
 
