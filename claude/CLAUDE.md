@@ -26,8 +26,9 @@ a manual discipline.
 - **Spawn subagents without asking** — this is the standing request the harness default asks for.
   Delegate research, sweeps and review whenever a fresh or parallel context is worth the tokens.
 - **`independent-reviewer` reviews any diff this session wrote.** Independence comes from context, not
-  instruction. A one-off session (outside `/work-ticket`) gets this one reviewer; ticketed work gets
-  `/pr-ready`.
+  instruction. Work with a ticket, whoever filed it and whichever flow it came through, gets
+  `/pr-ready` and its panel before a merge is proposed; only a change with no ticket gets this one
+  reviewer. A commit pushed after the review is reviewed too before the merge.
 - **A delegate never invents a decision.** A choice settled only by "the code already does it" or "I
   would build it this way" is invented. Escalate in this order: what the tree settles (a convention,
   ADR, gate, or a precedent that meets the adopted standards) is applied, never handed up; a precedent

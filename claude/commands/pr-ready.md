@@ -8,9 +8,10 @@ Work through the steps below for the current branch, in order. **Do the work**: 
 make the doc edits. End with a short pass/fail per section (step 6 reports the content reviewer's two
 verdicts instead), and stop on anything needing the user's decision.
 
-**Two paths, decided by where the work came from.** **Ticketed work** (the `/work-ticket` flow) runs
+**Two paths, decided by whether a ticket exists.** **Ticketed work** (the branch names a ticket or the
+PR closes one, whoever filed it, whichever flow it came through and however small the diff) runs
 the four-reviewer panel against live `test-writer` and `code-monkey` teammates. **A one-off session**
-(anything outside `/work-ticket`, whoever wrote the code) gets one `independent-reviewer` on the
+(no ticket at all, whoever wrote the code) gets one `independent-reviewer` on the
 `pr-content` mandate, and this session applies its findings.
 
 **Discover the repo's conventions first.** Skim `CONTRIBUTING.md`, `CLAUDE.md` and any docs index
@@ -102,7 +103,10 @@ leave each as a check that fails on regression. A clean diff is clean.
 
 ### Briefing
 
-**On ticketed work, `/plan` already settled the review params** (reviewers, live teammates, routing,
+**Ticketed work with no `/plan`** (it skipped `/work-ticket`): spawn the `test-writer` and `code-monkey`
+teammates yourself beside the panel, and omit `plan:`. The missing plan never downgrades the review.
+
+**Where `/plan` ran, it already settled the review params** (reviewers, live teammates, routing,
 briefing row, ticket-specific criteria). Use them; derive nothing. The criteria reach the reviewers in
 the plan they read, never in a spawn prompt.
 
@@ -197,6 +201,9 @@ authorisation to merge** (step 7).
   fixed in this PR, filed as a ticket cited by number and name, or deferred by the user by name, that
   deferral recorded in the PR body. Never report merge-ready while one remains, least of all into an
   integration branch, whose landing PR inherits every item its sub-PRs leave.
+- **The review covers the final commit.** A commit the reviewers have not read, a one-line config change
+  included, goes back to them before the PR is called merge-ready or queued; a merge authorisation
+  already given does not waive it.
 - **CI is all green on the final commit** (`gh pr checks <n>`), expected bot comments included.
 - Only then is it merge-ready. **Do not merge unless explicitly asked.** An admin override of branch
   protection needs its own explicit go-ahead.
