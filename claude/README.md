@@ -15,7 +15,7 @@ the repo is live without a rebuild. The hook scripts below are invoked by absolu
 `SessionEnd` hook in `settings.json` runs the same script when a session ends. `sync.sh` takes a lock,
 so a timer run and a session-end run never collide; the one that loses skips.
 
-`settings.json` env sets `CLAUDE_CODE_SHELL=bash`, so the Bash tool runs bash. A `PreToolUse` hook on
+`settings.json` env sets `CLAUDE_CODE_SHELL` to the full path of bash, so the Bash tool runs bash; the tool exports it as `SHELL`, and pkexec refuses one not listed in `/etc/shells`. A `PreToolUse` hook on
 `Agent` denies a spawn that names no model, names Fable, or is a fork.
 
 ## Hooks

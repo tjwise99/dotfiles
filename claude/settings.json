@@ -1,6 +1,6 @@
 {
   "env": {
-    "CLAUDE_CODE_SHELL": "bash",
+    "CLAUDE_CODE_SHELL": "/run/current-system/sw/bin/bash",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/team-watch:~/.claude/mods/compact-on-request"
   },
