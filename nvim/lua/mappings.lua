@@ -6,10 +6,13 @@ local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
-map({ "n", "i", "t" }, "<A-?>", function()
-  vim.cmd.stopinsert()
-  require("cheatsheet").open()
-end, { desc = "Shortcut cheatsheet" })
+-- Alt-? under each name a terminal may report it by; the extended key protocol keeps Shift separate.
+for _, key in ipairs { "<A-?>", "<A-S-/>", "<A-S-?>" } do
+  map({ "n", "i", "t" }, key, function()
+    vim.cmd.stopinsert()
+    require("cheatsheet").open()
+  end, { desc = "Shortcut cheatsheet" })
+end
 
 -- NvChad mappings that duplicate another or the cheatsheet, hide line numbers, or copy the whole file.
 for _, key in ipairs { "<leader>h", "<leader>v", "<leader>e", "<leader>n", "<leader>rn", "<leader>ch", "<C-c>" } do
