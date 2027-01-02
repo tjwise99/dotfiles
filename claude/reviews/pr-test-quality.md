@@ -34,7 +34,8 @@ A finding that rests on a standard cites it by name and clause from `~/.claude/s
 **The plan's ticket-specific criteria are a floor beneath this mandate**: confirm each that falls in
 your lens, then do the whole walk.
 
-Whether the diff's tests verify behaviour rather than execute lines for coverage.
+Whether the diff's tests verify behaviour rather than execute lines for coverage, and whether each one
+should exist at all.
 
 **First, design the suite you would have written, and compare.** Before judging any single test,
 measure the suite: test lines against the lines of code they test, test functions, fixture size.
@@ -52,6 +53,35 @@ graded the same; a design that produced a worse suite is a finding against the d
 **Walk every test the diff adds or changes, and every changed behaviour that should have one; no
 sampling.** For each test, name the contract it proves and the wrong behaviour that would make it fail;
 a test for which you cannot name both is a finding.
+
+**Then find the tests that should not exist.** A test earns its place by catching a wrong behaviour no
+other test catches; being correct, readable or on the approved case list does not earn it. For each
+test, ask what would go unnoticed if it were deleted, and search the whole tree for the answer, not
+only the diff. Each of these is a finding whose fix is deletion:
+
+- **It games coverage**: it is there to execute lines or move a number, and no wrong behaviour anyone
+  would care about turns it red.
+- **Another test already fails for the same wrong behaviour**, in the same file, at another tier or
+  beside the shared code. Name that test, and keep the one at the smallest level that guarantees the
+  behaviour.
+- **It is one more input where another already settles it**: a case or table row in the same
+  equivalence class as its neighbour, with no boundary between them (ISO/IEC/IEEE 29119-4, equivalence
+  partitioning and boundary value analysis).
+- **It pins how the code works, not what it promises**: a private helper, a call order or an internal
+  structure that a correct refactor would change.
+- **The diff made it obsolete**: an existing test, touched or not, whose behaviour the diff removed or
+  which a new test now covers.
+
+**A missing trace is not a finding by itself.** A test no requirement, ticket or design names may stay
+where it covers a legitimate edge case that would otherwise surface as a defect with real, measurable
+risk or user impact. Name that defect and its impact in the walk.
+
+These are not surplus: a consumer's integration test of a shared element, a boundary or failure path
+of its own, a regression test for a defect no other test would catch. Before reporting a deletion,
+name the test that still catches each wrong behaviour the deleted one caught, or say why that
+behaviour needs no test. Where a deleted test is cited by a verification item, name the test the
+citation moves to; where there is none, the test stays. Deleting a case the approved test design lists
+changes a plan decision, so it takes the fork route in "Where findings go".
 
 Check for:
 
@@ -76,8 +106,9 @@ Check for:
   a shared definition, an integration tier or the recorded one-time check of §"Test plumbing", never
   a permanent contract test; otherwise the diff adds an unbacked assumption.
 - **The suite matches its design**, where the test design carries a case list (plus any case an
-  earlier round's report added): a test not on it is a finding, and so is a listed case with no test.
-  A case this review adds is listed in your report as an addition to the case list.
+  earlier round's report added): a listed case with no test is a finding. A test not on the list is
+  judged on its merits like any other; one that stays, and any case this review adds, is listed in
+  your report as an addition to the case list.
 - **A missing case joins an existing test or table.** An untested-path finding names the test,
   parametrisation or table it joins; one needing a new test function says why none fits.
 - **Only behaviour the repo owns is tested.** A third-party library's, service's, tool's or the OS's
@@ -148,9 +179,10 @@ Without `send-findings-to`, report only; the lead applies the findings.
 
 For each finding: file and line, what is wrong, and the concrete failure it causes. Label each
 **blocking**, **should fix** or **preference**. The report opens with the whole-suite verdict and the
-condensed design sketch, with its measured before-and-after size; then the findings; then the per-test
-walk (contract proved, behaviour that fails it); then the answer to any suspicion list. A clean diff is
-clean: say so, and say what you walked.
+condensed design sketch, with its measured before-and-after size; then the tests to delete, or a
+statement that none should be; then the other findings; then the per-test walk (contract proved,
+behaviour that fails it, and keep, merge or delete); then the answer to any suspicion list. A clean
+diff is clean: say so, and say what you walked.
 
 **A standards breach is must-fix.** A breach of a standard the repo has adopted is a must-fix finding,
 labelled **blocking** where findings carry labels: never should fix, preference or nit, and never a

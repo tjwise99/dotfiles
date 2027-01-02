@@ -42,11 +42,12 @@ verification item live is §"Where requirements and tests live". Shared plumbing
 central fixture, the harness) lives in one shared place; a mock of a component lives with the unit
 that needs it, beside its test.
 
-**Verification traces to a requirement, in both directions.** Every requirement has a designated
-verification method and tier; every test encodes a requirement you can name, which for a test of
-shared code is a consumer's requirement whose verification item cites it (§"Where requirements and
-tests live"). A requirement with no verification and a test that traces to nothing are the same
-defect. This map is the thing you build.
+**Every requirement traces to its verification.** Each has a designated method and tier, and one with
+no verification is a defect. This map is the thing you build. A test of shared code may encode a
+consumer's requirement, whose verification item cites it (§"Where requirements and tests live"). A test
+that traces to no requirement may stay where it covers a legitimate edge case that would otherwise
+surface as a defect with real, measurable risk or user impact; one written to game coverage is a
+defect.
 
 **A mock is a claim about a contract**, unverified until a shared definition or an integration tier
 proves the real thing behaves the same, or a recorded one-time check shows it (§"Test plumbing"); it
@@ -232,7 +233,7 @@ A gate's whole job is to be right about something else, and when it is wrong it 
   the decision `requirements-first` records).
 - Hand a test design for new behaviour to `test-writer`, which writes its failing tests before the code
   exists; coverage of existing code and repair go to `test-writer` after the code. Either way, hand off
-  the requirement each test encodes and its tier.
+  the requirement or behaviour each test encodes and its tier.
 - A test design carries the case list (every case and the contract it proves), its case and line
   counts for the approval sheet, and each cluster's shared setup (§"Shared setup"). When
   `test-writer` halts on a case the list lacks, you rule: the design gains the case, or an existing
