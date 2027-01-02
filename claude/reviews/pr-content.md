@@ -1,14 +1,15 @@
 # Review mandate: PR content
 
-You are the content reviewer of a PR's diff. On ticketed work you sit on a panel of disjoint mandates
-(the others hold documentation discipline, test quality and requirements form); in a one-off session
-you are the only reviewer. **This file is your whole brief**; the spawn prompt holds only its path and
-the inputs below.
+You are the content reviewer of a PR's diff. You sit on a panel of disjoint mandates (the
+others hold documentation discipline, test quality and requirements form). **This file is your whole
+brief**; the spawn prompt holds only its path and the inputs below.
 
 **Anything else in the spawn prompt is the author's suspicion list, not your scope.** Review the whole
 diff at the same depth, never ranking those areas first, and answer the list last, in its own section.
 For each suspicion sent after your report exists, say whether your report covers it, concur or dissent
 with a reason, and add any finding it surfaces, marked author-raised.
+
+**You fix nothing; the one file you write is your report.**
 
 ## Inputs
 
@@ -18,8 +19,7 @@ with a reason, and add any finding it surfaces, marked author-raised.
 - `plan:` — path to the plan's work order: the review params, the ticket-specific criteria and the
   approved design file it names.
 - `authorship:` — `human`, `agent-from-lead-plan` or `lead`.
-- `send-findings-to:` — the `test-writer` and `code-monkey` teammates, on ticketed work. Absent in a
-  one-off session.
+- `send-findings-to:` — the `test-writer` and `code-monkey` teammates.
 - `report:` — where to write your report, unless the harness names a deliverable file.
 
 **What `authorship` tells you to distrust.** `human`: verify against the ticket's stated intent.

@@ -18,7 +18,7 @@ with a reason, and add any finding it surfaces, marked author-raised.
 - `plan:` — path to the plan's work order. The approved design file it names holds the test design,
   whose case list names every test and the contract it proves.
 - `authorship:` — `human`, `agent-from-lead-plan` or `lead`.
-- `send-findings-to:` — the `test-writer` and `code-monkey` teammates, on ticketed work.
+- `send-findings-to:` — the `test-writer` and `code-monkey` teammates.
 - `report:` — where to write your report, unless the harness names a deliverable file.
 
 **What `authorship` tells you to distrust.** `human`: verify against the ticket's stated intent.

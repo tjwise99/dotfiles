@@ -40,7 +40,7 @@ it surfaces, marked author-raised.
   is suspect too, and at the requirements stage the needs brief stands in for it. `lead`: you are
   the only independent read of the lead's work. Always verify each prior claim against the items
   themselves.
-- `send-findings-to:` — the `test-writer` and `code-monkey` teammates, on ticketed work.
+- `send-findings-to:` — the `test-writer` and `code-monkey` teammates.
 - `report:` — where to write your report, unless the harness names a deliverable file.
 
 ## The standard

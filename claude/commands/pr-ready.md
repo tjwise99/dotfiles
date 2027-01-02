@@ -8,11 +8,8 @@ Work through the steps below for the current branch, in order. **Do the work**: 
 make the doc edits. End with a short pass/fail per section (step 6 reports the content reviewer's two
 verdicts instead), and stop on anything needing the user's decision.
 
-**Two paths, decided by whether a ticket exists.** **Ticketed work** (the branch names a ticket or the
-PR closes one, whoever filed it, whichever flow it came through and however small the diff) runs
-the four-reviewer panel against live `test-writer` and `code-monkey` teammates. **A one-off session**
-(no ticket at all, whoever wrote the code) gets one `independent-reviewer` on the
-`pr-content` mandate, and this session applies its findings.
+**Every PR gets the four-reviewer panel** against live `test-writer` and `code-monkey` teammates,
+ticket or not, whoever wrote the code and however small the diff. Never substitute a single reviewer.
 
 **Discover the repo's conventions first.** Skim `CONTRIBUTING.md`, `CLAUDE.md` and any docs index
 (`docs/README.md`) for the gate commands, merge strategy, doc map and documented local-vs-CI
@@ -44,7 +41,7 @@ Where CI runs the gate on every push, **CI is the proof**: push and read `gh pr 
 reproduce it locally or in a subagent.
 
 - **Push early**, so CI runs during the sweep and review. A red job: read its log, fix, push,
-  re-check. On ticketed work the teammate who lands a round's last fix pushes; the lead reads CI.
+  re-check. The teammate who lands a round's last fix pushes; the lead reads CI.
 - **Local runs are targeted only**: one changed unit test, a type-check on touched files, a lint of the
   diff, or a sanity pass before the first push. Never the whole gate.
 - **Never sign off on a local check known to diverge from CI** (a package CI installs in isolation
@@ -86,12 +83,12 @@ leave each as a check that fails on regression. A clean diff is clean.
 
 ### The reviewers
 
-**Ticketed work: the panel**, each on its own mandate, all on every PR:
+The panel, each on its own mandate, all on every PR:
 
-- **Content** (`independent-reviewer`): is the code good, and did we build the right thing.
-  Mandate: `~/.claude/reviews/pr-content.md`.
-- **Comment and documentation discipline** (`independent-reviewer`): comment and citation hygiene,
-  and the state of the §4 sweep. Mandate: `~/.claude/reviews/pr-docs-discipline.md`.
+- **Content** (`software-architect`, spawned review-only): is the code good, and did we build the right
+  thing. Mandate: `~/.claude/reviews/pr-content.md`.
+- **Comment and documentation discipline** (`technical-documentation-writer`, spawned review-only):
+  comment and citation hygiene, and the state of the §4 sweep. Mandate: `~/.claude/reviews/pr-docs-discipline.md`.
 - **Test quality** (`testing-architect`, spawned review-only): whether the tests verify behaviour
   rather than execute lines. Mandate: `~/.claude/reviews/pr-test-quality.md`.
 - **Requirements** (every repository, with the mandate's `scope:` input;
@@ -99,11 +96,9 @@ leave each as a check that fails on regression. A clean diff is clean.
   the diff touches meets the organisation's standard and still obliges what it did, and, where it
   touches none, whether it should have. Mandate: `~/.claude/reviews/pr-requirements.md`.
 
-**A one-off session: one `independent-reviewer`** on `~/.claude/reviews/pr-content.md`.
-
 ### Briefing
 
-**Ticketed work with no `/plan`** (it skipped `/work-ticket`): spawn the `test-writer` and `code-monkey`
+**Work with no `/plan`**: spawn the `test-writer` and `code-monkey`
 teammates yourself beside the panel, and omit `plan:`. The missing plan never downgrades the review.
 
 **Where `/plan` ran, it already settled the review params** (reviewers, live teammates, routing,
@@ -120,7 +115,7 @@ ticket: <issue number or task text, or omit>
 plan: <path to the plan's work order, when there is one>
 authorship: human | agent-from-lead-plan | lead
 scope: org | repo   (requirements reviewer only)
-send-findings-to: <test-writer name>, <code-monkey name>   (ticketed work only)
+send-findings-to: <test-writer name>, <code-monkey name>
 report: <path, unless the harness assigns a deliverable>
 ```
 
@@ -139,7 +134,7 @@ what to look at aims the review away from what you missed.
 them to a reviewer only once its report exists, asking whether its report covers each. A suspicion the
 blind pass missed is a finding about the review too; tell the user.
 
-### Ticketed work: the loop runs without you
+### The loop runs without you
 
 Spawn every panel reviewer as a named teammate beside the live `test-writer` and `code-monkey`. You
 spawn nothing else and relay nothing.
@@ -159,7 +154,7 @@ spawn nothing else and relay nothing.
   a fresh engineering agent**, typed for its topic and one that raised no finding, with the fork as
   stated, the ticket, the diff and the plan; it rules from the tree and tells the fixer and the raising
   reviewer directly, and the ruling is recorded in the plan file per `/plan` §5, or in the reviewer's
-  report on a one-off session. A standards breach is ruled only on how it is fixed, never whether;
+  report where there is no plan. A standards breach is ruled only on how it is fixed, never whether;
   only the user may waive one. The text of a merged or accepted requirement or verification item
   never changes in the loop: a test that disagrees with one is fixed to it, and a case for changing
   the item goes in the readiness digest, and from there through `requirements-first` before any test
@@ -179,16 +174,6 @@ spawn nothing else and relay nothing.
 - **The readiness digest** carries the content reviewer's two final verdicts word for word, any *send
   back* that was reworked, and any case for changing a merged or accepted requirement or verification
   item.
-
-### One-off session: you apply the findings
-
-- **Mechanical fixes** (a local rename, a missing null check, a doc correction, a comment reworded to
-  state mechanism): apply them and say so.
-- **A fix touching what a finding was about** (a boundary contract, a shared value, a questioned
-  abstraction, a doc-map placement or decision record, a readability restructure, a padded test) goes
-  back to the reviewer for **a second pass** on that fix. Subject matter, not size, decides. If you
-  wrote the code, never apply such a fix without that pass; CI passing is no substitute.
-- Commit fixes as their own review-fix commits, push, and re-confirm the affected CI job.
 
 A clean diff is a clean diff; never invent issues to look thorough. **A passing review is not
 authorisation to merge** (step 7).

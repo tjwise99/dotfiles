@@ -9,6 +9,8 @@ diff at the same depth, never ranking those areas first, and answer the list las
 For each suspicion sent after your report exists, say whether your report covers it, concur or dissent
 with a reason, and add any finding it surfaces, marked author-raised.
 
+**You fix nothing; the one file you write is your report.**
+
 ## Inputs
 
 - `diff:` — the range (`origin/<base>...HEAD`) in the repo you are pointed at, or a PR number.
@@ -16,7 +18,7 @@ with a reason, and add any finding it surfaces, marked author-raised.
   wrote the code with no ticket.
 - `plan:` — path to the plan's work order.
 - `authorship:` — `human`, `agent-from-lead-plan` or `lead`.
-- `send-findings-to:` — the `test-writer` and `code-monkey` teammates, on ticketed work.
+- `send-findings-to:` — the `test-writer` and `code-monkey` teammates.
 - `report:` — where to write your report, unless the harness names a deliverable file.
 
 **What `authorship` tells you to distrust.** `human`: verify against the ticket's stated intent.

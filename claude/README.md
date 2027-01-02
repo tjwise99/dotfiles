@@ -135,8 +135,7 @@ mandate; the lead's spawn prompt carries only the mandate path and input paths. 
 are sent only once the blind report exists.
 
 The bar lives in a mandate file rather than an agent definition so any agent can hold it
-(`testing-architect` runs the test-quality mandate). `independent-reviewer` treats a focus list in any
-brief, mandate or not, as the author's suspicions rather than its scope, which covers ad hoc reviews.
+(`testing-architect` runs the test-quality mandate).
 
 ## Restoring an MCP server
 

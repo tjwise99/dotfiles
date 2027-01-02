@@ -69,8 +69,9 @@ approval only after the paired completeness and overbuild reads (§4).
   lead.
 - **Who opens the PR.** Name it: the implementer (briefed to) or this thread after implementation.
 - **How review runs.** Settled here so `/pr-ready` consumes it rather than improvising:
-  - **Reviewers**: the four `/pr-ready` §6 names (content, documentation discipline, test quality by
-    `testing-architect`, requirements by `systems-requirements-engineer`), cited, not re-derived.
+  - **Reviewers**: the four `/pr-ready` §6 names (content by `software-architect`, documentation
+    discipline by `technical-documentation-writer`, test quality by `testing-architect`, requirements
+    by `systems-requirements-engineer`), cited, not re-derived.
   - **Live teammates**: the `test-writer` and `code-monkey` of each item stay alive through review.
   - **Routing**: a finding whose fix changes a test goes to `test-writer`, which hands any resulting
     rework to `code-monkey`; a finding that needs only code, comment or doc rework goes straight to
